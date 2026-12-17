@@ -1,0 +1,11 @@
+torch==2.15.0
+torchvision==0.29.2
+opencv-python-headless==5.1.0.95
+onnx==1.23.2
+onnxruntime==1.32.0
+transformers==5.27.1
+numpy==2.5.5
+pillow==13.0.0
+rapidfuzz==3.14.7
+safetensors==0.8.0
+pyyaml==6.0.5

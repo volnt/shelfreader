@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+__pycache__/
+training/data/
+training/weights/
+training/out/
+bench/photos/
+bench/out/
+*.tgz
+.DS_Store

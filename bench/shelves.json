@@ -1,0 +1,303 @@
+[
+ {
+  "file": "books-on-a-shelf-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Books_on_a_shelf_2.jpg",
+  "author": "MarkBuckawicki",
+  "licence": "CC0",
+  "note": "1920 px wide, two rows; never used for training. Every spine whose title a person can read is listed.",
+  "books": [
+   {
+    "title": "Ultimate Guide to Google AdWords",
+    "author": "Marshall, Todd"
+   },
+   {
+    "title": "The New eBay",
+    "author": "Alexander"
+   },
+   {
+    "title": "Node.js the Right Way",
+    "author": "Wilson"
+   },
+   {
+    "title": "Blogging to Drive Business",
+    "author": "Butow, Bollwitt"
+   },
+   {
+    "title": "Likeable Social Media",
+    "author": "Kerpen"
+   },
+   {
+    "title": "The Zen of Social Media Marketing",
+    "author": "Shama Kabani"
+   },
+   {
+    "title": "Influence Marketing",
+    "author": "Brown, Fiorella"
+   },
+   {
+    "title": "How to Measure Social Media",
+    "author": "Kelly"
+   },
+   {
+    "title": "Social Media Engagement for Dummies",
+    "author": "Sherman, Elliott Smith"
+   },
+   {
+    "title": "Social Media Commerce for Dummies",
+    "author": "Collier"
+   },
+   {
+    "title": "Learn Twitter in 10 Minutes",
+    "author": "Lynn C Schreiber"
+   },
+   {
+    "title": "Facebook Marketing for Dummies",
+    "author": "Haydon"
+   },
+   {
+    "title": "You Should Test That!",
+    "author": "Goward"
+   },
+   {
+    "title": "Jump Start Responsive Web Design",
+    "author": "Sharkie, Fisher"
+   },
+   {
+    "title": "Can't Buy Me Like",
+    "author": "Bob Garfield, Doug Levy"
+   },
+   {
+    "title": "The Smarter Startup",
+    "author": "Cabage, Zhang"
+   },
+   {
+    "title": "Content Rules",
+    "author": ""
+   },
+   {
+    "title": "Ambigrams Revealed",
+    "author": "Prokhorov"
+   },
+   {
+    "title": "WordPress on Demand",
+    "author": ""
+   },
+   {
+    "title": "Drupal for Designers",
+    "author": "Nordin"
+   },
+   {
+    "title": "Web Words That Work",
+    "author": "Miller"
+   },
+   {
+    "title": "Web Words That Work",
+    "author": "Miller"
+   },
+   {
+    "title": "Building Touch Interfaces with HTML5",
+    "author": "Woods"
+   },
+   {
+    "title": "Microinteractions",
+    "author": "Saffer"
+   },
+   {
+    "title": "UX for Lean Startups",
+    "author": "Klein"
+   },
+   {
+    "title": "Product Design for the Web",
+    "author": "Randy J. Hunt"
+   },
+   {
+    "title": "Blog Inc.",
+    "author": "Joy Deangdeelert Cho"
+   },
+   {
+    "title": "Don't Make Me Think! Revisited",
+    "author": "Steve Krug"
+   },
+   {
+    "title": "Don't Make Me Think! Revisited",
+    "author": "Steve Krug"
+   },
+   {
+    "title": "Responsive Design with WordPress",
+    "author": "Casabona"
+   },
+   {
+    "title": "WordPress Visual QuickStart Guide",
+    "author": "Beck"
+   },
+   {
+    "title": "WordPress: The Missing Manual",
+    "author": "MacDonald"
+   },
+   {
+    "title": "Edge Animate on Demand",
+    "author": ""
+   },
+   {
+    "title": "Starting an Online Business for Dummies",
+    "author": "Holden"
+   },
+   {
+    "title": "Typography Sketchbooks",
+    "author": "Heller, Talarico"
+   },
+   {
+    "title": "Drupal 7 Explained",
+    "author": "Burge"
+   },
+   {
+    "title": "The Web Designer's Idea Book",
+    "author": "McNeil"
+   },
+   {
+    "title": "Thou Shall Not Use Comic Sans",
+    "author": "Sean Adams, Peter Dawson, John Foster, Tony Seddon"
+   },
+   {
+    "title": "Stylin' with CSS",
+    "author": "Wyke-Smith"
+   },
+   {
+    "title": "Designing Web & Mobile Graphics",
+    "author": "Schmitt"
+   },
+   {
+    "title": "Facebook for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Skype for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Mobile Web Designer's Idea Book",
+    "author": ""
+   },
+   {
+    "title": "Networking for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Writing for the Web",
+    "author": ""
+   },
+   {
+    "title": "Talking Back to Facebook",
+    "author": "James P. Steyer"
+   },
+   {
+    "title": "Talking Back to Facebook",
+    "author": "James P. Steyer"
+   },
+   {
+    "title": "Open Access",
+    "author": "Suber"
+   },
+   {
+    "title": "Who Owns the Future?",
+    "author": "Jaron Lanier"
+   },
+   {
+    "title": "Easy Facebook",
+    "author": "Miller"
+   },
+   {
+    "title": "Raising Digital Families for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Internet and E-mail for Seniors with Windows 8",
+    "author": "Studio Visual Steps"
+   },
+   {
+    "title": "Sams Teach Yourself Vine in 10 Minutes",
+    "author": ""
+   },
+   {
+    "title": "C++ Primer",
+    "author": "Lippman, Lajoie, Moo"
+   },
+   {
+    "title": "My Windows 8.1 Computer for Seniors",
+    "author": "Miller"
+   },
+   {
+    "title": "Hybrid Cloud for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Cloud Computing in Easy Steps",
+    "author": ""
+   },
+   {
+    "title": "Internet for Seniors in Easy Steps",
+    "author": ""
+   },
+   {
+    "title": "Teach Yourself Visually Facebook",
+    "author": "Harvell"
+   },
+   {
+    "title": "eBay for Dummies",
+    "author": "Collier"
+   },
+   {
+    "title": "eBay Business All-in-One for Dummies",
+    "author": "Collier"
+   },
+   {
+    "title": "eBay Business All-in-One for Dummies",
+    "author": "Collier"
+   },
+   {
+    "title": "The Complete Idiot's Guide to Microsoft Windows 8",
+    "author": ""
+   },
+   {
+    "title": "HTML & CSS",
+    "author": "Jon Duckett"
+   },
+   {
+    "title": "Search Engine Optimization for Dummies",
+    "author": "Kent"
+   },
+   {
+    "title": "Google Semantic Search",
+    "author": "Amerland"
+   },
+   {
+    "title": "Microsoft Word 2013 QuickSteps",
+    "author": ""
+   },
+   {
+    "title": "WordPress for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Writing for the Web",
+    "author": "Felder"
+   },
+   {
+    "title": "SEO Made Easy",
+    "author": "Bailyn"
+   },
+   {
+    "title": "Inbound Marketing and SEO",
+    "author": "Fishkin, Høgenhaven"
+   },
+   {
+    "title": "SEO for 2013",
+    "author": "Odom, Habermann"
+   },
+   {
+    "title": "Carry On",
+    "author": "Schneier"
+   }
+  ]
+ }
+]

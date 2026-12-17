@@ -1,0 +1,31 @@
+// The matcher alone, on perfectly read spines and a tiny catalogue.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { Catalogue, NOTHING, fold, pack, verdict } from '../src/core.js'
+
+const LET = ' abcdefghijklmnopqrstuvwxyz0123456789', N = LET.length + 1
+const clean = (s) => { const t = fold(s), regret = new Float32Array(2 * t.length * N).fill(8); [...t].forEach((c, i) => { regret[2 * i * N + LET.indexOf(c) + 1] = 0; regret[(2 * i + 1) * N] = 0 }); return { steps: 2 * t.length, regret, text: t, conf: 0 } }
+const BOOKS = [
+  { title: 'Une femme', author: 'Annie Ernaux', isbn: '9782070382118', popularity: 4 }, { title: 'Cyrano de Bergerac', author: 'Edmond Rostand', isbn: '9782253005674', popularity: 5 },
+  { title: 'Hamnet', author: 'Maggie O’Farrell', isbn: '9782714491558', popularity: 3 }, { title: 'Le bouclier arverne', author: 'René Goscinny', series: 'Astérix', volume: 11, isbn: '9782012101432', popularity: 5 },
+  { title: 'Naruto', author: 'Masashi Kishimoto', series: 'Naruto', volume: 3, isbn: '2871294275', popularity: 5 }, { title: 'Naruto', author: 'Masashi Kishimoto', series: 'Naruto', volume: 4, isbn: '2871294283', popularity: 5 },
+  { title: 'Dune', author: 'Frank Herbert', isbn: '9782266320481', popularity: 6 }, { title: 'Les vêtements', author: 'Manon Paulic', isbn: '9791036300000', popularity: 1 },
+]
+const { titles, codes } = pack(BOOKS), books = new Catalogue(titles, codes)
+const find = (...spine) => verdict(books.match(spine.map(clean)))
+
+test('a packed catalogue gives the books back', () => {
+  const all = Array.from({ length: books.n }, (_, i) => books.work(i))
+  assert.equal(all.length, BOOKS.length); assert.equal(all[0].title, 'Dune') // most popular first
+  for (const b of BOOKS.filter((b) => b.isbn.length === 13 && b.isbn.startsWith('978'))) assert.ok(all.some((w) => w.isbn === b.isbn && w.author === b.author), b.title)
+  assert.equal(all.find((w) => w.title === 'Les vêtements').isbn.slice(0, 12), '979103630000')
+  assert.equal(all.find((w) => w.volume === '3').isbn.slice(0, 12), '978287129427')
+  assert.throws(() => pack([{ title: 'x', isbn: '12' }]), /not an ISBN/)
+})
+test('title and author name the book', () => {
+  for (const [title, ...spine] of [['Une femme', 'ANNIE ERNAUX', 'Une femme', 'folio'], ['Cyrano de Bergerac', 'Edmond Rostand', 'Cyrano de Bergerac'], ['Hamnet', 'Maggie O’Farrell', 'Hamnet'], ['Dune', 'Dune', 'Frank Herbert', 'POCKET'], ['Le bouclier arverne', 'Astérix', 'Le bouclier arverne', '11']]) {
+    const { book, sure } = find(...spine); assert.equal(book?.title, title); assert.ok(sure, title)
+  }
+})
+test('the number on the spine picks the volume', () => { assert.equal(find('Naruto', '3', 'Masashi Kishimoto').book.volume, '3'); assert.equal(find('Naruto', '4', 'Masashi Kishimoto').book.volume, '4') })
+test('an unknown book is not named', () => { assert.equal(find('Quantum chromodynamics', 'Zbigniew Wright').sure, false); assert.deepEqual(verdict(NOTHING.match([clean('Dune')])), { book: null, sure: false }) })

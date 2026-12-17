@@ -1,0 +1,157 @@
+// From the text lines of one spine to a book of the catalogue. Letters are compared by probability, not by the single best guess.
+const LET = ' abcdefghijklmnopqrstuvwxyz0123456789', N = LET.length + 1 // class 0 is "nothing"
+const IDX = new Uint8Array(128)
+for (let i = 0; i < LET.length; i++) IDX[LET.charCodeAt(i)] = i + 1
+export const fold = (s) => s.toLowerCase().replace(/’/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ß/g, 'ss').normalize('NFD').replace(/[^\x00-\x7f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() // eslint-disable-line no-control-regex
+
+// Which plain letter each letter of the reader belongs to. Punctuation counts as a space.
+export const folder = (chars) => chars.map((c, i) => (i ? IDX[(fold(c) || ' ').charCodeAt(0)] : 0))
+
+// (steps x letters) probabilities -> one line: log probabilities of plain letters, best guess, and how sure the reader is.
+export function line(p, steps, letters, to) {
+  const lp = new Float32Array(steps * N), regret = new Float32Array(steps * N)
+  let text = '', last = 0, sum = 0, n = 0
+  for (let t = 0; t < steps; t++) {
+    for (let c = 0; c < letters; c++) lp[t * N + to[c]] += p[t * letters + c]
+    let k = 0
+    for (let c = 0; c < N; c++) { const v = (lp[t * N + c] = Math.log(lp[t * N + c] + 1e-6)); if (v > lp[t * N + k]) k = c }
+    const b = lp[t * N + k]
+    for (let c = 0; c < N; c++) regret[t * N + c] = b - lp[t * N + c]
+    if (k) { sum += b; n++; if (k !== last) text += LET[k - 1] }
+    last = k
+  }
+  return { steps, regret, text: text.trim(), conf: n ? sum / n : -9 }
+}
+
+// Cost of reading a word somewhere in the line, against the reader's own best guess. Free start and end.
+const D = new Float64Array(400)
+function align({ regret, steps }, s) {
+  const m = 2 * s.length
+  if (m > 398) return 1e9
+  D.fill(1e9, 0, m + 1); D[0] = 0
+  let out = 1e9
+  for (let t = 0; t < steps; t++) {
+    const g = t * N, blank = regret[g]
+    for (let j = m; j > 0; j--) { // downwards, so that D[j-1] and D[j-2] are still the previous step
+      let v = Math.min(D[j], D[j - 1])
+      if (j & 1) { const c = s.charCodeAt(j >> 1); if (j > 2 && s.charCodeAt((j >> 1) - 1) !== c && D[j - 2] < v) v = D[j - 2]; D[j] = v + regret[g + IDX[c]] }
+      else D[j] = v + blank
+    }
+    if (D[m - 1] < out) out = D[m - 1]
+  }
+  return out
+}
+
+const code = (s, i) => (IDX[s.charCodeAt(i)] * N + IDX[s.charCodeAt(i + 1)]) * N + IDX[s.charCodeAt(i + 2)]
+
+export const NOTHING = { match: () => [] } // no catalogue: spines are read, no book is named
+
+export class Catalogue {
+  // text: one book per line, "title\tauthor\tseries\tvolume", most popular first. bin: 4 bytes of ISBN and 1 of popularity per book.
+  constructor(text, bin) {
+    this.text = text
+    const n = (this.n = bin.length / 5), at = (this.at = new Uint32Array(n + 1)), CODES = N * N * N, count = new Uint32Array(CODES + 1), stamp = new Int32Array(CODES).fill(-1)
+    this.bin = bin; this.pop = new Float32Array(n); this.norm = new Float32Array(n); this.vol = new Uint16Array(n)
+    const folded = new Array(n)
+    for (let i = 0, p = 0; i < n; i++) {
+      at[i] = p
+      const e = text.indexOf('\n', p), end = e < 0 ? text.length : e, f = (folded[i] = ' ' + fold(text.slice(p, text.lastIndexOf('\t', end - 1))) + ' ')
+      this.vol[i] = +text.slice(text.lastIndexOf('\t', end - 1) + 1, end) || 0
+      p = end + 1; this.pop[i] = bin[4 * n + i] / 32
+      for (let j = 0; j < f.length - 2; j++) { const c = code(f, j); if (stamp[c] !== i) { stamp[c] = i; count[c + 1]++ } }
+    }
+    at[n] = text.length + 1
+    for (let c = 0; c < CODES; c++) count[c + 1] += count[c]
+    const rows = (this.rows = new Uint32Array(count[CODES])), next = count.slice()
+    this.start = count; this.idf = new Float32Array(CODES)
+    for (let c = 0; c < CODES; c++) this.idf[c] = count[c + 1] > count[c] ? Math.log(n / (count[c + 1] - count[c])) : 0
+    stamp.fill(-1)
+    for (let i = 0; i < n; i++) {
+      const f = folded[i]
+      let s = 0
+      for (let j = 0; j < f.length - 2; j++) { const c = code(f, j); if (stamp[c] !== i) { stamp[c] = i; rows[next[c]++] = i; s += this.idf[c] ** 2 } }
+      this.norm[i] = s ** 0.4 + 8 // (length ** .5) ** .8
+    }
+    this.score = new Float32Array(n)
+    this.authors = new Map() // last name -> books, most popular first
+    for (let i = 0, p; i < n; i++) {
+      const a = fold(text.slice((p = text.indexOf('\t', at[i]) + 1), text.indexOf('\t', p))), l = a.slice(a.lastIndexOf(' ') + 1)
+      if (l.length > 3) { const b = this.authors.get(l); b ? b.length < 60 && b.push(i) : this.authors.set(l, [i]) }
+    }
+  }
+  work(i) {
+    const [t, a, s, n] = this.text.slice(this.at[i], this.at[i + 1] - 1).split('\t'), v = (this.bin[4 * i] | (this.bin[4 * i + 1] << 8) | (this.bin[4 * i + 2] << 16) | (this.bin[4 * i + 3] << 24)) >>> 0
+    const d = (v >>> 30 ? '979' : '978') + String(v & 0x3fffffff).padStart(9, '0'), k = [...d].reduce((x, c, j) => x + c * (1 + 2 * (j & 1)), 0)
+    return { title: t, author: a, series: s, volume: n, isbn: d + ((10 - (k % 10)) % 10), pop: this.pop[i] }
+  }
+  // Books sharing the rarest groups of three letters with the text.
+  near(s, n, numbers) {
+    s = ' ' + s + ' '
+    const sc = this.score.fill(0), codes = new Set()
+    for (let j = 0; j < s.length - 2; j++) codes.add(code(s, j))
+    for (const c of codes) { const v = this.idf[c] ** 2; for (let k = this.start[c]; k < this.start[c + 1]; k++) sc[this.rows[k]] += v }
+    const best = []
+    let least = 0
+    for (let i = 0; i < this.n; i++) {
+      if (!sc[i]) continue
+      const v = (sc[i] / this.norm[i]) * (1 + 0.03 * this.pop[i]) * (this.vol[i] && numbers.has(this.vol[i]) ? 1.6 : 1)
+      if (best.length < n || v > least) {
+        best.push([v, i])
+        if (best.length >= 2 * n) { best.sort((a, b) => b[0] - a[0]); best.length = n; least = best[n - 1][0] }
+      }
+    }
+    return best.sort((a, b) => b[0] - a[0]).slice(0, n).map((b) => b[1])
+  }
+  // lines of one spine, and other readings of the same print (whole) -> [{ s: score, ct: cost per title letter, ca: cost per author letter, ...book }] best first
+  match(lines, whole = []) {
+    const fit = (l) => l.text.replace(/[ \d]/g, '').length >= 3 && l.conf > -0.9, own = lines.filter(fit), J = own.length, ls = [...own, ...whole.filter(fit)]
+    if (!ls.length) return []
+    const numbers = new Set(lines.filter((l) => l.conf > -0.7).flatMap((l) => l.text.match(/\d+/g) || []).map(Number))
+    const ids = new Set(J ? this.near(own.map((l) => l.text).join(' '), 60, numbers) : [])
+    for (const l of ls) if (l.text.length >= 5) for (const i of this.near(l.text, 40, numbers)) ids.add(i)
+    for (const l of ls) for (const w of l.text.split(' ')) for (const i of this.authors.get(w) || []) ids.add(i)
+    const cost = new Map(), R = (s) => { let r = cost.get(s); if (!r) cost.set(s, (r = ls.map((l) => align(l, s)))); return r }
+    const long = (l) => l.text.replace(/\bcollectif\b| /g, '').length, // "Collectif" stands for the author
+      read = Math.max(own.reduce((a, l) => a + long(l), 0), ...ls.slice(J).map(long)), out = []
+    for (const i of ids) {
+      const w = this.work(i), t = fold(w.title), n = t.replaceAll(' ', '').length
+      if (!n) continue
+      let ct = Math.min(...R(t))
+      const ws = t.split(' ')
+      if (J > 1) for (let k = 1; ws.length > 2 && k < ws.length; k++) { // long titles may be printed on two rows
+        const x = R(ws.slice(0, k).join(' ')), y = R(ws.slice(k).join(' '))
+        for (let a = 0; a < J; a++) for (let b = 0; b < J; b++) if (a !== b) ct = Math.min(ct, x[a] + y[b] + 1.5)
+      }
+      // The surname must be readable, the other names then add to the evidence.
+      const names = fold(w.author).split(' ').filter((p) => p.length > 2 && !ws.includes(p)).map((p) => ({ p, n: p.length, c: Math.min(...R(p)) / p.length }))
+      const main = names.slice(-2).reduce((a, p) => (!a || p.c < a.c ? p : a), null), ca = main?.c ?? 9
+      const seen = ca < 1.5 ? names.slice(-3).filter((p) => p.c < 1.5) : main ? [main] : [], na = seen.reduce((a, p) => a + p.n, 0), au = seen.reduce((a, p) => a + Math.max(0, 2.2 - p.c) * Math.min(p.n, 9), 0)
+      // Series and volume: "One Piece 63" is another book than "One Piece 62".
+      const serie = fold(w.series), sn = serie.replaceAll(' ', '').length, sc = sn > 2 ? Math.min(...R(serie)) / sn : 9, se = sc < 1.2 ? (2.2 - sc) * sn : 0
+      const vol = w.volume ? (numbers.has(+w.volume) ? 5 : -2) : 0
+      // evidence: letters explained, minus what reading this title costs, minus letters left unexplained
+      const rest = read - (au ? na : 0) - (se ? sn : 0), more = au + se + vol + 0.9 * w.pop, full = 2.2 * n - ct + more - 0.55 * Math.max(0, rest - n)
+      // Comics often print only the series and the number.
+      const short = se && vol > 0 ? more - 0.55 * Math.max(0, rest) : -99
+      out.push({ ...w, ...(short > full ? { ct: sc, s: short } : { ct: ct / n, s: full }), ca, cl: names.at(-1)?.c ?? 9, vol, left: Math.max(0, rest - n) / read })
+    }
+    // "Sylvia Plath" on a spine is the author far more often than a book about the author.
+    const by = new Set(out.map((w) => fold(w.author)))
+    const writer = (t) => by.has(t) || (this.authors.get(t.slice(t.lastIndexOf(' ') + 1)) || []).some((i) => fold(this.work(i).author) === t)
+    for (const w of out) { const t = fold(w.title); if ((t.includes(' ') && writer(t)) || /^(le )?collectif$/.test(t)) w.s -= 25 }
+    return out.sort((a, b) => b.s - a.s)
+  }
+}
+
+const LEFT = 0.3 // part of the print that a title alone may leave unexplained: "The Intelligent Enneagram" is not "Intelligent ?"
+// -> { book, sure } ; book is null when nothing fits well enough to be shown
+export function verdict(r) {
+  if (!r.length) return { book: null, sure: false }
+  const w = r[0], t = fold(w.title), n = t.replaceAll(' ', '').length
+  // Another volume of the same series counts as another book, unless the number was read on the spine.
+  const other = r.find((x) => fold(x.title) !== t || (x.volume && w.volume && x.volume !== w.volume && w.vol <= 0))?.s ?? -99, rival = r.find((x) => fold(x.title) === t && fold(x.author) !== fold(w.author))?.s ?? -99
+  const good = w.ct < 1.1 && w.s - other > 3, clear = w.s - rival > 2
+  // A lone surname on a spine is the author, not a book called like that. And a few garbled letters can fit many short titles: hence the least score.
+  const self = !t.includes(' ') && n > 5 && fold(w.author).split(' ').some((p) => p.startsWith(t.slice(0, 5)))
+  return { book: good || (w.ct < 1.4 && w.s - other > 1.5 && n > 5) ? w : null, sure: good && !self && ((w.cl < 1.1 && (w.s > 32 || w.vol > 0) && n >= 4) || (clear && w.left < LEFT && ((n >= 14 && w.ct < 0.6) || (n >= 10 && w.ct < 0.3 && w.s - other > 10)))) }
+}

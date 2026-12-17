@@ -1,0 +1,11 @@
+shelfreader
+Copyright 2026 the shelfreader authors
+
+models/reader.onnx and training/reader.py are derived from PP-OCRv6 small (text recognition)
+by the PaddlePaddle authors, Apache License 2.0, https://github.com/PaddlePaddle/PaddleOCR
+Changes: output layer reduced to Latin letters, weights retrained on book spines, stored in 16 bits.
+
+models/finder.onnx starts from the MobileNetV3-large ImageNet weights of torchvision,
+BSD 3-Clause License, Copyright (c) Soumith Chintala 2016, https://github.com/pytorch/vision
+
+Photos used for training and tests: see CREDITS.md.

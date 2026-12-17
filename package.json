@@ -1,0 +1,42 @@
+{
+  "name": "shelfreader",
+  "version": "0.1.0",
+  "description": "Reads the books on a shelf from one photo, entirely on the device",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/volnt/shelfreader.git"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core.js",
+    "./models/*": "./models/*"
+  },
+  "bin": {
+    "shelfreader": "bin/shelfreader.mjs"
+  },
+  "files": [
+    "src",
+    "models",
+    "bin",
+    "LICENSE",
+    "NOTICE",
+    "CREDITS.md",
+    "MODEL_CARD.md"
+  ],
+  "scripts": {
+    "sizes": "node bin/shelfreader.mjs sizes",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "onnxruntime-node": "1.31.1",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}
