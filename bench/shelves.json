@@ -298,7 +298,8 @@
     "title": "Carry On",
     "author": "Schneier"
    }
-  ]
+  ],
+  "set": "tune"
  },
  {
   "file": "programming.jpg",
@@ -363,7 +364,8 @@
     "title": "Software Construction and Data Structures with Ada 95",
     "author": "Feldman"
    }
-  ]
+  ],
+  "set": "tune"
  },
  {
   "file": "kitchen.jpg",
@@ -490,7 +492,8 @@
    "NOMOS Glashütte",
    "ぐりとぐら",
    "なかがわ"
-  ]
+  ],
+  "set": "tune"
  },
  {
   "file": "piles.jpg",
@@ -679,7 +682,8 @@
     "title": "QED",
     "author": "Feynman"
    }
-  ]
+  ],
+  "set": "tune"
  },
  {
   "file": "dictionaries.jpg",
@@ -779,6 +783,817 @@
    "Georgian English",
    "Svensk engelsk",
    "Lonely Planet"
+  ],
+  "set": "tune"
+ },
+ {
+  "file": "witchcraft-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pile_of_books_about_Wicca_2.JPG",
+  "author": "HelenOnline",
+  "licence": "CC BY-SA 3.0",
+  "note": "One pile on a table",
+  "set": "tune",
+  "books": [
+   {
+    "title": "Witchcraft for Tomorrow",
+    "author": "Doreen Valiente"
+   },
+   {
+    "title": "An ABC of Witchcraft",
+    "author": "Doreen Valiente"
+   },
+   {
+    "title": "Wicca",
+    "author": "Vivianne Crowley"
+   },
+   {
+    "title": "People of the Earth",
+    "author": "Ellen Evert Hopman, Lawrence Bond"
+   },
+   {
+    "title": "The Spiral Dance",
+    "author": "Starhawk"
+   },
+   {
+    "title": "Wicca: A Guide for the Solitary Practitioner",
+    "author": "Cunningham"
+   },
+   {
+    "title": "Sabbats",
+    "author": "McCoy"
+   },
+   {
+    "title": "Ancient Ways",
+    "author": "Campanelli"
+   },
+   {
+    "title": "Wheel of the Year",
+    "author": "Campanelli"
+   },
+   {
+    "title": "The Encyclopedia of Witches, Witchcraft & Wicca",
+    "author": "Guiley"
+   }
+  ]
+ },
+ {
+  "file": "design-library.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_08_English_April-2012.JPG",
+  "author": "Sasa 38300",
+  "licence": "CC BY-SA 3.0",
+  "note": "Library shelf, close, call number labels over the titles",
+  "set": "tune",
+  "books": [
+   {
+    "title": "Impressive: Printmaking, Letterpress & Graphic Design"
+   },
+   {
+    "title": "Illustrator Illustrated No. 1"
+   },
+   {
+    "title": "Illustrator Illustrated 2"
+   },
+   {
+    "title": "Art Directors' Index to Illustration, Graphics & Design"
+   },
+   {
+    "title": "Sustainable Graphic Design",
+    "author": "Jedlička"
+   },
+   {
+    "title": "Sticky Graphics",
+    "author": "Carolyn Knight"
+   },
+   {
+    "title": "Design Basics Index",
+    "author": "Krause"
+   },
+   {
+    "title": "Graphic Design Solutions"
+   },
+   {
+    "title": "Design Anarchy"
+   },
+   {
+    "title": "Lemon Poppy Seed"
+   },
+   {
+    "title": "The Thames and Hudson Encyclopaedia of Graphic Design + Designers"
+   },
+   {
+    "title": "Looking Closer"
+   },
+   {
+    "title": "Looking Closer 2"
+   },
+   {
+    "title": "Looking Closer 3"
+   },
+   {
+    "title": "Looking Closer Four"
+   },
+   {
+    "title": "Looking Closer Five"
+   },
+   {
+    "title": "Graphic Design: The New Basics",
+    "author": "Lupton, Phillips"
+   }
+  ],
+  "optional": [
+   "It's a Matter of Illustration",
+   "Japan-ness in Architecture",
+   "Graphic Designers"
+  ]
+ },
+ {
+  "file": "esperanto-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cundoki.jpg",
+  "author": "Alifono",
+  "licence": "CC BY-SA 4.0",
+  "note": "One tall pile, several languages",
+  "set": "tune",
+  "books": [
+   {
+    "title": "Ni devas vivi"
+   },
+   {
+    "title": "We Europeans",
+    "author": "Richard Hill"
+   },
+   {
+    "title": "Linguanomics",
+    "author": "Gabrielle Hogan-Brun"
+   },
+   {
+    "title": "Bonvenon en nia mondo",
+    "author": "Bent Jensenius"
+   },
+   {
+    "title": "Een wereldtaal",
+    "author": "Marc van Oostendorp"
+   },
+   {
+    "title": "Linguistic Imperialism Continued",
+    "author": "Robert Phillipson"
+   },
+   {
+    "title": "Lingva arto"
+   },
+   {
+    "title": "Promenante tra la lingvoj",
+    "author": "André Cherpillod"
+   },
+   {
+    "title": "Le défi des langues",
+    "author": "Claude Piron"
+   },
+   {
+    "title": "Dangerous Language: Esperanto under Hitler and Stalin",
+    "author": "Ulrich Lins"
+   },
+   {
+    "title": "L'homme qui a défié Babel",
+    "author": "René Centassi, Henri Masson"
+   },
+   {
+    "title": "Languages in a Globalising World",
+    "author": "Maurais, Morris"
+   },
+   {
+    "title": "Towards an Ecology of World Languages",
+    "author": "Calvet"
+   },
+   {
+    "title": "Every Word is a Bird We Teach to Sing",
+    "author": "Daniel Tammet"
+   },
+   {
+    "title": "We are the Romani People",
+    "author": "Ian Hancock"
+   },
+   {
+    "title": "Monumente pri Esperanto",
+    "author": "Hugo Röllinger"
+   },
+   {
+    "title": "Esperanto",
+    "author": "I. F. Bociort"
+   },
+   {
+    "title": "Esperanto 1887-2012"
+   },
+   {
+    "title": "Linguistic Justice for Europe & for the World",
+    "author": "Van Parijs"
+   },
+   {
+    "title": "Nia diligenta kolegaro"
+   },
+   {
+    "title": "Historio de la esperanta literaturo",
+    "author": "Minnaja, Silfer"
+   },
+   {
+    "title": "La arto labori kune"
+   },
+   {
+    "title": "Debout dans Babel"
+   },
+   {
+    "title": "Bonan tagon! Mia nomo estas Parzival'"
+   }
+  ]
+ },
+ {
+  "file": "french-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bibliography_-_GooDiff_or_how_free_software_could_help_us_from_the_legal_gray_goo%3F_(4137514619).jpg",
+  "author": "Alexandre Dulaunoy from Les Bulles, Chiny, Belgium",
+  "licence": "CC BY-SA 2.0",
+  "note": "French books in a pile, very close",
+  "set": "final",
+  "books": [
+   {
+    "title": "Le bluff technologique",
+    "author": "Jacques Ellul"
+   },
+   {
+    "title": "Le manifeste de 1971, L'avenir de la société industrielle",
+    "author": "Theodore Kaczynski"
+   },
+   {
+    "title": "L'immatériel",
+    "author": "André Gorz"
+   },
+   {
+    "title": "Œuvres complètes Volume 1",
+    "author": "Ivan Illich"
+   },
+   {
+    "title": "Free Software, Free Society",
+    "author": "Richard M. Stallman"
+   },
+   {
+    "title": "Modulations",
+    "author": "Peter Shapiro"
+   }
+  ]
+ },
+ {
+  "file": "boite-a-livres.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_%C3%A0_livres,_chemin_des_Grandes_Terres_(Neyron).jpg",
+  "author": "Benoît Prieur",
+  "licence": "CC0",
+  "note": "French street library, words printed across the spines",
+  "set": "final",
+  "books": [
+   {
+    "title": "L'amant de Lady Chatterley",
+    "author": "D.H. Lawrence"
+   },
+   {
+    "title": "La vie quotidienne au temps des pharaons, La vie de Van Gogh, La fin du monde",
+    "author": "Fersen"
+   },
+   {
+    "title": "Faux jour, Le vivier, Le mort saisit le vif, La tête sur les épaules",
+    "author": "Henri Troyat"
+   },
+   {
+    "title": "Un sac de billes",
+    "author": "Joseph Joffo"
+   },
+   {
+    "title": "La dentellière d'Alençon",
+    "author": "Janine Montupet"
+   },
+   {
+    "title": "Portrait d'un artiste",
+    "author": "Alain Duhamel"
+   },
+   {
+    "title": "L'œil du lapin",
+    "author": "Cavanna"
+   },
+   {
+    "title": "La cendre et le feu",
+    "author": "Simone Pesquiès-Courbier"
+   },
+   {
+    "title": "L'herbe d'or",
+    "author": "Pierre Jakez Hélias"
+   },
+   {
+    "title": "L'abbé Pierre",
+    "author": "Bernard Chevallier"
+   },
+   {
+    "title": "Merci pour ce moment",
+    "author": "Valérie Trierweiler"
+   },
+   {
+    "title": "N'ayez pas peur",
+    "author": "André Frossard"
+   }
+  ],
+  "optional": [
+   "Si vous aimez lire servez vous",
+   "Merci de ne pas rapporter",
+   "Christian Zuber"
+  ]
+ },
+ {
+  "file": "autism-french-english.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Books_about_autism_-_french_and_english.jpg",
+  "author": "Tsaag Valren",
+  "licence": "CC BY 4.0",
+  "note": "Home shelf, French and English, seen from below",
+  "set": "final",
+  "books": [
+   {
+    "title": "Si l'autisme n'est pas une maladie, qu'est-ce ?",
+    "author": "Laurent Mottron"
+   },
+   {
+    "title": "Guide de survie de la personne autiste",
+    "author": "Jean-Philippe Piat"
+   },
+   {
+    "title": "Comprendre l'autisme pour les nuls"
+   },
+   {
+    "title": "Enquête aux Archives Freud",
+    "author": "Jeffrey Masson"
+   },
+   {
+    "title": "Autisme : j'accuse !",
+    "author": "Hugo Horiot"
+   },
+   {
+    "title": "NeuroTribes",
+    "author": "Steve Silberman"
+   },
+   {
+    "title": "The Pattern Seekers",
+    "author": "Simon Baron-Cohen"
+   },
+   {
+    "title": "Des gènes, des synapses, des autismes",
+    "author": "Thomas Bourgeron"
+   },
+   {
+    "title": "Autisme : Les Écrits Fondateurs d'Hans Asperger",
+    "author": "Rebecchi Kevin"
+   },
+   {
+    "title": "The Autism Matrix",
+    "author": "Eyal"
+   },
+   {
+    "title": "Les enfants d'Asperger",
+    "author": "Edith Sheffer"
+   },
+   {
+    "title": "Le bizarre incident du chien pendant la nuit",
+    "author": "Mark Haddon"
+   },
+   {
+    "title": "Éloge du voyage à l'usage des autistes et de ceux qui ne le sont pas assez",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Je suis à l'est !",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Je suis né un jour bleu",
+    "author": "Daniel Tammet"
+   },
+   {
+    "title": "Si on me touche, je n'existe plus",
+    "author": "Donna Williams"
+   },
+   {
+    "title": "Sais-tu pourquoi je saute ?",
+    "author": "Naoki Higashida"
+   },
+   {
+    "title": "De l'amour en Autistan",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Voyages en Autistan 2",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Voyages en Autistan",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Ils sont parmi nous",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Nos intelligences multiples",
+    "author": "Josef Schovanec"
+   }
+  ]
+ },
+ {
+  "file": "adoption-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Selected_Adoption_Titles.jpg",
+  "author": "Severance74",
+  "licence": "CC0",
+  "note": "One tall pile, close and sharp",
+  "set": "final",
+  "books": [
+   {
+    "title": "Surviving the White Gaze",
+    "author": "Rebecca Carroll"
+   },
+   {
+    "title": "Adoptionland: From Orphans to Activists"
+   },
+   {
+    "title": "Whatever Next?",
+    "author": "Josephine Jay, Adaline Bara, Hannah Feben-Smith"
+   },
+   {
+    "title": "Genetic Stigma in Law and Literature",
+    "author": "Alice Diver"
+   },
+   {
+    "title": "I Would Meet You Anywhere",
+    "author": "Ito"
+   },
+   {
+    "title": "A Ghost at Heart's Edge",
+    "author": "Susan Ito, Tina Cervin"
+   },
+   {
+    "title": "The Adoption Triangle",
+    "author": "Arthur D. Sorosky"
+   },
+   {
+    "title": "Searching for Life",
+    "author": "Arditti"
+   },
+   {
+    "title": "Jean Paton and the Struggle to Reform American Adoption",
+    "author": "Carp"
+   },
+   {
+    "title": "The Baby Thief",
+    "author": "Barbara Bisantz Raymond"
+   },
+   {
+    "title": "A Living Remedy",
+    "author": "Nicole Chung"
+   },
+   {
+    "title": "Beggars and Choosers",
+    "author": "Rickie Solinger"
+   },
+   {
+    "title": "Living Downstream",
+    "author": "Sandra Steingraber"
+   },
+   {
+    "title": "The Child Catchers",
+    "author": "Kathryn Joyce"
+   },
+   {
+    "title": "A Child of the Indian Race",
+    "author": "White Hawk"
+   },
+   {
+    "title": "Relinquished",
+    "author": "Gretchen Sisson"
+   },
+   {
+    "title": "Woman of Interest",
+    "author": "Tracy O'Neill"
+   },
+   {
+    "title": "Who Is a Worthy Mother?",
+    "author": "Wellington"
+   },
+   {
+    "title": "Invisible Boy",
+    "author": "Harrison Mooney"
+   }
+  ],
+  "optional": [
+   "Twice Born",
+   "Betty Jean Lifton"
+  ]
+ },
+ {
+  "file": "kashmir-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pile_of_books_on_Kashmir.jpg",
+  "author": "DiplomatTesterMan",
+  "licence": "CC BY-SA 4.0",
+  "note": "One pile, close, lamp light",
+  "set": "final",
+  "books": [
+   {
+    "title": "In a State of Violent Peace",
+    "author": "Meera Khanna"
+   },
+   {
+    "title": "Kashmir Diary",
+    "author": "Arjun Ray"
+   },
+   {
+    "title": "Kashmir: The Vajpayee Years",
+    "author": "A.S. Dulat"
+   },
+   {
+    "title": "My Kashmir: The Dying of the Light",
+    "author": "Wajahat Habibullah"
+   },
+   {
+    "title": "Kashmir: The Case for Freedom",
+    "author": "Tariq Ali"
+   },
+   {
+    "title": "Article 370",
+    "author": "Noorani"
+   },
+   {
+    "title": "Kashmir 1947",
+    "author": "Jha"
+   },
+   {
+    "title": "Paradise at War",
+    "author": "Radha Kumar"
+   },
+   {
+    "title": "The Line of Control",
+    "author": "Happymon Jacob"
+   },
+   {
+    "title": "Bonding with Kashmir",
+    "author": "Sanjay Nahar"
+   },
+   {
+    "title": "Between the Great Divide",
+    "author": "Anam Zakaria"
+   },
+   {
+    "title": "Gilgit-Baltistan and its Saga of Unending Human Rights Violations",
+    "author": "Alok Bansal"
+   },
+   {
+    "title": "The Kashmir Dispute",
+    "author": "A.G. Noorani"
+   },
+   {
+    "title": "Where Borders Bleed",
+    "author": "Rajiv Dogra"
+   }
+  ]
+ },
+ {
+  "file": "design-careers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_28_English_April-2012.JPG",
+  "author": "Sasa 38300",
+  "licence": "CC BY-SA 3.0",
+  "note": "Library shelf, call number labels over the titles",
+  "set": "final",
+  "books": [
+   {
+    "title": "Designing a Digital Portfolio"
+   },
+   {
+    "title": "Designing Creative Portfolios",
+    "author": "Gregg Berryman"
+   },
+   {
+    "title": "The Big Book of Self-Promotion"
+   },
+   {
+    "title": "Preparing for a Career in Media"
+   },
+   {
+    "title": "The Education of an Art Director",
+    "author": "Heller, Vienne"
+   },
+   {
+    "title": "Building Design Portfolios",
+    "author": "Sara Eisenman"
+   },
+   {
+    "title": "How to Grow as a Graphic Designer",
+    "author": "Fishel"
+   },
+   {
+    "title": "Starting Your Career as a Freelance Illustrator or Graphic Designer",
+    "author": "Fleishman"
+   },
+   {
+    "title": "Careers by Design",
+    "author": "Goldfarb"
+   },
+   {
+    "title": "The Design Entrepreneur",
+    "author": "Steven Heller, Lita Talarico"
+   },
+   {
+    "title": "Becoming a Graphic Designer",
+    "author": "Heller, Fernandes"
+   },
+   {
+    "title": "Becoming a Graphic Designer",
+    "author": "Heller, Fernandes"
+   },
+   {
+    "title": "Marketing Illustration",
+    "author": "Heller, Marshall"
+   },
+   {
+    "title": "Art Direction Explained, At Last!",
+    "author": "Steven Heller, Véronique Vienne"
+   },
+   {
+    "title": "Design Matters: Portfolios"
+   },
+   {
+    "title": "Field Guide: How to be a Graphic Designer"
+   },
+   {
+    "title": "The Practical Guide to Information Design",
+    "author": "Lipton"
+   },
+   {
+    "title": "The Graphic Designer's Guide to Portfolio Design",
+    "author": "Myers"
+   },
+   {
+    "title": "Graphic Design Portfolio Strategies for Print and Digital Media",
+    "author": "Rowe, Will, Linton"
+   },
+   {
+    "title": "Art Directing Projects for Print"
+   },
+   {
+    "title": "Talent is Not Enough: Business Secrets for Designers"
+   },
+   {
+    "title": "How to be a Graphic Designer, Without Losing Your Soul",
+    "author": "Adrian Shaughnessy"
+   },
+   {
+    "title": "Graphic Design: A User's Manual",
+    "author": "Adrian Shaughnessy"
+   },
+   {
+    "title": "Graphic Design: A User's Manual",
+    "author": "Adrian Shaughnessy"
+   },
+   {
+    "title": "Start Your Own Graphic Design Business"
+   },
+   {
+    "title": "Managing the Design Process: Concept Development"
+   },
+   {
+    "title": "Managing the Design Process: Implementing Design"
+   },
+   {
+    "title": "How to Create a Portfolio & Get Hired",
+    "author": "Fig Taylor"
+   }
+  ],
+  "optional": [
+   "The Fundamentals of Graphic Design",
+   "Nini's Best Logos & Symbols"
+  ]
+ },
+ {
+  "file": "fantasy-flash.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:My_Bookshelf..._(6150309632).jpg",
+  "author": "Catherine from Australia",
+  "licence": "CC BY 2.0",
+  "note": "Home shelf with flash, decorated lettering",
+  "set": "final",
+  "books": [
+   {
+    "title": "The Absolute Sandman Volume IV",
+    "author": "Neil Gaiman"
+   },
+   {
+    "title": "Lady Cottington's Pressed Fairy Book"
+   },
+   {
+    "title": "Lady Cottington's Fairy Album"
+   },
+   {
+    "title": "The Goblin Companion",
+    "author": "Brian Froud, Terry Jones"
+   },
+   {
+    "title": "The Dragon Chronicles"
+   },
+   {
+    "title": "Avatar: The Last Airbender, The Art of the Animated Series"
+   },
+   {
+    "title": "Ballets Russes: The Art of Costume"
+   },
+   {
+    "title": "Discovering the Powerhouse Museum",
+    "author": "Terence Measham"
+   },
+   {
+    "title": "George Lucas: The Creative Impulse",
+    "author": "Champlin"
+   },
+   {
+    "title": "Star Wars: The Magic of Myth",
+    "author": "Mary Henderson"
+   },
+   {
+    "title": "The Complete Phantom of the Opera"
+   },
+   {
+    "title": "OH Emission from Shock Waves",
+    "author": "C.R. Braiding"
+   },
+   {
+    "title": "Star Formation and the Hall Effect",
+    "author": "C.R. Braiding"
+   }
+  ]
+ },
+ {
+  "file": "ancient-philosophy.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_about_ancient_philosophy_(1).jpg",
+  "author": "Roman Eisele",
+  "licence": "CC BY-SA 4.0",
+  "note": "Home shelf, sharp, mostly German",
+  "set": "final",
+  "books": [
+   {
+    "title": "Gesammelte Aufsätze II",
+    "author": "Ebert"
+   },
+   {
+    "title": "Griechen",
+    "author": "Schrödinger"
+   },
+   {
+    "title": "The Physical World of the Greeks",
+    "author": "S. Sambursky"
+   },
+   {
+    "title": "Antike Themen und ihre moderne Verwandlung",
+    "author": "Bubner"
+   },
+   {
+    "title": "Shame and Necessity",
+    "author": "Williams"
+   },
+   {
+    "title": "Antike Denker über den Staat",
+    "author": "Adomeit"
+   },
+   {
+    "title": "Griechisches Rechtsdenken",
+    "author": "Erik Wolf"
+   },
+   {
+    "title": "Griechisches Rechtsdenken",
+    "author": "Erik Wolf"
+   },
+   {
+    "title": "Einführung in die Philosophie des Mythos",
+    "author": "Brisson"
+   },
+   {
+    "title": "Glaubten die Griechen an ihre Mythen?",
+    "author": "Veyne"
+   },
+   {
+    "title": "Die Theorie des Schönen in der Antike",
+    "author": "Grassi"
+   },
+   {
+    "title": "Geschichte der Sprachtheorie",
+    "author": "Schmitter"
+   },
+   {
+    "title": "Die Geschichte der Sprachphilosophie",
+    "author": "Eugenio Coseriu"
+   },
+   {
+    "title": "Philosophen der Antike I",
+    "author": "Ricken"
+   },
+   {
+    "title": "Philosophen der Antike II",
+    "author": "Ricken"
+   }
   ]
  }
 ]

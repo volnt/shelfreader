@@ -64,7 +64,7 @@ export function order(q) {
 }
 
 // Connected areas of the map -> full rectangles in photo pixels (the middle grown back).
-function quads({ w, h }, m, thr, least) {
+export function quads({ w, h }, m, thr, least, grow = (t) => t / (1 - 2 * SHRINK) - t) {
   const seen = new Uint8Array(w * h), stack = new Int32Array(w * h), out = []
   for (let s = 0; s < w * h; s++) {
     if (seen[s] || m[s] <= thr) continue
@@ -86,7 +86,7 @@ function quads({ w, h }, m, thr, least) {
       if (inner < 4) edge.push([x, y])
     }
     if (n < least) continue
-    const r = minRect(edge), bw = r.bw + 1, bh = r.bh + 1, t = Math.min(bw, bh), g = t / (1 - 2 * SHRINK) - t
+    const r = minRect(edge), bw = r.bw + 1, bh = r.bh + 1, g = grow(Math.min(bw, bh), Math.max(bw, bh))
     const a = (bw + g), b = (bh + g), cx = (r.cx + 0.5) * 2, cy = (r.cy + 0.5) * 2, q = []
     for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) q.push(cx + i * a * r.ux - j * b * r.uy, cy + i * a * r.uy + j * b * r.ux)
     out.push({ q: order(q), conf: sum / n, fill: n / (bw * bh) })
@@ -103,14 +103,14 @@ function depth(q, x, y) {
 }
 
 // Text lines that belong to one spine whose outline was missed: same direction, on the same axis, close to each other.
-function gather(lines) {
+function gather(lines, { gap = 4, level = 0.45 } = {}, walls = []) {
   const groups = []
   for (const l of lines.sort((a, b) => size(b.q)[0] - size(a.q)[0])) {
     const [len, th] = size(l.q), [x, y] = centre(l.q)
     const g = groups.find((ls) => ls.some((k) => {
       const [L, T] = size(k.q), [X, Y] = centre(k.q), ux = (k.q[2] - k.q[0]) / L, uy = (k.q[3] - k.q[1]) / L, vx = (l.q[2] - l.q[0]) / len, vy = (l.q[3] - l.q[1]) / len
       const along = Math.abs((x - X) * ux + (y - Y) * uy) - (L + len) / 2, across = Math.abs((y - Y) * ux - (x - X) * uy)
-      return ux * vx + uy * vy > 0.97 && Math.max(T, th) < 3 * Math.min(T, th) && across < 0.45 * Math.max(T, th) && along < 4 * Math.max(T, th) && along > -0.3 * Math.min(L, len)
+      return ux * vx + uy * vy > 0.97 && Math.max(T, th) < 3 * Math.min(T, th) && across < level * Math.max(T, th) && along < gap * Math.max(T, th) && along > -0.3 * Math.min(L, len)
     }))
     g ? g.push(l) : groups.push([l])
   }
@@ -126,17 +126,52 @@ function around(qs) {
 }
 
 const slant = (a, b) => { const [l] = size(a), [m] = size(b); return Math.abs(((a[2] - a[0]) * (b[2] - b[0]) + (a[3] - a[1]) * (b[3] - b[1])) / l / m) }
+const half = ({ data, w, h }) => {
+  const W = w >> 1, H = h >> 1, out = new Uint8ClampedArray(W * H * 4)
+  for (let y = 0, o = 0; y < H; y++) for (let x = 0; x < W; x++, o += 4) for (let c = 0, i = (2 * y * w + 2 * x) * 4; c < 4; c++, i++) out[o + c] = (data[i] + data[i + 4] + data[i + 4 * w] + data[i + 4 * w + 4]) / 4
+  return { data: out, w: W, h: H }
+}
+const bounds = (q) => [Math.min(q[0], q[2], q[4], q[6]), Math.min(q[1], q[3], q[5], q[7]), Math.max(q[0], q[2], q[4], q[6]), Math.max(q[1], q[3], q[5], q[7])]
+// Part of quad a that lies inside quad b, from a grid of points.
+function inside(a, b) {
+  const A = bounds(a), B = bounds(b)
+  if (A[0] > B[2] || B[0] > A[2] || A[1] > B[3] || B[1] > A[3]) return 0
+  let n = 0
+  for (let i = 0.5; i < 12; i++) for (let j = 0.5; j < 4; j++) { const u = i / 12, v = j / 4; if (depth(b, a[0] + (a[2] - a[0]) * u + (a[6] - a[0]) * v, a[1] + (a[3] - a[1]) * u + (a[7] - a[1]) * v) > 0) n++ }
+  return n / 48
+}
+// Two looks at the photo: small print is found at full size, large titles and thick spines at half size.
+function blend(a, b, large) {
+  const thin = (t) => size(t.q)[1], out = []
+  const B = b.filter((t) => thin(t) >= large), A = a.filter((t) => !B.some((k) => inside(t.q, k.q) > 0.5 && (thin(t) < 0.75 * thin(k) || inside(k.q, t.q) < 0.75 || k.conf > t.conf)))
+  out.push(...A, ...B.filter((k) => !A.some((t) => inside(k.q, t.q) > 0.5 || inside(t.q, k.q) > 0.5)))
+  return out
+}
 // -> [{ q, lines: [quad], found }] one entry per spine that carries text. found: its outline was seen, not only its text.
-export async function find(run, img, tick) {
-  const m = await heat(run, img, tick), texts = quads(m, m.maps[2], 0.4, 14).filter((t) => Math.min(...size(t.q)) >= 5)
-  let spines = quads(m, m.maps[0], 0.5, 60).filter((s) => s.fill > 0.7).map((s) => ({ ...s, lines: [] }))
+export async function find(run, img, tick, opt = {}) {
+  const look = async (im, k, tick) => {
+    const m = await heat(run, im, tick), up = (l) => l.map((x) => ({ ...x, q: x.q.map((v) => v * k) }))
+    return { texts: up(quads(m, m.maps[2], 0.4, 14).filter((t) => Math.min(...size(t.q)) >= 5)), spines: up(quads(m, m.maps[0], 0.5, 60).filter((s) => s.fill > 0.7)) }
+  }
+  const one = await look(img, 1, tick)
+  let { texts, spines } = one
+  if (opt.two) {
+    const two = await look(half(img), 2)
+    if (opt.two & 1) texts = blend(texts, two.texts, opt.large ?? 24)
+    if (opt.two & 2) spines = blend(spines, two.spines, opt.wide ?? 50)
+  }
+  if (opt.texts) texts = await opt.texts(img)
+  spines = spines.map((s) => ({ ...s, lines: [] }))
   // Walls and planks are sometimes taken for a giant spine: books of one shelf are never that different in thickness.
-  const thick = spines.filter((s) => size(s.q)[0] > 4 * size(s.q)[1]).map((s) => size(s.q)[1]).sort((a, b) => a - b), usual = thick[thick.length >> 1]
-  if (usual) spines = spines.filter((s) => size(s.q)[1] < 3.3 * usual)
+  // Counted by area, so that specks do not decide. Outlines that cover less than the print itself say nothing of the shelf.
+  const area = (l) => l.reduce((a, x) => a + size(x.q)[0] * size(x.q)[1], 0), thick = spines.filter((s) => size(s.q)[0] > 4 * size(s.q)[1]).sort((a, b) => size(a.q)[1] - size(b.q)[1])
+  let usual = 0
+  if (thick.length > 5 && area(thick) > 1.5 * area(texts.filter((t) => t.conf > 0.6))) { let left = area(thick) / 2; usual = size(thick.find((s) => (left -= area([s])) <= 0).q)[1] }
+  if (usual) spines = spines.filter((s) => size(s.q)[1] < (opt.fat ?? 3.3) * usual)
   const loose = []
   for (const t of texts) {
     const [x, y] = centre(t.q), [l, h] = size(t.q)
-    if (usual && h > 1.6 * usual) continue // wood grain, shadows
+    if (usual && h > (opt.tall ?? 1.6) * usual) continue // wood grain, shadows
     let best = null, d = -2
     for (const s of spines) {
       const k = depth(s.q, x, y)
@@ -145,7 +180,7 @@ export async function find(run, img, tick) {
     }
     best ? best.lines.push(t.q) : loose.push(t)
   }
-  return [...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })), ...gather(loose).map((g) => ({ q: around(g.map((l) => l.q)), lines: g.map((l) => l.q), found: false }))]
+  return [...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })), ...gather(loose, opt).map((g) => ({ q: around(g.map((l) => l.q)), lines: g.map((l) => l.q), found: false }))]
 }
 
 const cubic = (t) => { const a = -0.75, u = 1 - t, f = (x) => ((a + 2) * x - (a + 3)) * x * x + 1, g = (x) => ((a * x - 5 * a) * x + 8 * a) * x - 4 * a; return [g(1 + t), f(t), f(u), g(1 + u)] }

@@ -48,7 +48,7 @@ def line_image(*a):
 
 def _line_image(text, h, col, stretch=None):
     """One text line as an RGBA picture, tight around the letters."""
-    f = font(h * 1.15); sp = random.choice([0, 0, 0, 0, 1, 2, 3]) * h / 40; x = 0; l, t, r, b = f.getbbox(text)
+    f = font(h * 1.15); sp = random.choice([0, 0, 0, 0, 0, 1, 2, 3, random.uniform(4, 22)]) * h / 40; x = 0; l, t, r, b = f.getbbox(text)
     if sp:
         w = int(sum(f.getlength(c) + sp for c in text)) + 8
     else: w = r + 8
@@ -61,8 +61,10 @@ def _line_image(text, h, col, stretch=None):
     im = im.crop(box); s = stretch or random.choice([1, 1, 1, random.uniform(.6, 1), random.uniform(1, 1.2)])
     return im.resize((max(3, int(im.width * s)), im.height), Image.LANCZOS)
 
-def spine(L, W):
-    """A spine lying down (L long, W thick), text left to right. Returns picture and [(text, x0, y0, x1, y1)]."""
+box = lambda x, y, X, Y: [(x, y), (X, y), (X, Y), (x, Y)]
+def spine(L, W, up=1):
+    """A spine lying down (L long, W thick), text left to right. Returns picture and [(text, 4 corners in reading order)].
+    up: which end is the top of the book, 1 for the right one. Words printed across the spine are upright when it stands."""
     b = random.choice(books()); bg = colour(); im = Image.new('RGBA', (L, W), bg + (255,)); d = ImageDraw.Draw(im); lines = []
     r = random.random()
     if r < .2:  # second band of colour
@@ -83,7 +85,7 @@ def spine(L, W):
         if t is None: return x0
         k = min(1, (x1 - x0) / t.width, (y1 - y0) / t.height); t = t.resize((max(2, int(t.width * k)), max(3, int(t.height * k))), Image.LANCZOS)
         x = x0 + ((x1 - x0 - t.width) // 2 if centre else random.randint(0, max(0, min(12, x1 - x0 - t.width)))); y = (y0 + y1 - t.height) // 2
-        im.alpha_composite(t, (x, y)); lines.append((text, x, y, x + t.width, y + t.height)); return x + t.width
+        im.alpha_composite(t, (x, y)); lines.append((text, box(x, y, x + t.width, y + t.height))); return x + t.width
     m = int(W * random.uniform(.1, .34)); lo, hi = m, W - m; x, end = int(L * random.uniform(.02, .12)), int(L * random.uniform(.86, .98))
     if random.random() < .65:  # publisher, at one end, often small
         g = random.choice(LOGOS) if random.random() < .6 or not b['publisher'] else b['publisher'][:24]; n = int(L * random.uniform(.08, .16)); k = random.uniform(0, .25) * (hi - lo)
@@ -91,8 +93,36 @@ def spine(L, W):
         else: put(g, end - n, end, int(lo + k), int(hi - k)); end -= n + int(L * .02)
     elif random.random() < .5:
         c = ink(bg); rr = (hi - lo) // 2; d.ellipse((x, W // 2 - rr, x + 2 * rr, W // 2 + rr), outline=c, fill=c if random.random() < .5 else None); x += 2 * rr + 6
-    if random.random() < .12: put(str(random.randint(1, 35000)), end - int(L * .07), end, lo, hi); end -= int(L * .08)
-    if not author: put(title, x, end, lo, hi, random.random() < .5)
+    def stack(words, x0, x1, most):
+        """Words printed across the spine, one above the other, between x0 and x1 (x1 is nearer to the top when up is 1). Returns the room used."""
+        room_ = W * random.uniform(.6, .94); h = random.uniform(.5, 1) * most; c = ink(im.crop((x0, 0, x1, W)).resize((1, 1)).getpixel((0, 0))[:3]); st = random.choice([1, 1, random.uniform(.7, 1)]); f = random.random() < .55; t = []
+        state = random.getstate(); font_ = random.choice(range(10 ** 6))
+        for w in words: random.seed(font_); t.append(line_image(w, h, c, st))  # same font for all
+        random.setstate(state)
+        if any(a is None for a in t): return 0
+        k = min(1, room_ / max(a.width for a in t)); fit = random.random() < .15; t = [a.resize((max(2, int(a.width * z)), max(3, int(a.height * z))), Image.LANCZOS) for a in t for z in [min(1.6 * k, room_ / a.width) if fit else k]]
+        gap = random.uniform(.15, 1.1) * h * k; need = sum(a.height + gap for a in t)
+        if need > x1 - x0: return 0
+        p = x1 if up > 0 else x0
+        for w, a in zip(words, t):
+            a = a.rotate(-90 if up > 0 else 90, expand=True); q = p - a.width if up > 0 else p; y = (W - a.height) // 2; im.alpha_composite(a, (int(q), max(0, y))); b = box(int(q), y, int(q) + a.width, y + a.height)
+            lines.append((w, [b[1], b[2], b[3], b[0]] if up > 0 else [b[3], b[0], b[1], b[2]])); p = q - gap if up > 0 else q + a.width + gap
+        return need
+    wide = W / L
+    if random.random() < (.6 if wide > .17 else .3 if wide > .11 else .04):  # thick books: title word by word, upright
+        w = title.split()
+        if len(w) <= 9 and max(map(len, w)) <= 14:
+            if len(w) > 4 and random.random() < .5: w = [' '.join(w[i:i + 2]) for i in range(0, len(w), 2)]
+            e = int((end - x) * random.uniform(.45, .75)); a, b = (x, end) if not author else (end - e, end) if (up > 0) == (random.random() < .8) else (x, x + e)
+            if stack(w, a, b, W * random.uniform(.16, .42)):
+                if author:
+                    a, b = (x, a - 6) if a > x else (b + 6, end)
+                    if random.random() < .5: stack(author.split(), a, b, W * random.uniform(.12, .3))
+                    else: put(author, a, b, lo, hi)
+                title = author = ''
+    if random.random() < .12 and title: put(str(random.randint(1, 35000)), end - int(L * .07), end, lo, hi); end -= int(L * .08)
+    if not title: pass
+    elif not author: put(title, x, end, lo, hi, random.random() < .5)
     elif W > 26 and random.random() < .3:  # two rows
         mid = int(W * random.uniform(.42, .6)); a, t = (author, title) if random.random() < .5 else (title, author); c = random.random() < .5
         put(a, x, end, max(1, m // 2), mid - 1, c); put(t, x, end, mid + 1, W - max(1, m // 2), c)
@@ -103,6 +133,9 @@ def spine(L, W):
         a, t = (author, title) if random.random() < .5 else (title, author)
         share = np.clip(len(a) / (len(a) + len(t)) + random.uniform(-.08, .08), .2, .8); cut = x + int((end - x) * share)
         k = int((hi - lo) * random.uniform(0, .3)) * (random.random() < .5); q = put(a, x, cut, lo, hi); put(t, max(q + 5, x + 10) if random.random() < .5 else cut + 5, end, lo + k // 2, hi - k // 2)
+    if random.random() < .1:  # glossy: a white streak along the spine
+        a = np.array(im).astype(np.float32); u, v = random.uniform(.1, .9) * L, random.uniform(.2, .8) * W; yy, xx = np.mgrid[:W, :L]
+        a[..., :3] += (np.exp(-((xx - u) / (L * random.uniform(.08, .5))) ** 2 - ((yy - v) / (W * random.uniform(.04, .22))) ** 2) * random.uniform(60, 260))[..., None]; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
     if random.random() < .12:  # worn paper, creases
         for _ in range(random.randint(1, 5)): y = random.randint(0, W); d.line((0, y, L, y + random.randint(-3, 3)), fill=tuple(int(c * .8) for c in bg) + (120,))
     return im, lines
@@ -143,31 +176,39 @@ def shelf(S=1024):
     wall = np.array(random.choice([colour(), (225, 222, 215), (150, 110, 70)]), np.float32)
     C = np.ones((S, S, 3), np.float32) * wall * random.uniform(.3, 1); C += cv2.resize(np.random.normal(0, 14, (9, 9, 3)).astype(np.float32), (S, S), interpolation=cv2.INTER_CUBIC)
     if random.random() < .3: C += np.sin(np.arange(S) * random.uniform(.02, .3) + random.random() * 6)[None, :, None] * random.uniform(2, 12)  # wood
-    room(C, S); sp, tx = [], []; size = random.choice([random.uniform(190, 330), random.uniform(330, 640), random.uniform(640, 1000)]); y = random.uniform(.2, 1.05) * size
+    room(C, S); sp, tx = [], []; size = random.choice([random.uniform(190, 330), random.uniform(330, 640), random.uniform(640, 1000), random.uniform(900, 1600)]); piles = random.random() < .14; y = random.uniform(.2, 1.05) * size
     flip = random.random() < .3  # English style, top to bottom
     while y < S + size * .6:
         x = random.uniform(-30, S * .15); lean = 0.; base = size * random.uniform(.6, .9); typ = size * random.uniform(.055, .12); tidy = random.random() < .4
         C[int(max(0, min(S, y))):int(max(0, min(S, y + size * .05)))] = np.array(random.choice([(235, 235, 232), (140, 100, 60), tuple(wall)])) * random.uniform(.6, 1.05)
         while x < S + 20:
             r = random.random()
+            if piles and r < .85:  # several piles side by side, nearly touching
+                w, yy, high = size * random.uniform(.55, .95), y, y - size * random.uniform(.4, 1.3); slope = random.uniform(-.03, .03) * w
+                while yy > high:
+                    t = size * random.uniform(.035, .15); im, ls = spine(max(60, int(w * 1.5)), max(10, int(t * 1.5)), random.choice([1, 1, 1, -1])); dx, e = random.choice([0, random.uniform(-.03, .03)]) * size, random.choice([0, 0, random.uniform(0, .12)]) * size; b = random.uniform(-.004, .004) * w
+                    q = [(x + dx, yy - t), (x + dx + w - e, yy - t + slope + b), (x + dx + w - e, yy + slope), (x + dx, yy)]
+                    if e > 3: cv2.fillPoly(C, [np.int32([q[1], (x + w, q[1][1] - 3), (x + w, q[2][1] - 3), q[2]])], tuple(float(v) for v in np.array([225, 212, 190]) * random.uniform(.4, 1)))  # end of the pages
+                    M = warp(C, np.array(im), q); sp.append(np.float32(q)); tx += [(s, tr(M, b)) for s, b in ls]; yy -= t + random.choice([0, 1, 2])
+                x += w + random.choice([0, 1, 4, random.uniform(0, .1) * size]); continue
             if r < .03: x += size * random.uniform(.1, .8); lean = 0; continue
             if r < .05:  # flat pile
                 w, yy = size * random.uniform(.5, .85), y
                 for _ in range(random.randint(1, 5)):
                     t = size * random.uniform(.04, .12); im, ls = spine(max(60, int(w * 2)), max(10, int(t * 2))); dx = random.uniform(-.04, .04) * size
-                    q = [(x + dx, yy - t), (x + dx + w, yy - t + random.uniform(-2, 2)), (x + dx + w, yy), (x + dx, yy)]; M = warp(C, np.array(im), q); sp.append(np.float32(q)); tx += [(s, tr(M, [(a, b), (c, b), (c, d), (a, d)])) for s, a, b, c, d in ls]; yy -= t + 1
+                    q = [(x + dx, yy - t), (x + dx + w, yy - t + random.uniform(-2, 2)), (x + dx + w, yy), (x + dx, yy)]; M = warp(C, np.array(im), q); sp.append(np.float32(q)); tx += [(s, tr(M, b)) for s, b in ls]; yy -= t + 1
                 x += w + 8; continue
             h = base * (random.uniform(.97, 1.03) if tidy else random.uniform(.72, 1.15)); t = max(7, typ * random.choice([random.uniform(.35, .8), random.uniform(.6, 1.4), random.uniform(1.2, 2.6)]))
             if random.random() < .06: lean = random.uniform(-.28, .28)
             elif random.random() < .25: lean = 0
-            k = min(3, max(1.3, 26 / t)); im, ls = spine(int(h * k), max(8, int(t * k))); pic = np.array(im)
+            turn = flip ^ (random.random() < .05); k = min(3, max(1.15, 26 / t)); im, ls = spine(int(h * k), max(8, int(t * k)), -1 if turn else 1); pic = np.array(im)
             up, side = np.array([np.sin(lean), -np.cos(lean)]), np.array([np.cos(lean), np.sin(lean)]); o = np.array([x, y - random.choice([0, 0, 0, random.uniform(0, 12)])]); j = lambda: np.random.uniform(-1, 1, 2)
             a, b, c, d = o, o + side * t, o + side * t + up * h + j(), o + up * h + j()  # bottom-left, bottom-right, top-right, top-left
             if random.random() < .5:  # paper edge seen from above
                 e = size * random.uniform(.01, .07); cv2.fillPoly(C, [np.int32([d, c, c + (random.uniform(-4, 4), -e), d + (random.uniform(-4, 4), -e)])], tuple(float(v) for v in np.array([225, 212, 190]) * random.uniform(.45, 1)))
-            q = [c, b, a, d] if flip ^ (random.random() < .05) else [a, d, c, b]
+            q = [c, b, a, d] if turn else [a, d, c, b]
             q = [q[0], q[1], q[2], q[3]]
-            M = warp(C, pic, q); sp.append(np.float32(q)); tx += [(s, tr(M, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)])) for s, x0, y0, x1, y1 in ls]
+            M = warp(C, pic, q); sp.append(np.float32(q)); tx += [(s, tr(M, b)) for s, b in ls]
             if random.random() < .5: cv2.line(C, tuple(int(v) for v in b), tuple(int(v) for v in c), (12, 12, 12), 1, cv2.LINE_AA)
             x += t / max(.5, np.cos(lean)) + random.choice([0, 0, .5, 1, 2])
         for _ in range(random.choice([0, 0, 1, 2])):  # things in front
@@ -180,6 +221,7 @@ def shelf(S=1024):
     j = S * random.choice([.01, .04, .09]); src = np.float32([[0, 0], [S, 0], [S, S], [0, S]]); P = cv2.getPerspectiveTransform(src, src + np.random.uniform(-j, j, (4, 2)).astype(np.float32))
     C = cv2.warpPerspective(C, P, (S, S), borderMode=cv2.BORDER_REPLICATE); sp = [tr(P, q) for q in sp]; tx = [(s, tr(P, q)) for s, q in tx]
     C = np.clip(C, 0, 255) * cv2.resize(np.random.uniform(random.uniform(.35, .9), 1.12, (3, 3)).astype(np.float32), (S, S), interpolation=cv2.INTER_CUBIC)[..., None] * np.random.uniform(.82, 1.12, 3)
+    if random.random() < .15: C = C * np.array([1.05, random.uniform(.78, .95), random.uniform(.35, .75)])  # lamp light
     if random.random() < .25: gx, gy = np.random.uniform(0, S, 2); yy, xx = np.mgrid[:S, :S]; C += (np.exp(-((xx - gx) ** 2 + (yy - gy) ** 2) / (2 * (S * random.uniform(.03, .15)) ** 2)) * random.uniform(40, 150))[..., None]  # reflection
     return degrade(C)[:, :, ::-1], sp, tx
 

@@ -5,7 +5,7 @@ import { folder, line, verdict } from './match.js'
 // small: the photo at the size the finder was trained for. Quads come back in pixels of the full photo, k times bigger.
 export async function spines(models, small, k, tick) {
   const up = (q) => q.map((v) => v * k)
-  return (await find(models.finder, small, tick)).map((s) => ({ ...s, q: up(s.q), lines: s.lines.map(up) }))
+  return (await find(models.finder, small, tick, models.opt)).map((s) => ({ ...s, q: up(s.q), lines: s.lines.map(up) }))
 }
 
 const LOOK = -0.15 // a tighter cut, tried on badly read lines. More cuts than this one found nothing more.
