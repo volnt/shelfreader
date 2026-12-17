@@ -94,7 +94,11 @@ function two(catalogue, r) {
       if (s > w.s + 4 && (!best || s > best.s)) best = { s, x, y: { ...y, sure: y.sure && !y.book.moved && fold(y.book.title).length > 12 } } // half a line is little to go on
     }
   }
-  return best ? { ...r, ...best.x, also: best.y } : r
+  if (best) return { ...r, ...best.x, also: best.y }
+  // Or another well read title of the list fits the part left over: "cloud computing in easy steps internet for seniors".
+  const mine = new Set(fold(w.title).split(' ')), print = own.reduce((a, l) => a + l.text.replace(/ /g, '').length, 0)
+  const z = r.others.find((z) => fold(z.title) !== fold(w.title) && z.ct < 0.3 && z.s > 15 && (z.s > 0.5 * w.s) && ((u) => u >= 6 && w.left * print >= 0.8 * u)(fold(z.title).split(' ').filter((x) => !mine.has(x)).join('').length))
+  return z ? { ...r, also: { book: z, sure: false } } : r
 }
 
 // One spine, from its picture to its book. The first answer comes fast. When it is not sure, "next" looks again, which takes
