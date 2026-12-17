@@ -67,7 +67,9 @@ npm install && node bench/node.mjs photo.jpg
 
 ## How good is it?
 
-`node bench/score.mjs -v` gives **58 titles read of 73** on a [bookshop photo](test/photos/books-on-a-shelf-2.jpg) that no network was trained on, from the letters alone, without a catalogue. With a French catalogue, on one private shelf of 43 books, about 31 are found (28 to 33 depending on the crop), 25 to 28 of them marked as sure, and 0 or 1 marked as sure by mistake.
+`node bench/score.mjs -v` gives **58 titles read of 73** on a [bookshop photo](test/photos/books-on-a-shelf-2.jpg) that no network was trained on, from the letters alone, without a catalogue. With a French catalogue, on one private shelf of 43 books, about 31 are found (28 to 33 depending on the crop), 23 to 28 of them marked as sure, and 0 or 1 marked as sure by mistake.
+
+With that same French catalogue on the English bookshop photo, where nearly every answer can only be wrong, one book is marked as sure by mistake; the other guesses are offered as questions.
 
 **Two shelves are not a benchmark.** More photos with their list of books are the most useful contribution: see [`bench/shelves.json`](bench/shelves.json).
 
