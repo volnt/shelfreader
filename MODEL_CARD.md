@@ -21,6 +21,6 @@ Reads one line of print. PP-OCRv6 small (PaddlePaddle authors, Apache 2.0), retr
 
 - Made for French shelves. English works too. Other alphabets do not.
 - Weak on: decorated lettering, titles stacked word by word, thin or far away spines (under about 12 px of letter height), reflections, spines partly hidden, and books lying with their title on the cover only.
-- Whole shelves were scored on two photos only (see the README). Please do not quote the figures as a benchmark.
+- Whole shelves were scored on six photos only, and a large vision model reads clearly more titles: see the README.
 - Some training photos are under CC BY-SA. The networks do not contain the photos. We publish the weights under Apache 2.0 and name every author; if your use depends on how share-alike applies to trained weights, take your own advice.
 - Fonts used for the drawings were those installed on a Mac. They are not distributed here.

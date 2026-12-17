@@ -67,11 +67,40 @@ npm install && node bench/node.mjs photo.jpg
 
 ## How good is it?
 
-`node bench/score.mjs -v` gives **58 titles read of 73** on a [bookshop photo](test/photos/books-on-a-shelf-2.jpg) that no network was trained on, from the letters alone, without a catalogue. With a French catalogue, on one private shelf of 43 books, about 31 are found (28 to 33 depending on the crop), 23 to 28 of them marked as sure, and 0 or 1 marked as sure by mistake.
+Compared with Claude Opus 5.5, a large vision model called over the network, on the same photos and with the same scoring rule (17 December 2026):
 
-With that same French catalogue on the English bookshop photo, where nearly every answer can only be wrong, one book is marked as sure by mistake; the other guesses are offered as questions.
+| | shelfreader | Claude Opus 5.5 |
+|---|---|---|
+| Titles read, 5 public photos, 181 books | 136 (75 %) | 180 (99 %) |
+| Books named, private French shelf, 43 books | 31 (72 %) with a catalogue, 14 without | 39 to 40 (91 to 93 %) |
+| Time for a photo | 4.9 s on a laptop | 9.8 s, network not counted |
+| Cost of 1,000 photos | $0 | about $47 |
+| The photo | stays on the device | is sent to a service |
+| Without a connection | works | does not |
 
-**Two shelves are not a benchmark.** More photos with their list of books are the most useful contribution: see [`bench/shelves.json`](bench/shelves.json).
+**The large model reads much better.** shelfreader is for when the photo should stay on the phone, when there is no connection, or when nobody can pay for each photo. A catalogue and a person who checks the list make up for part of the difference.
+
+| Photo | Books | shelfreader | Opus 5.5 |
+|---|---|---|---|
+| [Programming](bench/photos/programming.jpg): close and sharp | 14 | 13 | 14 |
+| [Bookshop](bench/photos/books-on-a-shelf-2.jpg): two rows | 73 | 61 | 73 |
+| [Kitchen](bench/photos/kitchen.jpg): several languages | 28 | 22 | 28 |
+| [Piles](bench/photos/piles.jpg): flash, leaning books | 45 | 29 | 45 |
+| [Dictionaries](bench/photos/dictionaries.jpg): yellow and blurred | 21 | 11 | 20 |
+
+How it was measured:
+
+- A title is found when at least three quarters of its letters are there, whatever the spaces ([`bench/score.mjs`](bench/score.mjs)). On the public photos shelfreader works from the letters alone, without a catalogue.
+- None of these photos was used for training. They are not larger than 2576 px.
+- With a catalogue of 213,000 French titles plus the titles of these shelves, shelfreader marks 89 of the 181 books as sure, and no wrong one. On the French shelf: 23 of 43, and no wrong one.
+- shelfreader ran in Node on an Apple M1 Max, after a first run to warm up. **Phones are slower**, and were not measured properly yet.
+- Opus ran three times on each photo, at its default effort, with one short request. Time is the mean of what the service reports. The cost is the tokens used at list price ($4 and $20 per million), without batch or cache discounts.
+- **The lists of books were typed from enlarged photos with the help of the same large model, and no independent person checked them.** This may favour it. Five photos and one private shelf remain a small test: more photos with their list are the most useful contribution.
+
+```sh
+node bench/run.mjs -v                        # shelfreader
+node bench/run.mjs --claude <model> 3 -v     # a Claude model, through the claude command: uses your own quota
+```
 
 ## Training
 

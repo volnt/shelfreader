@@ -1,6 +1,14 @@
 # Photo credits
 
-BiblioReader learnt from small strips of text cut out of 368 photos of Wikimedia Commons; 41 more were only used to test it. The photos themselves are not in this repository, except `test/photos/books-on-a-shelf-2.jpg` (MarkBuckawicki, CC0). Thank you to their authors.
+BiblioReader learnt from small strips of text cut out of 368 photos of Wikimedia Commons; 41 more were only used to test it. The photos themselves are not in this repository, except the five of the benchmark, in `bench/photos/`. Thank you to their authors.
+
+| Benchmark photo | Author | Licence |
+|---|---|---|
+| [books-on-a-shelf-2.jpg](https://commons.wikimedia.org/wiki/File:Books_on_a_shelf_2.jpg) | MarkBuckawicki | CC0 |
+| [programming.jpg](https://commons.wikimedia.org/wiki/File:Programming_language_textbooks.jpg) | K.lee | Public domain |
+| [kitchen.jpg](https://commons.wikimedia.org/wiki/File:Bookshelf_%2849790583186%29.jpg), made smaller | Ajay Suresh | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [piles.jpg](https://commons.wikimedia.org/wiki/File:Bookshelf@work_%284239651%29.jpg), compressed again | Steve Jurvetson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [dictionaries.jpg](https://commons.wikimedia.org/wiki/File:Dictionaries_on_a_bookcase.jpg), made smaller | Hippietrail | Public domain |
 
 | Photo | Author | Licence | Use |
 |---|---|---|---|

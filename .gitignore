@@ -4,7 +4,6 @@ __pycache__/
 training/data/
 training/weights/
 training/out/
-bench/photos/
 bench/out/
 *.tgz
 .DS_Store

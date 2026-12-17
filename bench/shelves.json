@@ -4,7 +4,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Books_on_a_shelf_2.jpg",
   "author": "MarkBuckawicki",
   "licence": "CC0",
-  "note": "1920 px wide, two rows; never used for training. Every spine whose title a person can read is listed.",
+  "note": "1920 px wide, two rows of a bookshop",
   "books": [
    {
     "title": "Ultimate Guide to Google AdWords",
@@ -298,6 +298,487 @@
     "title": "Carry On",
     "author": "Schneier"
    }
+  ]
+ },
+ {
+  "file": "programming.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Programming_language_textbooks.jpg",
+  "author": "K.lee",
+  "licence": "Public domain",
+  "note": "One row, close and sharp",
+  "books": [
+   {
+    "title": "The π-calculus: A Theory of Mobile Processes",
+    "author": "Sangiorgi, Walker"
+   },
+   {
+    "title": "Squeak: Open Personal Computing and Multimedia",
+    "author": "Guzdial, Rose"
+   },
+   {
+    "title": "The Scheme Programming Language",
+    "author": "Dybvig"
+   },
+   {
+    "title": "Systems Programming with Modula-3",
+    "author": "Nelson"
+   },
+   {
+    "title": "Learning Python",
+    "author": "Lutz, Ascher"
+   },
+   {
+    "title": "Programming Perl",
+    "author": "Wall, Christiansen, Orwant"
+   },
+   {
+    "title": "Miranda: The Craft of Functional Programming",
+    "author": "Thompson"
+   },
+   {
+    "title": "Elements of ML Programming",
+    "author": "Ullman"
+   },
+   {
+    "title": "The Little MLer",
+    "author": "Felleisen, Friedman"
+   },
+   {
+    "title": "The Java Programming Language",
+    "author": "Arnold, Gosling"
+   },
+   {
+    "title": "The Dylan Reference Manual",
+    "author": "Shalit"
+   },
+   {
+    "title": "The C++ Programming Language",
+    "author": "Stroustrup"
+   },
+   {
+    "title": "The C Programming Language",
+    "author": "Kernighan, Ritchie"
+   },
+   {
+    "title": "Software Construction and Data Structures with Ada 95",
+    "author": "Feldman"
+   }
+  ]
+ },
+ {
+  "file": "kitchen.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bookshelf_(49790583186).jpg",
+  "author": "Ajay Suresh",
+  "licence": "CC BY 2.0",
+  "note": "Home shelf, several languages and print directions. Made smaller",
+  "books": [
+   {
+    "title": "The Flavor Matrix",
+    "author": "Briscione"
+   },
+   {
+    "title": "We're Pregnant!",
+    "author": "Kulp"
+   },
+   {
+    "title": "Be Prepared",
+    "author": "Gary Greenberg, Jeannie Hayden"
+   },
+   {
+    "title": "A Little Tea Book",
+    "author": "Sebastian Beckwith"
+   },
+   {
+    "title": "The Everything Store",
+    "author": "Brad Stone"
+   },
+   {
+    "title": "Web Analytics 2.0",
+    "author": "Kaushik"
+   },
+   {
+    "title": "The America's Test Kitchen Cooking School Cookbook",
+    "author": ""
+   },
+   {
+    "title": "The Food Lab",
+    "author": "J. Kenji López-Alt"
+   },
+   {
+    "title": "The Authoritative Calvin and Hobbes",
+    "author": "Watterson"
+   },
+   {
+    "title": "The Essential Calvin and Hobbes",
+    "author": "Watterson"
+   },
+   {
+    "title": "The Indispensable Calvin and Hobbes",
+    "author": "Watterson"
+   },
+   {
+    "title": "Bigger Leaner Stronger",
+    "author": "Michael Matthews"
+   },
+   {
+    "title": "The Happiness Project",
+    "author": "Gretchen Rubin"
+   },
+   {
+    "title": "The DevOps Handbook",
+    "author": "Gene Kim, Jez Humble, Patrick Debois, John Willis"
+   },
+   {
+    "title": "The Men's Health Big Book of Food & Nutrition",
+    "author": ""
+   },
+   {
+    "title": "Strength Training Anatomy",
+    "author": "Delavier"
+   },
+   {
+    "title": "The Life-Changing Magic of Tidying Up",
+    "author": "Kondo"
+   },
+   {
+    "title": "Quantum Computing for Babies",
+    "author": "Ferrie, whurley"
+   },
+   {
+    "title": "Catching Fire",
+    "author": "Collins"
+   },
+   {
+    "title": "Mockingjay",
+    "author": "Collins"
+   },
+   {
+    "title": "The Hunger Games",
+    "author": "Collins"
+   },
+   {
+    "title": "Pocket Old Irish Stories",
+    "author": ""
+   },
+   {
+    "title": "Le Petit Prince",
+    "author": "Antoine de Saint-Exupéry"
+   },
+   {
+    "title": "Piet en de Piraten",
+    "author": "Tjibbe Veldkamp, Wouter Tulp"
+   },
+   {
+    "title": "Goodnight, Goodnight, Construction Site",
+    "author": "Rinker, Lichtenheld"
+   },
+   {
+    "title": "Le jardin du temps",
+    "author": "Song Ji-Hye"
+   },
+   {
+    "title": "La última avellana",
+    "author": "Susanna Isern, Mariana Ruiz Johnson"
+   },
+   {
+    "title": "She Persisted",
+    "author": "Chelsea Clinton, Alexandra Boiger"
+   }
+  ],
+  "optional": [
+   "The collection April 2019",
+   "NOMOS Glashütte",
+   "ぐりとぐら",
+   "なかがわ"
+  ]
+ },
+ {
+  "file": "piles.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bookshelf@work_(4239651).jpg",
+  "author": "Steve Jurvetson",
+  "licence": "CC BY 2.0",
+  "note": "Books lying in piles and leaning, flash",
+  "books": [
+   {
+    "title": "The Future of Life",
+    "author": ""
+   },
+   {
+    "title": "Accelerating Change Conference 2003",
+    "author": ""
+   },
+   {
+    "title": "The World Technology Summit 2004",
+    "author": ""
+   },
+   {
+    "title": "Robo sapiens",
+    "author": "Menzel, D'Aluisio"
+   },
+   {
+    "title": "Linked",
+    "author": "Barabási"
+   },
+   {
+    "title": "Smart Mobs",
+    "author": "Rheingold"
+   },
+   {
+    "title": "Code and Other Laws of Cyberspace",
+    "author": "Lessig"
+   },
+   {
+    "title": "As the Future Catches You",
+    "author": "Juan Enriquez"
+   },
+   {
+    "title": "Genetic Programming IV",
+    "author": "Koza, Keane, Streeter, Mydlowec, Yu, Lanza"
+   },
+   {
+    "title": "Sync",
+    "author": "Steven Strogatz"
+   },
+   {
+    "title": "Ultimate Zero and One",
+    "author": "Williams, Clearwater"
+   },
+   {
+    "title": "Mind Wide Open",
+    "author": "Steven Johnson"
+   },
+   {
+    "title": "On Intelligence",
+    "author": "Jeff Hawkins"
+   },
+   {
+    "title": "DNA",
+    "author": "James D. Watson"
+   },
+   {
+    "title": "Hard Drive",
+    "author": ""
+   },
+   {
+    "title": "A New Kind of Science",
+    "author": "Wolfram"
+   },
+   {
+    "title": "Darwin's Dangerous Idea",
+    "author": "Daniel C. Dennett"
+   },
+   {
+    "title": "Prey",
+    "author": "Michael Crichton"
+   },
+   {
+    "title": "Designing the Molecular World",
+    "author": "Ball"
+   },
+   {
+    "title": "Out of Control",
+    "author": "Kelly"
+   },
+   {
+    "title": "Gödel, Escher, Bach",
+    "author": "Douglas R. Hofstadter"
+   },
+   {
+    "title": "Biohazard",
+    "author": "Ken Alibek"
+   },
+   {
+    "title": "The Nudist on the Late Shift",
+    "author": "Po Bronson"
+   },
+   {
+    "title": "Breakfast at Buck's",
+    "author": "MacNiven"
+   },
+   {
+    "title": "The Age of Spiritual Machines",
+    "author": "Ray Kurzweil"
+   },
+   {
+    "title": "Guns, Germs, and Steel",
+    "author": "Jared Diamond"
+   },
+   {
+    "title": "Nature via Nurture",
+    "author": "Matt Ridley"
+   },
+   {
+    "title": "Biocosm",
+    "author": "James N. Gardner"
+   },
+   {
+    "title": "The Scientist in the Crib",
+    "author": "Alison Gopnik, Andrew N. Meltzoff, Patricia K. Kuhl"
+   },
+   {
+    "title": "Release 2.0",
+    "author": "Esther Dyson"
+   },
+   {
+    "title": "The Diamond Age",
+    "author": "Neal Stephenson"
+   },
+   {
+    "title": "The Selfish Gene",
+    "author": "Richard Dawkins"
+   },
+   {
+    "title": "The Red Queen",
+    "author": "Matt Ridley"
+   },
+   {
+    "title": "Nanofuture",
+    "author": "J. Storrs Hall"
+   },
+   {
+    "title": "The Blind Watchmaker",
+    "author": "Dawkins"
+   },
+   {
+    "title": "The Future of Ideas",
+    "author": "Lawrence Lessig"
+   },
+   {
+    "title": "The Fabric of Reality",
+    "author": "David Deutsch"
+   },
+   {
+    "title": "Complexity",
+    "author": "M. Mitchell Waldrop"
+   },
+   {
+    "title": "Emergence",
+    "author": "Holland"
+   },
+   {
+    "title": "A Shortcut Through Time",
+    "author": "George Johnson"
+   },
+   {
+    "title": "The Wisdom of Crowds",
+    "author": "James Surowiecki"
+   },
+   {
+    "title": "The New Humanists",
+    "author": "John Brockman"
+   },
+   {
+    "title": "Redesigning Humans",
+    "author": "Stock"
+   },
+   {
+    "title": "Free Culture",
+    "author": "Lawrence Lessig"
+   },
+   {
+    "title": "QED",
+    "author": "Feynman"
+   }
+  ]
+ },
+ {
+  "file": "dictionaries.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dictionaries_on_a_bookcase.jpg",
+  "author": "Hippietrail",
+  "licence": "Public domain",
+  "note": "Yellow light, blurred in places, many languages",
+  "books": [
+   {
+    "title": "Collins German Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Collins Spanish Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Larousse Diccionario Español/Inglés English/Spanish",
+    "author": ""
+   },
+   {
+    "title": "The Compact Oxford English Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Webster's Third New International Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Eastern Europe Phrasebook",
+    "author": ""
+   },
+   {
+    "title": "India Phrasebook",
+    "author": ""
+   },
+   {
+    "title": "Diccionario Amuzgo-Español",
+    "author": "Tapia García"
+   },
+   {
+    "title": "The Concise Oxford English-Arabic Dictionary",
+    "author": ""
+   },
+   {
+    "title": "ABC Chinese-English Dictionary",
+    "author": "DeFrancis"
+   },
+   {
+    "title": "Chinese: An Essential Grammar",
+    "author": "Yip Po-Ching, Don Rimmington"
+   },
+   {
+    "title": "Hrvatsko-engleski-hrvatski",
+    "author": ""
+   },
+   {
+    "title": "Czech-English English-Czech",
+    "author": "Trnka"
+   },
+   {
+    "title": "Estonian-English English-Estonian Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Le Robert & Collins Compact",
+    "author": ""
+   },
+   {
+    "title": "Conversemos en garífuna",
+    "author": "Salvador Suazo"
+   },
+   {
+    "title": "Collins German Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Alemán",
+    "author": ""
+   },
+   {
+    "title": "Gramática de la lengua guatusa",
+    "author": "Adolfo Constenla Umaña"
+   },
+   {
+    "title": "The New Bantam-Megiddo Hebrew & English Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Hindi",
+    "author": ""
+   }
+  ],
+  "optional": [
+   "Pocket Hindi-English Dictionary",
+   "Diccionario de la lengua española Real Academia",
+   "Georgian English",
+   "Svensk engelsk",
+   "Lonely Planet"
   ]
  }
 ]
