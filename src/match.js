@@ -11,16 +11,24 @@ export const folder = (chars) => chars.map((c, i) => (i ? IDX[(fold(c) || ' ').c
 export function line(p, steps, letters, to) {
   const lp = new Float32Array(steps * N), regret = new Float32Array(steps * N)
   let text = '', last = 0, sum = 0, n = 0
+  const at = [] // step of each letter of text
   for (let t = 0; t < steps; t++) {
     for (let c = 0; c < letters; c++) lp[t * N + to[c]] += p[t * letters + c]
     let k = 0
     for (let c = 0; c < N; c++) { const v = (lp[t * N + c] = Math.log(lp[t * N + c] + 1e-6)); if (v > lp[t * N + k]) k = c }
     const b = lp[t * N + k]
     for (let c = 0; c < N; c++) regret[t * N + c] = b - lp[t * N + c]
-    if (k) { sum += b; n++; if (k !== last) text += LET[k - 1] }
+    if (k) { sum += b; n++; if (k !== last) { text += LET[k - 1]; at.push(t) } }
     last = k
   }
-  return { steps, regret, text: text.trim(), conf: n ? sum / n : -9 }
+  const lead = text.length - text.trimStart().length
+  return { steps, regret, text: text.trim(), at: at.slice(lead, lead + text.trim().length), conf: n ? sum / n : -9 }
+}
+
+// The same line cut in two at a space of its text: [before, after], each a line of its own.
+export function cut(l, i) {
+  const s = l.at[i], a = { ...l, steps: s, regret: l.regret.subarray(0, s * N), text: l.text.slice(0, i).trim(), at: l.at.slice(0, i) }, k = i + 1
+  return [a, { ...l, steps: l.steps - s, regret: l.regret.subarray(s * N), text: l.text.slice(k), at: l.at.slice(k).map((t) => t - s) }]
 }
 
 // Cost of reading a word somewhere in the line, against the reader's own best guess. Free start and end.
@@ -40,6 +48,20 @@ function align({ regret, steps }, s) {
     if (D[m - 1] < out) out = D[m - 1]
   }
   return out
+}
+
+// A title read as at most three runs of its words, in any order and on any line: "persisted she", "solitary practitioner a guide for the wicca".
+// A short word inside the title may go unread ("facebook marketing dummies"). Each run after the first costs 2.
+function pieces(ws, R) {
+  const K = 3, n = ws.length, best = Array.from({ length: n + 1 }, () => new Array(K + 1).fill(1e9))
+  best[0][0] = 0
+  for (let i = 0; i < n; i++) for (let k = 0; k <= K; k++) {
+    const b = best[i][k]
+    if (b >= 1e9) continue
+    if (ws[i].length < 4 && i && i < n - 1) best[i + 1][k] = Math.min(best[i + 1][k], b + 2.2 * ws[i].length)
+    if (k < K) for (let j = i + 1; j <= n; j++) best[j][k + 1] = Math.min(best[j][k + 1], b + Math.min(...R(ws.slice(i, j).join(' '))) + (k ? 2 : 0))
+  }
+  return Math.min(...best[n])
 }
 
 const code = (s, i) => (IDX[s.charCodeAt(i)] * N + IDX[s.charCodeAt(i + 1)]) * N + IDX[s.charCodeAt(i + 2)]
@@ -122,6 +144,8 @@ export class Catalogue {
         const x = R(ws.slice(0, k).join(' ')), y = R(ws.slice(k).join(' '))
         for (let a = 0; a < J; a++) for (let b = 0; b < J; b++) if (a !== b) ct = Math.min(ct, x[a] + y[b] + 1.5)
       }
+      let moved = false
+      if (ws.length > 1 && ws.length < 12 && new Set(ws).size === ws.length) { const c = pieces(ws, R); if (c < ct - 0.5) { ct = c; moved = true } } // stacked words are often read out of order: "persisted she"
       // The surname must be readable, the other names then add to the evidence.
       const names = fold(w.author).split(' ').filter((p) => p.length > 2 && !ws.includes(p)).map((p) => ({ p, n: p.length, c: Math.min(...R(p)) / p.length }))
       const main = names.slice(-2).reduce((a, p) => (!a || p.c < a.c ? p : a), null), ca = main?.c ?? 9
@@ -133,7 +157,7 @@ export class Catalogue {
       const rest = read - (au ? na : 0) - (se ? sn : 0), more = au + se + vol + 0.9 * w.pop, full = 2.2 * n - ct + more - 0.55 * Math.max(0, rest - n)
       // Comics often print only the series and the number.
       const short = se && vol > 0 ? more - 0.55 * Math.max(0, rest) : -99
-      out.push({ ...w, ...(short > full ? { ct: sc, s: short } : { ct: ct / n, s: full }), ca, cl: names.at(-1)?.c ?? 9, vol, left: Math.max(0, rest - n) / read })
+      out.push({ ...w, ...(short > full ? { ct: sc, s: short } : { ct: ct / n, s: full }), ca, cl: names.at(-1)?.c ?? 9, vol, moved, left: Math.max(0, rest - n) / read })
     }
     // "Sylvia Plath" on a spine is the author far more often than a book about the author.
     const by = new Set(out.map((w) => fold(w.author)))
@@ -153,5 +177,5 @@ export function verdict(r) {
   const good = w.ct < 1.1 && w.s - other > 3, clear = w.s - rival > 2
   // A lone surname on a spine is the author, not a book called like that. And a few garbled letters can fit many short titles: hence the least score.
   const self = !t.includes(' ') && n > 5 && fold(w.author).split(' ').some((p) => p.startsWith(t.slice(0, 5)))
-  return { book: good || (w.ct < 1.4 && w.s - other > 1.5 && n > 5) ? w : null, sure: good && !self && ((w.cl < 1.1 && (w.s > 32 || w.vol > 0) && n >= 4) || (clear && w.left < LEFT && ((n >= 14 && w.ct < 0.6) || (n >= 10 && w.ct < 0.3 && w.s - other > 10)))) }
+  return { book: good || (w.ct < 1.4 && w.s - other > 1.5 && n > 5) ? w : null, sure: good && !self && (!w.moved || w.ct < 0.5) && ((w.cl < 1.1 && (w.s > 32 || w.vol > 0) && n >= 4) || (clear && w.left < LEFT && ((n >= 14 && w.ct < 0.6) || (n >= 10 && w.ct < 0.3 && w.s - other > 10)))) }
 }

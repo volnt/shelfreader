@@ -1,6 +1,6 @@
 // The whole chain: photo -> spines -> text -> books. Runs in a browser, in worker.js, and in Node, in bench/.
 import { find, size, strip, turned } from './find.js'
-import { folder, line, verdict } from './match.js'
+import { cut, fold, folder, line, verdict } from './match.js'
 
 // small: the photo at the size the finder was trained for. Quads come back in pixels of the full photo, k times bigger.
 export async function spines(models, small, k, tick) {
@@ -76,16 +76,36 @@ async function whole(models, img, { q }, way) {
 }
 
 const identify = (catalogue, lines, more) => { const r = catalogue.match(lines, more); return { ...verdict(r), others: r.slice(0, 6), lines } }
+const ALSO = 0.3 // part of the print left unexplained by the book found, above which the print may hold a second book
+// Two books taken for one spine: their print reads as one line. Each cut of a long line is tried, and a book is looked for on both sides.
+function two(catalogue, r) {
+  const w = r.book, own = r.lines
+  if (!w || w.left < ALSO || !catalogue.match) return r
+  let best = null
+  for (let j = 0; j < own.length; j++) {
+    const l = own[j]
+    if (!l.at || l.text.split(' ').length < 3) continue
+    for (let i = l.text.indexOf(' '); i > 0; i = l.text.indexOf(' ', i + 1)) {
+      const [a, b] = cut(l, i), rest = own.filter((_, k) => k !== j)
+      if (a.text.replace(/ /g, '').length < 4 || b.text.replace(/ /g, '').length < 4) continue
+      const x = verdict(catalogue.match([a, ...rest])), y = verdict(catalogue.match([b]))
+      if (!x.book || !y.book || x.book.isbn === y.book.isbn) continue
+      const s = x.book.s + y.book.s
+      if (s > w.s + 4 && (!best || s > best.s)) best = { s, x, y: { ...y, sure: y.sure && !y.book.moved && fold(y.book.title).length > 12 } } // half a line is little to go on
+    }
+  }
+  return best ? { ...r, ...best.x, also: best.y } : r
+}
 
 // One spine, from its picture to its book. The first answer comes fast. When it is not sure, "next" looks again, which takes
 // three times longer and seldom finds a sure book: the caller shows what it has before.
 export async function recognise(models, catalogue, img, spine) {
   const first = await quick(models, img, spine), answer = (r, next) => ({ ...r, next, text: r.lines.map((l) => l.text).filter(Boolean).join(' '),
     hint: r.lines.filter((l) => l.conf > -0.25 && letters(l) > 5).sort((a, b) => letters(b) - letters(a))[0]?.text || '' }) // the line read best, to search with
-  const r = identify(catalogue, first.lines)
+  const r = two(catalogue, identify(catalogue, first.lines))
   if (r.sure || (!spine.found && !first.lines.some((l) => letters(l) > 3 && l.conf > -0.7))) return answer(r)
   return answer(r, async () => {
-    const { lines, more } = await slow(models, img, first), b = identify(catalogue, lines, more), best = b.sure || !r.book || b.others[0]?.s > r.others[0].s ? b : r
+    const { lines, more } = await slow(models, img, first), b = two(catalogue, identify(catalogue, lines, more)), best = b.sure || !r.book || b.others[0]?.s > r.others[0].s ? b : r
     // Nothing like a letter so far: more cuts never helped.
     if (best.sure || !spine.found || !first.lines.some((l) => letters(l) > 3 && l.conf > -1.2)) return answer(best)
     return answer(best, async () => {

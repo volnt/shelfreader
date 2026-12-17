@@ -1,4 +1,4 @@
-"""BiblioFinder: outlines book spines and text lines in a shelf photo. Trained only on drawn shelves (synth.py)."""
+"""BiblioFinder: outlines book spines and text lines in a shelf photo. Taught with drawn shelves (synth.py) and, for text lines only, real photos (lines.py)."""
 import math, os, random, sys, time
 import cv2, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from torchvision.models import mobilenet_v3_large, MobileNet_V3_Large_Weights
@@ -36,6 +36,29 @@ def targets(sp, tx, S):
     for k, qs in ((0, [core(q) for q in sp]), (1, sp), (2, [core(q) for _, q in tx if min(np.linalg.norm(q[0] - q[3]), np.linalg.norm(q[1] - q[2])) >= 4])): m = T[k]; fill(qs)
     return T
 
+def real(n):
+    """A random piece of a real photo. Its text lines are known (lines.py), its spines are not: 255 means "do not judge"."""
+    import glob
+    if not PHOTOS: PHOTOS.extend(sorted(glob.glob('data/lines/*.npy')))
+    f = random.choice(PHOTOS); L = np.load(f); im = cv2.imread(f.replace('lines', 'photos').replace('.npy', '.jpg'))
+    if len(L) < 5: return None
+    z = min(1., 2200 / max(im.shape[:2])); k = z * random.choice([1, random.uniform(.35, 1), random.uniform(1, 2)]); z = k / z
+    c = random.choice(L)[:8].reshape(4, 2).mean(0) * z + np.random.uniform(-.4, .4, 2) * n  # around a line of text
+    H, W = im.shape[0] * k, im.shape[1] * k; x, y = (float(np.clip(c[i] - n / 2, 0, max(0, (W, H)[i] - n))) for i in (0, 1))
+    M = np.float32([[k, 0, -x], [0, k, -y]]); a = cv2.warpAffine(im, M, (n, n), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) if k > .6 else cv2.warpAffine(cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), np.float32([[1, 0, -x], [0, 1, -y]]), (n, n), borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    if random.random() < .5: a = (a - 127) * random.uniform(.6, 1.25) + 127 + random.uniform(-35, 35)
+    if random.random() < .4: a = a * np.random.uniform([.5, .75, .85], 1.1)  # light, mostly warmer
+    if random.random() < .3: a = cv2.GaussianBlur(a, (0, 0), random.uniform(.4, 1.4))
+    T = np.zeros((3, n // 2, n // 2), np.uint8); m = T[2]; off = np.float32([x, y])
+    for r in L:
+        q = r[:8].reshape(4, 2) * z - off
+        if q.max() < 0 or q.min() > n: continue
+        unsure = r[8] < .6 or min(np.linalg.norm(q[0] - q[3]), np.linalg.norm(q[0] - q[1])) < 5
+        cv2.fillConvexPoly(m, np.int32(np.round(((q if unsure else core(q)) / 2 - .25) * 16)), 255 if unsure else 1, cv2.LINE_8, 4)
+    T[:2] = 255; a = np.clip(a, 0, 255).astype(np.uint8)
+    r = random.choice([0, 0, 0, 1, 2, 3]); return np.rot90(a, r, (0, 1))[:, :, ::-1], np.rot90(T, r, (1, 2))
+PHOTOS, REAL = [], .3  # share of real photos
+
 class Shelves(torch.utils.data.IterableDataset):
     def __init__(self, seed, crop=576): self.seed, self.crop = seed, crop
     def __iter__(self):
@@ -45,13 +68,15 @@ class Shelves(torch.utils.data.IterableDataset):
             for _ in range(3 if S > 800 else 2):
                 y, x = random.randrange(0, S - n, 2), random.randrange(0, S - n, 2); pool.append((im[y:y + n, x:x + n, ::-1], T[:, y // 2:(y + n) // 2, x // 2:(x + n) // 2]))
             while len(pool) > 24:
+                p = random.random() < REAL and real(n)
+                if p: yield torch.from_numpy(p[0].copy()).permute(2, 0, 1), torch.from_numpy(p[1].copy()); continue
                 a, t = pool.pop(random.randrange(len(pool)))
                 if random.random() < .12: a, t = np.rot90(a, 1, (0, 1)), np.rot90(t, 1, (1, 2))
                 yield torch.from_numpy(a.copy()).permute(2, 0, 1), torch.from_numpy(t.copy())
 
 def loss_of(p, t):
-    t = t.float(); w = torch.tensor([3., 1., 3.], device=p.device)[None, :, None, None]
-    b = F.binary_cross_entropy_with_logits(p, t, pos_weight=w.expand_as(p)[:, :, :1, :1].mean(0)); s = p.sigmoid(); i = (s * t).sum((0, 2, 3)); d = 1 - (2 * i + 1) / (s.sum((0, 2, 3)) + t.sum((0, 2, 3)) + 1)
+    ok = (t < 255).float(); t = t.float() * ok; w = torch.tensor([3., 1., 3.], device=p.device)[None, :, None, None]
+    b = (F.binary_cross_entropy_with_logits(p, t, pos_weight=w.expand_as(p)[:, :, :1, :1].mean(0), reduction='none') * ok).sum() / ok.sum(); s = p.sigmoid() * ok; i = (s * t).sum((0, 2, 3)); d = 1 - (2 * i + 1) / (s.sum((0, 2, 3)) + t.sum((0, 2, 3)) + 1)
     return b + d.mean(), d
 
 if __name__ == '__main__':
