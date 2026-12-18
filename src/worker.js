@@ -1,5 +1,6 @@
 // Reads a shelf photo on the device, away from the screen's thread. The photo never leaves the device.
 import { Catalogue, NOTHING } from './match.js'
+import { reconcile } from './shelf.js'
 import { recognise, spines } from './read.js'
 
 const LONG = 2200 // about what the finder sees; the letters are read in the full photo. Barely larger photos stay as they are: shrinking by 1% only blurs them.
@@ -67,13 +68,17 @@ onmessage = async ({ data: { id, bmp, ...setup } }) => {
     say({ step: 'spines', spines: found.map((s) => ({ q: s.q, found: s.found })) })
     // Twice as many spines at once as there are hands, so that none waits for work.
     const all = (list, f) => Promise.all(Array.from({ length: 2 * CREW }, async () => { for (let i; !gone() && (i = list.shift()) !== undefined;) await f(i) }))
-    const tell = (i, { book, sure, others, text, hint, next }) => gone() || say({ step: 'book', i, found: found[i].found, book, sure, others, text, hint, more: !!next })
+    const tell = (i, { book, sure, also, others, text, hint, next }) => gone() || say({ step: 'book', i, found: found[i].found, book, sure, also, others, text, hint, more: !!next })
     // Every spine once, outlined ones first: that is the answer. Then a second look at the doubtful ones, while the person sorts the list.
     const got = []
     await all(found.map((_, i) => i).sort((a, b) => found[b].found - found[a].found || a - b), async (i) => tell(i, got[i] = await recognise(models, books, full, found[i])))
     if (gone()) return
     say({ step: 'first' })
     for (let round = 0; round < 2; round++) await all(got.flatMap((r, i) => r.next ? [i] : []), async (i) => tell(i, got[i] = await got[i].next()))
+    if (!gone() && books !== NOTHING) {
+      const results = got.map((r, i) => ({ ...r, q: found[i].q, found: found[i].found }))
+      reconcile(books, results).forEach((r, i) => { if (r !== results[i]) tell(i, r) })
+    }
     if (!gone()) say({ step: 'done' })
   } catch (e) { ready = null; say({ step: 'error', message: String(e?.message || e) }) }
 }

@@ -192,7 +192,7 @@ function blend(a, b, large) {
 }
 // Look for distinct centres under a bridge in the spine map.
 function separate(m, spines) {
-  const cores = quads(m, m.maps[0], 0.98, 60).filter(({ q, fill }) => fill > 0.55 && size(q)[0] > 4 * size(q)[1])
+  const cores = quads(m, m.maps[0], 0.98, 60).filter(({ q, fill }) => fill > 0.55 && size(q)[0] > 3.5 * size(q)[1])
   // Two thin neighbours side by side can share an outline. Both must run most of its length.
   spines = spines.flatMap((s) => {
     const [l, h] = size(s.q)
@@ -211,9 +211,11 @@ function separate(m, spines) {
   }
   // One gap could be a break in the middle of a book. Look for another pair meeting nearby.
   const ends = [...new Set(pairs.filter((p) => pairs.some((t) => t.a !== p.a && t.b !== p.b && Math.hypot(t.x - p.x, t.y - p.y) < 3 * p.r)).flatMap(({ a, b }) => [a, b]))]
-  if (!ends.length) return spines
   const keep = spines.filter(({ q }) => ends.filter(({ q: p }) => depth(q, ...centre(p)) > 0).length < 2)
-  return [...keep, ...ends.filter(({ q }) => !keep.some(({ q: p }) => depth(p, ...centre(q)) > 0))]
+  // A low-confidence bridge can swallow an entire row. Keep strong centres that
+  // have no surviving outline, including isolated books printed across the spine.
+  const rescue = cores.filter(({ q }) => size(q)[0] > 0.13 * Math.max(m.w, m.h) * 2)
+  return [...keep, ...[...new Set([...ends, ...rescue])].filter(({ q }) => !keep.some(({ q: p }) => depth(p, ...centre(q)) > 0))]
 }
 
 // -> [{ q, lines: [quad], found }] one entry per spine that carries text. found: its outline was seen, not only its text.
@@ -251,7 +253,10 @@ export async function find(run, img, tick, opt = {}) {
     }
     best ? best.lines.push(t.q) : loose.push(t)
   }
-  return [...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })), ...gather(loose, opt).map((g) => ({ q: around(g.map((l) => l.q)), lines: g.map((l) => l.q), found: false }))]
+  return [...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })), ...gather(loose, opt)
+    // An isolated speck outside every spine has to carry enough print to identify a book.
+    .filter((g) => g.length > 1 || size(g[0].q)[0] >= Math.min(48, 0.022 * Math.max(img.w, img.h)))
+    .map((g) => ({ q: around(g.map((l) => l.q)), lines: g.map((l) => l.q), found: false }))]
 }
 
 const cubic = (t) => { const a = -0.75, u = 1 - t, f = (x) => ((a + 2) * x - (a + 3)) * x * x + 1, g = (x) => ((a * x - 5 * a) * x + 8 * a) * x - 4 * a; return [g(1 + t), f(t), f(u), g(1 + u)] }
