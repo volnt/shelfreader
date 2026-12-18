@@ -158,7 +158,7 @@ export class Catalogue {
           const s = part.join(''), missing = n - s.length
           if (missing > 1 && (s.length < 12 || part.length < 2)) continue
           const c = Math.max(0.55 * n, 2.2 * missing + 2)
-          if (c < ct && (print.has(s) || part.every((p) => print.has(p)))) { ct = c; moved = true }
+          if (c < ct && (print.has(s) || (part[0] === ws[0] && print.has(s + ws[k][0])) || part.every((p) => print.has(p)))) { ct = c; moved = true }
         }
       }
       // The surname must be readable, the other names then add to the evidence.

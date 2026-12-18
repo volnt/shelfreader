@@ -110,7 +110,14 @@ export async function recognise(models, catalogue, img, spine) {
   if (r.sure || (!spine.found && !first.lines.some((l) => letters(l) > 3 && l.conf > -0.7))) return answer(r)
   return answer(r, async () => {
     const { lines, more } = await slow(models, img, first), b = two(catalogue, identify(catalogue, lines, more)), best = b.sure || !r.book || b.others[0]?.s > r.others[0].s ? b : r
-    // Nothing like a letter so far: more cuts never helped.
+    // A gap in the text map can cut a word in two. Read across it if the ends line up.
+    if (!spine.found && !best.book) for (const a of lines) for (const b of lines) {
+      if (a === b || a.conf < -0.25 || b.conf < -0.25 || letters(a) + letters(b) < 12) continue
+      const p = a.q, q = b.q, h = size(p)[1]
+      if (Math.abs(size(q)[1] - h) > 0.2 * h || Math.hypot(p[2] - q[0], p[3] - q[1]) > 1.5 * h || Math.hypot(p[4] - q[6], p[5] - q[7]) > 1.5 * h) continue
+      const l = await one(models, img, [...p.slice(0, 2), ...q.slice(2, 6), ...p.slice(6)])
+      if (l.conf > -0.25 && letters(l) > letters(a) + letters(b)) return answer(identify(catalogue, [l, ...lines.filter((x) => x !== a && x !== b)]))
+    }
     if (best.sure || !spine.found || !first.lines.some((l) => letters(l) > 3 && l.conf > -1.2)) return answer(best)
     return answer(best, async () => {
       const c = identify(catalogue, lines, [...more, ...await whole(models, img, spine, first.way)])
