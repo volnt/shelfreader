@@ -192,7 +192,7 @@ function blend(a, b, large) {
 }
 // Look for distinct centres under a bridge in the spine map.
 function separate(m, spines) {
-  const cores = quads(m, m.maps[0], 0.98, 60).filter(({ q, fill }) => fill > 0.6 && size(q)[0] > 4 * size(q)[1])
+  const cores = quads(m, m.maps[0], 0.98, 60).filter(({ q, fill }) => fill > 0.55 && size(q)[0] > 4 * size(q)[1])
   // Two thin neighbours side by side can share an outline. Both must run most of its length.
   spines = spines.flatMap((s) => {
     const [l, h] = size(s.q)
