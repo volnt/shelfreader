@@ -78,10 +78,10 @@ The same 16 public photos (361 books) given to shelfreader, to two open-source s
 | Claude Sonnet 5.5 | 336 (93 %) | $20 | 6.4 s | sent to a service |
 | Claude Haiku 5.5 | 325 (90 %) | $1.9 | 10.9 s | sent to a service |
 | Claude Sonnet 5 | 315 (87 %) | $17 | 5.7 s | sent to a service |
-| **shelfreader**, letters alone | **297 (82 %)** | **$0** | **4.6 s** | **stays on the device** |
+| **shelfreader**, letters alone | **297 (82 %)** | **free** | **4.6 s** | **stays on the device** |
 | GPT-6 Luna | 296 (82 %) | $0.64 | 10.3 s | sent to a service |
 | [Open Shelves](https://github.com/capjamesg/cv-book-svg): Grounding DINO + SAM, each spine read by GPT-6 Luna | 285 (79 %) | $0.85 | 16.0 s | spines sent to a service |
-| [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 41 (11 %) | $0 | 8.3 s | stays on the device |
+| [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 41 (11 %) | free | 8.3 s | stays on the device |
 
 **Large models read better, and the cheap ones are now very cheap.** shelfreader reads as many titles as the smallest cloud model, for free, without a connection and without the photo leaving the phone. With a catalogue it names 334 of the 361 books (93 %), but that catalogue holds the titles of these shelves, so this is not the same test as reading. On a private French shelf of 43 books it names 32, 27 of them sure and no wrong one; Opus 5.5 reads 39 to 40.
 

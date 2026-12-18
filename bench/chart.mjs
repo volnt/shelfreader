@@ -21,7 +21,7 @@ pts.sort((a, b) => b.pc - a.pc)
 const W = 820, H = 520, L = 64, R = 24, T = 44, B = 64, FREE = 70, GAP = 22, lo = 0.1, hi = 100
 const xs = (c) => c === 0 ? L + FREE / 2 : L + FREE + GAP + ((Math.log10(c) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) * (W - L - R - FREE - GAP)
 const ys = (p) => T + (1 - p / 100) * (H - T - B)
-const money = (c) => c === 0 ? '$0' : c < 1 ? `$${c.toFixed(2)}` : c < 10 ? `$${c.toFixed(1)}` : `$${Math.round(c)}`
+const money = (c) => c === 0 ? 'free' : c < 1 ? `$${c.toFixed(2)}` : c < 10 ? `$${c.toFixed(1)}` : `$${Math.round(c)}`
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 let g = ''
 for (const p of [0, 20, 40, 60, 80, 100]) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${ys(p)}" y2="${ys(p)}"/><text class="tick" x="${L - 8}" y="${ys(p) + 4}" text-anchor="end">${p} %</text>`
