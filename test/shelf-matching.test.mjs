@@ -73,3 +73,15 @@ test('stacked text is returned in reading order without reordering the OCR evide
   assert.deepEqual(readingOrder(rows, spine).map((l) => l.text), ['bonjour', 'le', 'monde'])
   assert.equal(rows[0].text, 'monde')
 })
+
+test('occluded title needs both ends and a complete visible author', async () => {
+  const { interrupted } = await import('../src/read.js')
+  const book = { title: 'Les enfants du printemps', author: 'Anne Martin', ct: 2, cl: 0, s: 30 }
+  const lines = ['anne martin l', 'temps'].map((text) => ({ text, conf: -0.05 }))
+  assert.equal(interrupted(book, lines), true)
+  assert.equal(interrupted(book, lines.slice(0, 1)), false)
+  assert.equal(interrupted(book, [{ ...lines[0], text: 'anne martin' }, lines[1]]), false)
+  assert.equal(interrupted(book, [lines[0], { ...lines[1], conf: -0.6 }]), false)
+  assert.equal(interrupted({ ...book, author: 'Anne Marchand' }, lines), false)
+  assert.equal(interrupted({ ...book, title: 'La traversée' }, lines), false)
+})

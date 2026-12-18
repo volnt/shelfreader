@@ -140,6 +140,63 @@ function two(catalogue, r, spine) {
   return z ? { ...r, also: { book: z, sure: false } } : r
 }
 
+// A partly hidden title can leave its first letter after the author and
+// the last letters on the far side of the obstruction. Only suggest a
+// candidate when both ends agree, in addition to the complete author.
+export function interrupted(book, lines) {
+  if (!book || book.cl > 0.4 || book.ct > 2.4 || book.s < 25) return false
+  const name = fold(book.author), t = fold(book.title).replaceAll(' ', '')
+  if (name.length < 8 || !name.includes(' ') || t.length < 9) return false
+  const visible = lines.filter((l) => l.conf > -0.15)
+  return visible.some((l) => l.text.startsWith(name + ' ') && l.text.length > name.length + 1 && t.startsWith(l.text.slice(name.length + 1).replaceAll(' ', '')) &&
+    visible.some((last) => last !== l && letters(last) >= 4 && t.endsWith(last.text.replaceAll(' ', ''))))
+}
+
+// On small print the detector can merge adjacent rows or read a short word
+// upside down. Recheck a narrower strip. Overlapping readings go into extra,
+// never into the count of independent letters on the spine.
+async function retry(models, catalogue, img, spine, first, choice) {
+  const { q } = spine, [length, height] = size(q)
+  if (choice.sure || choice.also || length < 70 || length > 650 || length < 3 * height) return
+  const best = choice.others[0]
+  if (!choice.book && interrupted(best, first.lines)) return { ...choice, book: best, sure: false }
+  if (choice.book && choice.book.ct < 1) return
+  const lines = first.lines.filter((l) => size(l.q)[0] >= 34 && size(l.q)[0] >= 1.8 * size(l.q)[1])
+  if (!lines.length) return
+  const extra = [], add = async (q, pad) => {
+    const l = await one(models, img, q, pad)
+    if (letters(l) >= 4 && l.conf > -0.9) extra.push(l)
+  }
+  const up = habit(img) ?? first.way ?? false
+  // Spend another catalogue lookup only when we have author evidence or a
+  // suspiciously short reading that might be upside down.
+  const short = lines.length === 1 && letters(lines[0]) <= size(lines[0].q)[0] / size(lines[0].q)[1]
+  if (!short && !choice.others.some((w) => w.cl < 0.6 && w.s > 22)) return
+  if (lines.every((l) => letters(l) < 3)) return
+  for (const l of lines.slice(0, 3)) {
+    const [len, h] = size(l.q)
+    if (h > 40 || (l.conf > -0.1 && len < 2.5 * h)) continue
+    const Q = l.up !== up ? turned(l.q) : l.q
+    if (l.conf < -0.12 || l.up !== up || letters(l) < 6) await add(Q, -0.19)
+    if (lines.length === 1 && l.up === up && letters(l) <= len / h && len >= 5 * h)
+      await add(turned(l.q), -0.19)
+    if (h >= 20 && l.conf < -0.3 && len < 6 * h) {
+      await add(band(Q, 0, 0.5), 0.04)
+      await add(band(Q, 0.5, 1), 0.04)
+    }
+  }
+  if (height >= 24) await add(up ? turned(q) : q, -0.365)
+  if (!extra.length) return
+  const ranked = catalogue.match(lines, extra), w = ranked[0]
+  if (!w) return
+  const show = (book) => ({ ...choice, book, sure: false, others: ranked.slice(0, 6) })
+  if (verdict(ranked).book && w.cl < 0.55 && w.ct < 0.85 && w.s >= 28 && (!choice.book || w.s > choice.book.s + 4)) return show(w)
+  // Two readings agree on a surname and a title. Require a
+  // separate line of print as well, so an author alone can't pick the book.
+  if (!choice.book && best?.isbn === w.isbn && best.cl < 0.4 && w.cl < 0.4 && w.s >= 30 && w.ct < 1.4 &&
+      lines.length >= 2 && w.s > (ranked[1]?.s ?? 0) + 4) return show(w)
+}
+
 // OCR starts with the longest line to learn the orientation. Restore top-to-bottom
 // order for labels printed as a stack of short rows across the spine.
 export function readingOrder(lines, spine) {
@@ -183,6 +240,10 @@ export async function recognise(models, catalogue, img, spine) {
       const c = extra.length ? identify(catalogue, lines, [...more, ...extra]) : best
       const choice = c.sure || !best.book || (c.book && c.book.ct < 0.8 && c.book.s > best.book.s + 6) ? c : best
       if (choice.sure) return answer(choice)
+      if (catalogue !== NOTHING) {
+        const revised = await retry(models, catalogue, img, spine, first, choice)
+        if (revised) return answer(revised)
+      }
       if (unreadable || catalogue === NOTHING) {
         const clear = extra.find((l) => letters(l) >= Math.max(7, 2 * longest) && l.conf > -0.12)
         if (clear) return answer(identify(catalogue, [clear]))
