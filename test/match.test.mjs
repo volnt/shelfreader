@@ -29,3 +29,11 @@ test('title and author name the book', () => {
 })
 test('the number on the spine picks the volume', () => { assert.equal(find('Naruto', '3', 'Masashi Kishimoto').book.volume, '3'); assert.equal(find('Naruto', '4', 'Masashi Kishimoto').book.volume, '4') })
 test('an unknown book is not named', () => { assert.equal(find('Quantum chromodynamics', 'Zbigniew Wright').sure, false); assert.deepEqual(verdict(NOTHING.match([clean('Dune')])), { book: null, sure: false }) })
+test('a subtitle does not break a tie in favour of extra title words', () => {
+  const { titles, codes } = pack([
+    { title: 'HTML et CSS', author: 'Jon Duckett', isbn: '9781234567890' },
+    { title: 'HTML & CSS', author: 'Jon Duckett', isbn: '9781234567891' },
+  ])
+  const r = new Catalogue(titles, codes).match(['HTML & CSS', 'Design and build websites', 'Jon Duckett'].map(clean))
+  assert.equal(verdict(r).book?.title, 'HTML & CSS')
+})

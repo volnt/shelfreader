@@ -154,10 +154,13 @@ export class Catalogue {
       const serie = fold(w.series), sn = serie.replaceAll(' ', '').length, sc = sn > 2 ? Math.min(...R(serie)) / sn : 9, se = sc < 1.2 ? (2.2 - sc) * sn : 0
       const vol = w.volume ? (numbers.has(+w.volume) ? 5 : -2) : 0
       // evidence: letters explained, minus what reading this title costs, minus letters left unexplained
-      const rest = read - (au ? na : 0) - (se ? sn : 0), more = au + se + vol + 0.9 * w.pop, full = 2.2 * n - ct + more - 0.55 * Math.max(0, rest - n)
+      const rest = read - (au ? na : 0) - (se ? sn : 0), more = au + se + vol + 0.9 * w.pop, extra = Math.max(0, rest - n)
+      // A clearly read title can have a subtitle missing from the catalogue.
+      const subtitle = extra > n && n >= 7 && ws.length > 1 && (own.some((l) => l.text === t) || ws.every((p) => own.some((l) => l.text === p)))
+      const full = 2.2 * n - ct + more - 0.55 * extra + (subtitle ? 9 : 0)
       // Comics often print only the series and the number.
       const short = se && vol > 0 ? more - 0.55 * Math.max(0, rest) : -99
-      out.push({ ...w, ...(short > full ? { ct: sc, s: short } : { ct: ct / n, s: full }), ca, cl: names.at(-1)?.c ?? 9, vol, moved, left: Math.max(0, rest - n) / read })
+      out.push({ ...w, ...(short > full ? { ct: sc, s: short } : { ct: ct / n, s: full }), ca, cl: names.at(-1)?.c ?? 9, vol, moved, left: extra / read })
     }
     // "Sylvia Plath" on a spine is the author far more often than a book about the author.
     const by = new Set(out.map((w) => fold(w.author)))
