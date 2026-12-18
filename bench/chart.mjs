@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs'
 
 const NAME = {
-  'shelfreader-0.1.0': ['shelfreader 0.1.0', 0], 'shelfreader-0.2.0': ['shelfreader 0.2.0', 0], 'shelfreader-0.3.0': ['shelfreader 0.3.0', 0], 'shelfreader-0.3.1': ['shelfreader 0.3.1', 0], 'bookshelf-reader-api': ['Bookshelf-Reader-API + Tesseract', 0],
+  'shelfreader-0.1.0': ['shelfreader 0.1.0', 0], 'shelfreader-0.2.0': ['shelfreader 0.2.0', 0], 'shelfreader-0.3.0': ['shelfreader 0.3.0', 0], 'shelfreader-0.3.1': ['shelfreader 0.3.1', 0], 'shelfreader-0.4.0': ['shelfreader 0.4.0', 0], 'bookshelf-reader-api': ['Bookshelf-Reader-API + Tesseract', 0],
   'open-shelves-gpt-6-luna': ['Open Shelves (Grounded SAM) + GPT-6 Luna', 1],
   'claude-opus-5-5-medium': ['Claude Opus 5.5', 2], 'claude-sonnet-5-5-medium': ['Claude Sonnet 5.5', 2], 'claude-sonnet-5-medium': ['Claude Sonnet 5', 2],
   'claude-haiku-5-5-medium': ['Claude Haiku 5.5', 2], 'gpt-6.1-terra-medium': ['GPT-6.1 Terra (medium)', 2], 'gpt-6-luna-medium': ['GPT-6 Luna', 2],
