@@ -67,41 +67,39 @@ npm install && node bench/node.mjs photo.jpg
 
 ## How good is it?
 
-Compared with Claude Opus 5.5, a large vision model called over the network, on the same photos and with the same scoring rule (18 December 2026):
+The same 16 public photos (361 books) given to shelfreader, to two open-source shelf readers and to cloud vision models, with the same scoring rule (18 December 2026, one run each):
 
-| | shelfreader | Claude Opus 5.5 |
-|---|---|---|
-| Titles read, 5 public photos, 181 books | 139 (77 %) | 180 (99 %) |
-| Titles read, 16 public photos, 361 books | 287 (80 %) | not measured |
-| Books named, private French shelf, 43 books | 31 (72 %) with a catalogue, 14 without | 39 to 40 (91 to 93 %) |
-| Time for a photo | 4.8 s on a laptop | 9.8 s, network not counted |
-| Cost of 1,000 photos | $0 | about $47 |
-| The photo | stays on the device | is sent to a service |
-| Without a connection | works | does not |
+![Titles found against the cost of 1,000 photos](bench/chart.svg)
 
-**The large model reads much better.** shelfreader is for when the photo should stay on the phone, when there is no connection, or when nobody can pay for each photo. A catalogue and a person who checks the list make up for part of the difference.
+| Reader | Titles found | 1,000 photos | Time a photo | The photo |
+|---|---|---|---|---|
+| Claude Opus 5.5 | 347 (96 %) | $48 | 11.2 s | sent to a service |
+| GPT-6.1 Terra, medium effort | 338 (94 %) | $7.0 | 11.7 s | sent to a service |
+| Claude Sonnet 5.5 | 336 (93 %) | $20 | 6.4 s | sent to a service |
+| Claude Haiku 5.5 | 325 (90 %) | $1.9 | 10.9 s | sent to a service |
+| Claude Sonnet 5 | 315 (87 %) | $17 | 5.7 s | sent to a service |
+| **shelfreader**, letters alone | **297 (82 %)** | **$0** | **4.6 s** | **stays on the device** |
+| GPT-6 Luna | 296 (82 %) | $0.64 | 10.3 s | sent to a service |
+| [Open Shelves](https://github.com/capjamesg/cv-book-svg): Grounding DINO + SAM, each spine read by GPT-6 Luna | 285 (79 %) | $0.85 | 16.0 s | spines sent to a service |
+| [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 41 (11 %) | $0 | 8.3 s | stays on the device |
 
-| Photo | Books | shelfreader | Opus 5.5 |
-|---|---|---|---|
-| [Programming](bench/photos/programming.jpg): close and sharp | 14 | 12 | 14 |
-| [Bookshop](bench/photos/books-on-a-shelf-2.jpg): two rows | 73 | 59 | 73 |
-| [Kitchen](bench/photos/kitchen.jpg): several languages | 28 | 25 | 28 |
-| [Piles](bench/photos/piles.jpg): flash, leaning books | 45 | 29 | 45 |
-| [Dictionaries](bench/photos/dictionaries.jpg): yellow and blurred | 21 | 14 | 20 |
+**Large models read better, and the cheap ones are now very cheap.** shelfreader reads as many titles as the smallest cloud model, for free, without a connection and without the photo leaving the phone. With a catalogue it names 334 of the 361 books (93 %), but that catalogue holds the titles of these shelves, so this is not the same test as reading. On a private French shelf of 43 books it names 32, 27 of them sure and no wrong one; Opus 5.5 reads 39 to 40.
 
 How it was measured:
 
-- A title is found when at least three quarters of its letters are there, whatever the spaces ([`bench/score.mjs`](bench/score.mjs)). On the public photos shelfreader works from the letters alone, without a catalogue.
-- None of these photos was used for training. They are not larger than 2576 px.
-- 8 of the 16 photos were used to tune the code, the other 8 were kept aside and scored once at the end: 104 of their 129 titles read (81 %), 110 named with the catalogue, 95 of them sure and no wrong one. [`bench/shelves.json`](bench/shelves.json) says which is which.
-- With a catalogue of 213,000 French titles plus the titles of these shelves, shelfreader marks 107 of the 181 books as sure, and no wrong one. On the French shelf: 26 of 43, and no wrong one.
-- shelfreader ran in Node on an Apple M1 Max, after a first run to warm up. **Phones are slower**, and were not measured properly yet.
-- Opus ran three times on each photo, at its default effort, with one short request. Time is the mean of what the service reports. The cost is the tokens used at list price ($4 and $20 per million), without batch or cache discounts.
-- **The lists of books were typed from enlarged photos with the help of the same large model, and no independent person checked them.** This may favour it. Five photos and one private shelf remain a small test: more photos with their list are the most useful contribution.
+- A title is found when at least three quarters of its letters are there, whatever the spaces ([`bench/score.mjs`](bench/score.mjs)). Every reader gives a list of texts and is scored by the same rule; the cloud models are asked for one entry per physical book, in one request per photo ([`bench/claude.mjs`](bench/claude.mjs), [`bench/codex.mjs`](bench/codex.mjs)).
+- None of these photos was used for training. They are not larger than 2576 px. 8 of them were used to tune shelfreader's code, the other 8 were kept aside: shelfreader finds 105 of their 129 titles (81 %), 119 named with the catalogue, 98 of them sure and no wrong one. [`bench/shelves.json`](bench/shelves.json) says which photo is in which set; the answers of every reader are in [`bench/results/`](bench/results).
+- Cost is the tokens of the photo and the question at list price ([`bench/price.mjs`](bench/price.mjs)), without batch or cache discounts. OpenAI prices are as reported by price trackers in December 2026. Claude models ran through the `claude` command and OpenAI models through the `codex` command, both at medium effort; the instructions these commands add are not counted. Time is what the service reports for Claude and the whole command for OpenAI, so OpenAI times include a second or so of start-up.
+- shelfreader, Grounding DINO and SAM ran on an Apple M1 Max. **Phones are slower**, and were not measured properly yet.
+- Claude Sonnet 4.5 was retired on 30 November 2026 and could not be run; Sonnet 5 stands in.
+- Open Shelves ([`bench/others/`](bench/others)): its own spine finder (Grounding DINO asked for "book spine", Segment Anything for the outline) and its own question for each spine. GPT-4 with Vision, which it used, is retired: GPT-6 Luna reads instead, 20 spines per request. Bookshelf-Reader-API only cuts the photo along straight vertical lines and leaves the reading to another service: Tesseract reads each piece. Both are run as their authors wrote them, as far as possible; details are at the top of each script.
+- **The lists of books were typed from enlarged photos with the help of a large model, and no independent person checked them.** This may favour the large models. More photos with their list are the most useful contribution.
 
 ```sh
-node bench/run.mjs -v                        # shelfreader
-node bench/run.mjs --claude <model> 3 -v     # a Claude model, through the claude command: uses your own quota
+node bench/run.mjs -v                                  # shelfreader
+node bench/run.mjs --model claude-haiku-5-5 -v         # a Claude model, through the claude command: uses your own quota
+node bench/run.mjs --model gpt-6-luna -v               # an OpenAI model, through the codex command
+node bench/chart.mjs                                   # bench/chart.svg and bench/out/chart.html
 ```
 
 ## Training

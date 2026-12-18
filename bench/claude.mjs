@@ -4,8 +4,8 @@ import { spawn } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import sharp from 'sharp'
 
-const ASK = 'List every book on the shelves of this photo whose title you can read on its spine, one entry per physical book (two copies: two entries). Copy the title as printed. Do not guess a title you cannot read. Answer with JSON only, no other text: [{"title": "...", "author": "..."}]'
-const SIZE = 2576 // longest side sent, in pixels: more would only be shrunk by the service
+export const ASK = 'List every book on the shelves of this photo whose title you can read on its spine, one entry per physical book (two copies: two entries). Copy the title as printed. Do not guess a title you cannot read. Answer with JSON only, no other text: [{"title": "...", "author": "..."}]'
+export const SIZE = 2576 // longest side sent, in pixels: more would only be shrunk by the service
 
 export async function claude(file, { model, effort = 'medium' }) {
   const data = (await sharp(file).rotate().resize(SIZE, SIZE, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 90 }).toBuffer()).toString('base64')
