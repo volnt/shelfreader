@@ -190,9 +190,16 @@ function blend(a, b, large) {
   out.push(...A, ...B.filter((k) => !A.some((t) => inside(k.q, t.q) > 0.5 || inside(t.q, k.q) > 0.5)))
   return out
 }
-// Adjacent piles can touch end to end. Look for two distinct centres under the bridge between them.
-function piles(m, spines) {
+// Look for distinct centres under a bridge in the spine map.
+function separate(m, spines) {
   const cores = quads(m, m.maps[0], 0.98, 60).filter(({ q, fill }) => fill > 0.6 && size(q)[0] > 4 * size(q)[1])
+  // Two thin neighbours side by side can share an outline. Both must run most of its length.
+  spines = spines.flatMap((s) => {
+    const [l, h] = size(s.q)
+    const inner = cores.filter(({ q }) => depth(s.q, ...centre(q)) > 0 && size(q)[0] > 0.7 * l && size(q)[1] < 0.8 * h && slant(q, s.q) > 0.98)
+    return inner.length > 1 ? inner : [s]
+  })
+  // Adjacent piles can also touch end to end.
   const pairs = []
   for (const a of cores) for (const b of cores) {
     const q = a.q, p = b.q
@@ -214,7 +221,7 @@ export async function find(run, img, tick, opt = {}) {
   const look = async (im, k, tick) => {
     const m = await heat(run, im, tick), up = (l) => l.map((x) => ({ ...x, q: x.q.map((v) => v * k) }))
     const spines = quads(m, m.maps[0], 0.5, 60).filter((s) => s.fill > 0.7)
-    return { texts: up(quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)), spines: up(piles(m, spines)) }
+    return { texts: up(quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)), spines: up(separate(m, spines)) }
   }
   const one = await look(img, 1, tick)
   let { texts, spines } = one
