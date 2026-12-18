@@ -22,6 +22,6 @@ Reads one line of print. PP-OCRv6 small (PaddlePaddle authors, Apache 2.0), retr
 - Made for French shelves. English works too. Other alphabets do not.
 - Mixed layouts use a geometric check on the existing maps. The reader looks for crosswise text on wide upright regions and keeps adjacent covers separate. The network weights are unchanged. Test with `node bench/mixed.mjs --catalogue=bench/out/cat-398826` using the original Paris catalogue. The three generated layouts share titles and artwork and measure regressions only.
 - Weak on: decorated lettering, thin or far away spines (under about 12 px of letter height), reflections, spines partly hidden, and books lying with their title on the cover only.
-- Whole shelves were scored on 16 public photos and one private shelf, and a large vision model reads clearly more titles: see the README.
+- The public benchmark has 32 photos. The comparison with cloud readers covers the original 16. See the [README](README.md) for scores on both sets.
 - Some training photos are under CC BY-SA. The networks do not contain the photos. We publish the weights under Apache 2.0 and name every author; if your use depends on how share-alike applies to trained weights, take your own advice.
 - Fonts used for the drawings were those installed on a Mac. They are not distributed here.

@@ -1,11 +1,11 @@
-// node bench/quality.mjs [--catalogue=path] [--augmented] [--french] [-v]
+// node bench/quality.mjs [set=all|original|extension|tune|final] [--catalogue=path] [--augmented] [--french] [-v]
 // The default catalogue must contain only real records. The augmented run
 // isolates matching quality when all reference books are known to the reader.
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fold } from '../src/core.js'
-import { SHELVES, photo, score } from './score.mjs'
+import { shelvesFor, photo, score } from './score.mjs'
 import { catalogue, defaultFolder } from './catalogue.mjs'
 
 // A stricter companion to score(). Allow differences in accents and punctuation,
@@ -60,12 +60,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const flags = new Set(process.argv.slice(2)), augmented = flags.has('--augmented')
   const folder = [...flags].find(f => f.startsWith('--catalogue='))?.slice('--catalogue='.length) ?? defaultFolder
   if (!existsSync(join(folder, 'titles.txt'))) throw Error('Provide titles.txt and codes.bin in ' + folder)
-  const books = catalogue({ shelves: augmented, folder })
-  const shelves = SHELVES.filter((s) => !flags.has('--french') || /french|boite-a-livres/.test(s.file))
+  const selected = shelvesFor([...flags].find(f => f.startsWith('set='))?.slice(4))
+  const books = catalogue({ shelves: augmented && selected, folder })
+  const shelves = selected.filter((s) => !flags.has('--french') || /french|boite-a-livres/.test(s.file))
+  if (!shelves.length) throw Error('No matching photos')
   console.log(augmented ? 'Catalogue with reference books' : 'Local catalogue only', books.n, 'records')
   console.log('Compatible references', coverage(shelves, books))
   const total = {}
-  await read(photo(SHELVES[1]), books) // warm up
+  await read(photo(shelves[0]), books) // warm up
   for (const s of shelves) {
     const start = performance.now(), results = await read(photo(s), books)
     const ms = Math.round(performance.now() - start)

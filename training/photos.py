@@ -27,6 +27,10 @@ def crawl(roots, depth):
     return files
 if __name__ == '__main__':
     F = {**crawl(['Category:Bookshelves in France', 'Category:Public bookcases in France', 'Category:Bookshelves in Belgium', 'Category:Bookshelves in Quebec'], 1), **crawl(['Category:Details of bookshelves', 'Category:Bookshelves with comics', 'Category:Cluttered bookshelves', 'Category:Books arranged by color', 'Category:Book spines', 'Category:Bookshelves', 'Category:Bookshop shelves', 'Category:Bookshelves in Germany', 'Category:Bookshelves in the United Kingdom', 'Category:Bookshelves in Italy', 'Category:Bookshelves in Spain'], 0)}
+    # Keep public benchmark files out of future OCR training and test samples.
+    with open(os.path.join(os.path.dirname(__file__), '../bench/shelves.json')) as src:
+        excluded = {urllib.parse.unquote(s['page']) for s in json.load(src)}
+    F = {t: f for t, f in F.items() if urllib.parse.unquote(f['page']) not in excluded}
     import random; os.makedirs('data/photos', exist_ok=True); random.seed(1); by = {}
     for t, f in F.items(): by.setdefault(f['from'], []).append(t)
     pick = [t for c in by for t in random.sample(by[c], min(60, len(by[c])))]; random.shuffle(pick); pick = pick[:int(sys.argv[1])]; out = []

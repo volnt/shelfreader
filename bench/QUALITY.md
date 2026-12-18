@@ -1,6 +1,14 @@
-# Shelf recognition experiment
+# Public benchmark
 
-This comparison uses the 16 public photos in [shelves.json](shelves.json) and the two existing ONNX networks. The baseline is a local rerun of commit `69ed5ee`. The reader uses no paid services and downloads no extra weights. These photos informed the changes, including photos marked `final`. Treat the scores as regression measurements. A fresh set of French shelves is needed to estimate accuracy on unseen books.
+The [32 photos](photos/) have 582 scored book instances. The original 16 photos were used during development. The 16 in `set=extension` were selected and annotated after 0.4.0, before running that version on them. They come from [Wikimedia Commons](../CREDITS.md), with no matching source pages among the 409 photos used for OCR training or strip evaluation. Three new library photos come from the same library as two original photos. Scenes and languages are unevenly represented.
+
+Run `node bench/run.mjs` for all 32 or add `set=extension` for the 16 additions. Full runs go in `bench/results/expanded/`. Use `node bench/chart.mjs --expanded` to compare them. The original chart and results remain separate. [Shelfreader 0.4.0 results](results/expanded/shelfreader-0.4.0.json) include one text-only run per photo.
+
+The reference lists follow visible titles, with one entry per physical book. Some titles obscured by stickers could be checked against records such as [Eating & Designing](https://www.agricolajerez.com/es/product/eating-designing-grafica-en-restaurantes) and [The Illusion of Life II](https://libcat.canterbury.ac.nz/Record/1788796). Other checks included [C’était Broadway](https://www.cercle-enseignement.com/Ouvrages/Gallimard/Folio/C-etait-Broadway) and [Chamalo et sa baby-sitter](https://www.ricochet-jeunes.org/livres/chamalo-et-sa-baby-sitter). Some obscure titles, diacritics and partial credits may still need corrections. Authors are only used by the stricter catalogue check.
+
+## Original shelf recognition experiment
+
+This comparison uses the original 16 public photos in [shelves.json](shelves.json) and the two existing ONNX networks. The baseline is a local rerun of commit `69ed5ee`. The reader uses no paid services and downloads no extra weights. These photos informed the changes, including photos marked `final`. Treat the scores as regression measurements. A fresh set of French shelves is needed to estimate accuracy on unseen books.
 
 ## Results on 361 books
 
@@ -38,10 +46,10 @@ The [original scorer](score.mjs) measures approximate title text. For example, i
 Run from the repository root with dependencies installed. For the catalogue runs below, use the original 398,826 records in `bench/out/cat/{titles.txt,codes.bin}` or pass `--catalogue=bench/out/cat-398826` to `quality.mjs`. Its contents affect both coverage and ranking.
 
 ```sh
-node bench/run.mjs -v
-node bench/quality.mjs --french -v
-node bench/quality.mjs --augmented --french -v
-node bench/quality.mjs --augmented -v
+node bench/run.mjs set=original -v
+node bench/quality.mjs set=original --french -v
+node bench/quality.mjs set=original --augmented --french -v
+node bench/quality.mjs set=original --augmented -v
 ```
 
 The catalogue tool reports the number of compatible references, then the original title count (`found`), stricter count (`strict`), total returned (`answers`), and stricter matches among confident results (`correct` out of `sure`). Use `-v` to see unmatched predictions. The catalogue used above is excluded from Git. Its SHA-256 digests are recorded for comparisons.
@@ -69,7 +77,7 @@ Times are single local Node runs after warm-up, excluding catalogue loading and 
 
 The larger catalogue introduced competing titles. A book about *Le Petit Prince* included the author's name and the title of the original in its own title. The matcher now prefers exact author and title lines when a longer reconstructed title needs words missing from the spine. A poorly aligned competitor can still prevent a confident answer while allowing a strong tentative suggestion.
 
-With the compact catalogue **plus all 361 reference books**, the final rerun scored 350/361 on approximate titles, 349/361 on strict matches and 282/282 on confident matches. These counts match the original augmented run. Total suggestions increased from 359 to 364, so five more tentative suggestions failed the strict check. Run `node bench/quality.mjs --augmented` with the compact catalogue to repeat this separate test.
+With the compact catalogue **plus all 361 reference books**, the final rerun scored 350/361 on approximate titles, 349/361 on strict matches and 282/282 on confident matches. These counts match the original augmented run. Total suggestions increased from 359 to 364, so five more tentative suggestions failed the strict check. Run `node bench/quality.mjs set=original --augmented` with the compact catalogue to repeat this separate test.
 
 ### Build a catalogue
 
@@ -80,9 +88,9 @@ With the compact catalogue **plus all 361 reference books**, the final rerun sco
 ```sh
 node --max-old-space-size=6144 bench/bnf.mjs bench/out/bnf bench/out/cat bench/out/cat-398826 400000
 node --max-old-space-size=6144 bench/bnf.mjs bench/out/bnf bench/out/cat-full bench/out/cat-398826
-node bench/quality.mjs --french
-node bench/quality.mjs --french --catalogue=bench/out/cat-full
-node bench/quality.mjs --french --catalogue=bench/out/cat-398826
+node bench/quality.mjs set=original --french
+node bench/quality.mjs set=original --french --catalogue=bench/out/cat-full
+node bench/quality.mjs set=original --french --catalogue=bench/out/cat-398826
 ```
 
 The importer selects printed French monographs with a personal author and a checksum-valid ISBN. It takes the first valid ISBN, the first personal author in fields 700 or 701, the main title or named part, and numeric volume information when present. Publisher collection numbers are ignored. It skips existing ISBNs and groups editions by normalized title, author, series and volume. New works rank by the number of distinct editions times `1 + log(1 + author count in the base)`. The optional limit applies to additions only. The reader keeps the original records first and gives all new works zero popularity. A returned ISBN identifies a representative edition and may differ from the physical copy.
@@ -93,7 +101,7 @@ Run `node bench/located.mjs --catalogue=bench/out/cat-398826 -v` to score
 a private set against the original Bibliopote catalogue. The default without
 the flag is `bench/out/cat`. The reader receives only the photo and catalogue.
 Personal photos, annotations and results stay in the ignored directory
-`bench/out/private/`. They are separate from the 16 public photos.
+`bench/out/private/`. They are separate from the public photos.
 
 Put images in `photos/` under that directory and write `shelves.json` there
 as an array of shelves. For example, a shelf with two spines could be recorded as

@@ -3,12 +3,28 @@
 // Spaces are ignored. Each text serves once: two copies of a book need two texts.
 // A title with six letters or fewer in those words ("DNA", "The Food Lab") must stand there whole, as words of its own:
 // otherwise "diamonD NAtional" would do.
-import { readFileSync } from 'node:fs'
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { fold } from '../src/core.js'
 
 export const SHELVES = JSON.parse(readFileSync(new URL('shelves.json', import.meta.url)))
 export const photo = (s) => fileURLToPath(new URL('photos/' + s.file, import.meta.url))
+
+// The original comparison includes both historical splits. Never pool partial
+// runs with full ones in a chart or overwrite a different set's answers.
+export function shelvesFor(set = 'all') {
+  if (set === 'all') return SHELVES
+  const selected = SHELVES.filter(s => set === 'original' ? ['tune', 'final'].includes(s.set) : s.set === set)
+  if (!selected.length) throw Error('Unknown photo set: ' + set)
+  return selected
+}
+
+export function saveResults(name, rows, set = 'all') {
+  const subdir = set === 'original' ? '' : (set === 'all' ? 'expanded' : set) + '/'
+  const dir = new URL('results/' + subdir, import.meta.url)
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(new URL(name + '.json', dir), JSON.stringify(rows, null, 1))
+}
 
 // Fewest wrong letters to find the word somewhere in the text.
 const errors = (word, text) => { let p = new Array(text.length + 1).fill(0); for (let i = 1; i <= word.length; i++) { const q = [i]; for (let j = 1; j <= text.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (word[i - 1] !== text[j - 1])); p = q } return Math.min(...p) }

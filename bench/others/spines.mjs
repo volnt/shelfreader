@@ -1,11 +1,11 @@
 // Open Shelves / clickable bookshelves, step 2: each spine cut by grounded.py is read by a vision model, with the
 // project's own question. Its model, GPT-4 with Vision, is retired; a current small one stands in (gpt-6-luna by default).
 // Spines go 20 at a time in one request instead of one request each: same pictures, less waiting.
-// node others/spines.mjs <dir from grounded.py> [model]  -> results/open-shelves-<model>.json
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+// node others/spines.mjs <dir from grounded.py> [model]  -> results/expanded/open-shelves-<model>.json
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { codex } from '../codex.mjs'
-import { SHELVES, score } from '../score.mjs'
+import { SHELVES, score, saveResults } from '../score.mjs'
 import { PRICE } from '../price.mjs'
 
 const [dir, model = 'gpt-6-luna'] = process.argv.slice(2), times = JSON.parse(readFileSync(join(dir, 'times.json'))), rows = []
@@ -26,4 +26,4 @@ for (const s of SHELVES) {
 }
 const sum = (k) => rows.reduce((a, r) => a + r[k], 0)
 console.log(`ALL ${sum('found')} of ${sum('books')} = ${(100 * sum('found') / sum('books')).toFixed(1)} %, ${(sum('ms') / rows.length / 1000).toFixed(1)} s and $${(sum('dollars') / rows.length).toFixed(4)} a photo`)
-writeFileSync(new URL(`../results/open-shelves-${model}.json`, import.meta.url), JSON.stringify(rows, null, 1))
+saveResults(`open-shelves-${model}`, rows)

@@ -7,7 +7,7 @@ import { Catalogue } from '../src/core.js'
 import { pack } from '../src/pack.js'
 import { SHELVES } from './score.mjs'
 export const defaultFolder = fileURLToPath(new URL('out/cat/', import.meta.url))
-export function catalogue({ shelves = true, folder = defaultFolder } = {}) { // shelves: false for the given catalogue alone
+export function catalogue({ shelves = true, folder = defaultFolder } = {}) { // shelves: true for all, a selection, or false for the given catalogue alone
   const books = []
   if (existsSync(join(folder, 'titles.txt'))) {
     const c = new Catalogue(readFileSync(join(folder, 'titles.txt'), 'utf8'), readFileSync(join(folder, 'codes.bin')))
@@ -15,7 +15,7 @@ export function catalogue({ shelves = true, folder = defaultFolder } = {}) { // 
     for (let i = 0; i < c.n; i++) { const w = c.work(i); books.push({ ...w, popularity: w.pop }) }
   }
   let n = 0
-  if (shelves) for (const s of SHELVES) for (const b of s.books) books.push({ title: b.title, author: b.author || '', isbn: '979' + String(1e9 + n++).slice(1) + '0', popularity: 2 })
+  if (shelves) for (const s of shelves === true ? SHELVES : shelves) for (const b of s.books) books.push({ title: b.title, author: b.author || '', isbn: '979' + String(1e9 + n++).slice(1) + '0', popularity: 2 })
   const { titles, codes } = pack(books)
   return new Catalogue(titles, codes)
 }

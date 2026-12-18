@@ -1,14 +1,41 @@
 # Photo credits
 
-BiblioReader learnt from small strips of text cut out of 368 photos of Wikimedia Commons; 41 more were only used to test it. The photos themselves are not in this repository, except the five of the benchmark, in `bench/photos/`. Thank you to their authors.
+BiblioReader learnt from small strips of text cut out of 368 photos of Wikimedia Commons; 41 more were only used to test it. The 32 public benchmark photos in `bench/photos/` are listed first. The extension uses smaller Wikimedia Commons JPEGs. Each photo retains its own licence. Thank you to their authors.
 
 | Benchmark photo | Author | Licence |
 |---|---|---|
 | [books-on-a-shelf-2.jpg](https://commons.wikimedia.org/wiki/File:Books_on_a_shelf_2.jpg) | MarkBuckawicki | CC0 |
 | [programming.jpg](https://commons.wikimedia.org/wiki/File:Programming_language_textbooks.jpg) | K.lee | Public domain |
-| [kitchen.jpg](https://commons.wikimedia.org/wiki/File:Bookshelf_%2849790583186%29.jpg), made smaller | Ajay Suresh | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| [piles.jpg](https://commons.wikimedia.org/wiki/File:Bookshelf@work_%284239651%29.jpg), compressed again | Steve Jurvetson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [kitchen.jpg](https://commons.wikimedia.org/wiki/File:Bookshelf_(49790583186).jpg), made smaller | Ajay Suresh | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [piles.jpg](https://commons.wikimedia.org/wiki/File:Bookshelf@work_(4239651).jpg), compressed again | Steve Jurvetson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | [dictionaries.jpg](https://commons.wikimedia.org/wiki/File:Dictionaries_on_a_bookcase.jpg), made smaller | Hippietrail | Public domain |
+| [witchcraft-pile.jpg](https://commons.wikimedia.org/wiki/File:Pile_of_books_about_Wicca_2.JPG) | HelenOnline | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [design-library.jpg](https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_08_English_April-2012.JPG) | Sasa 38300 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [esperanto-pile.jpg](https://commons.wikimedia.org/wiki/File:Cundoki.jpg) | Alifono | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [french-pile.jpg](https://commons.wikimedia.org/wiki/File:Bibliography_-_GooDiff_or_how_free_software_could_help_us_from_the_legal_gray_goo%3F_(4137514619).jpg) | Alexandre Dulaunoy from Les Bulles, Chiny, Belgium | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| [boite-a-livres.jpg](https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_%C3%A0_livres,_chemin_des_Grandes_Terres_(Neyron).jpg) | Benoît Prieur | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [autism-french-english.jpg](https://commons.wikimedia.org/wiki/File:Books_about_autism_-_french_and_english.jpg) | Tsaag Valren | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [adoption-pile.jpg](https://commons.wikimedia.org/wiki/File:Selected_Adoption_Titles.jpg) | Severance74 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [kashmir-pile.jpg](https://commons.wikimedia.org/wiki/File:Pile_of_books_on_Kashmir.jpg) | DiplomatTesterMan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [design-careers.jpg](https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_28_English_April-2012.JPG) | Sasa 38300 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [fantasy-flash.jpg](https://commons.wikimedia.org/wiki/File:My_Bookshelf..._(6150309632).jpg) | Catherine from Australia | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [ancient-philosophy.jpg](https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_about_ancient_philosophy_(1).jpg) | Roman Eisele | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [history-desk.jpg](https://commons.wikimedia.org/wiki/File:A_day_in_history_160926-F-RN654-013.jpg) | Airman 1st Class Gabrielle Spradling | Public domain |
+| [winnington.jpg](https://commons.wikimedia.org/wiki/File:Alan_Winnington_books.jpg) | The History Wizard of Cambridge | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [reading-lamp.jpg](https://commons.wikimedia.org/wiki/File:Books_in_stack_with_lamps_(Unsplash).jpg) | chuttersnap | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [sidewalk.jpg](https://commons.wikimedia.org/wiki/File:Books_on_the_Sidewalk_(29316184780).jpg) | Paul Sableman | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [cancionero.jpg](https://commons.wikimedia.org/wiki/File:Cancionero_folkl%C3%B3rico_de_M%C3%A9xico.jpg) | Jordi Martínez Martínez | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [screen.jpg](https://commons.wikimedia.org/wiki/File:Book_algue_(4180091499).jpg) | mollybob | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| [design-shelf.jpg](https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_06_English_April-2012.JPG) | Sasa 38300 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [animation-shelf.jpg](https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_23_English_April-2012.JPG) | Sasa 38300 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [graphics-shelf.jpg](https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_26_English_April-2012.JPG) | Sasa 38300 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [irish-stack.jpg](https://commons.wikimedia.org/wiki/File:IrishTsundoku.jpg) | IrishKTMRider | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [german-shelf.jpg](https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_with_mixed_books,_mostly_in_German_(1).jpg) | Roman Eisele | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [sami-library.jpg](https://commons.wikimedia.org/wiki/File:S%C3%A1mi-language-bookshelf-Iso_Omena_Library_20240205_115939.jpg) | Kimberli Mäkäräinen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [vietnamese-shelf.jpg](https://commons.wikimedia.org/wiki/File:T%E1%BB%A7_s%C3%A1ch_c%C3%A1_nh%C3%A2n_c%E1%BB%A7a_t%C3%B4i_(My_private_bookshelf).jpg) | Văn Hóa Làng Xã VN | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [french-bookstall.jpg](https://commons.wikimedia.org/wiki/File:Livres_(3561650503).jpg) | Sharon Mollerus | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [french-glass.jpg](https://commons.wikimedia.org/wiki/File:Beynost_(Ain,_France)_-_oct_2017_-_bo%C3%AEte_%C3%A0_livres.JPG) | Benoît Prieur | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [french-childrens.jpg](https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_%C3%A0_livres_(Beynost)_-_int%C3%A9rieur.jpg) | Benoît Prieur | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 | Photo | Author | Licence | Use |
 |---|---|---|---|
