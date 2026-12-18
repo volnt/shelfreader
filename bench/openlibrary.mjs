@@ -48,10 +48,12 @@ export async function build(dir, base = [], max = Infinity) {
     works.set(work, (works.get(work) || 0) + 1)
     const id = work + ' ' + lang, g = groups.get(id), author = e.authors?.[0]?.key
     if (author) wanted.add(author)
-    // The ISBN-13 of the most recent edition stands for the work in that language.
+    // The title most editions print, with the ISBN of its most recent edition, stands for the work in that language.
     const year = +String(e.publish_date || '').match(/\d{4}/)?.[0] || 0
-    if (!g) groups.set(id, { work, title, isbn: code, author, year, n: 1 })
-    else { g.n++; if (year > g.year) Object.assign(g, { title, isbn: code, year, author: author || g.author }) }
+    if (!g) { groups.set(id, { work, author, n: 1, titles: { [title]: [1, code, year] } }); continue }
+    g.n++; g.author ||= author
+    const t = g.titles[title]
+    if (!t) { if (Object.keys(g.titles).length < 8) g.titles[title] = [1, code, year] } else { t[0]++; if (year > t[2]) { t[1] = code; t[2] = year } }
   }
   console.error(groups.size, 'groups,', works.size, 'works')
   // 2. Authors of works whose editions name none.
@@ -69,6 +71,8 @@ export async function build(dir, base = [], max = Infinity) {
   const seen = new Set(base.map((b) => key(b.title, b.author))), added = []
   for (const [id, g] of groups) {
     if (id.endsWith(' ?') && told.has(g.work)) continue
+    const [title, [, isbn]] = Object.entries(g.titles).sort(([a, x], [b, y]) => y[0] - x[0] || a.length - b.length)[0]
+    Object.assign(g, { title, isbn }); delete g.titles
     const author = names.get(g.author || byWork.get(g.work)) || '', k = key(g.title, author)
     if (seen.has(k)) continue
     seen.add(k)
