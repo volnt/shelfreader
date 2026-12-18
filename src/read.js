@@ -96,10 +96,10 @@ async function leading(models, img, spine, way) {
   return out
 }
 
-const identify = (catalogue, lines, more) => { const r = catalogue.match(lines, more); return { ...verdict(r), others: r.slice(0, 6), lines } }
+const identify = async (catalogue, lines, more) => { const r = await catalogue.match(lines, more); return { ...verdict(r), others: r.slice(0, 6), lines } }
 const ALSO = 0.3 // part of the print left unexplained by the book found, above which the print may hold a second book
 // Two books taken for one spine: their print reads as one line. Each cut of a long line is tried, and a book is looked for on both sides.
-function two(catalogue, r, spine) {
+async function two(catalogue, r, spine) {
   const w = r.book, own = r.lines
   if (spine.cover || !w || w.left < ALSO || !catalogue.match) return r
   // Two copies side by side can share an outline. Only count a second copy
@@ -114,7 +114,7 @@ function two(catalogue, r, spine) {
     }
     const surname = fold(w.author).split(' ').at(-1)
     if (surname.length >= 4 && groups.every((g) => g.length >= 2 && g.some((line) => line.text.split(' ').includes(surname)))) {
-      const pair = groups.map((g) => verdict(catalogue.match(g)))
+      const pair = await Promise.all(groups.map(async (g) => verdict(await catalogue.match(g))))
       if (pair.every((p) => p.sure && p.book.isbn === w.isbn)) return { ...r, ...pair[0], also: pair[1] }
     }
   }
@@ -127,9 +127,9 @@ function two(catalogue, r, spine) {
       if (a.text.replace(/ /g, '').length < 4 || b.text.replace(/ /g, '').length < 4) continue
       // Test the suffix first. Most are subtitles or publishers, so we can
       // usually skip the more expensive search over all the remaining lines.
-      const y = verdict(catalogue.match([b]))
+      const y = verdict(await catalogue.match([b]))
       if (!y.book || (!y.sure && (y.book.s < 30 || y.book.ct > 0.8 || y.book.left > 0.4))) continue
-      const x = verdict(catalogue.match([a, ...rest]))
+      const x = verdict(await catalogue.match([a, ...rest]))
       if (!x.book || x.book.isbn === y.book.isbn) continue
       if (r.sure && !x.sure && x.book.s < 30) continue
       const s = x.book.s + y.book.s
@@ -190,7 +190,7 @@ async function retry(models, catalogue, img, spine, first, choice) {
   }
   if (height >= 24) await add(up ? turned(q) : q, -0.365)
   if (!extra.length) return
-  const ranked = catalogue.match(lines, extra), w = ranked[0]
+  const ranked = await catalogue.match(lines, extra), w = ranked[0]
   if (!w) return
   const show = (book) => ({ ...choice, book, sure: false, others: ranked.slice(0, 6) })
   if (verdict(ranked).book && w.cl < 0.55 && w.ct < 0.85 && w.s >= 28 && (!choice.book || w.s > choice.book.s + 4)) return show(w)
@@ -217,12 +217,12 @@ export function readingOrder(lines, spine) {
 export async function recognise(models, catalogue, img, spine) {
   const first = await quick(models, img, spine), answer = (r, next) => ({ ...r, cover: !!spine.cover, next, text: readingOrder(r.lines, spine).map((l) => l.text).filter(Boolean).join(' '),
     hint: r.lines.filter((l) => l.conf > -0.25 && letters(l) > 5).sort((a, b) => letters(b) - letters(a))[0]?.text || '' }) // the line read best, to search with
-  const r = two(catalogue, identify(catalogue, first.lines), spine)
+  const r = await two(catalogue, await identify(catalogue, first.lines), spine)
   if (r.sure || (!spine.found && !first.lines.some((l) => letters(l) > 3 && l.conf > -0.7))) return answer(r)
   return answer(r, async () => {
     const { lines, more } = await slow(models, img, first)
     const unchanged = !more.length && lines.length === first.lines.length && lines.every((l, i) => l === first.lines[i])
-    const b = unchanged ? r : two(catalogue, identify(catalogue, lines, more), spine)
+    const b = unchanged ? r : await two(catalogue, await identify(catalogue, lines, more), spine)
     const best = b.sure || !r.book || b.others[0]?.s > r.others[0].s ? b : r
     // A gap in the text map can cut a word in two. Read across it if the ends line up.
     if (!spine.found && !best.book) for (const a of lines) for (const b of lines) {
@@ -230,7 +230,7 @@ export async function recognise(models, catalogue, img, spine) {
       const p = a.q, q = b.q, h = size(p)[1]
       if (Math.abs(size(q)[1] - h) > 0.2 * h || Math.hypot(p[2] - q[0], p[3] - q[1]) > 1.5 * h || Math.hypot(p[4] - q[6], p[5] - q[7]) > 1.5 * h) continue
       const l = await one(models, img, [...p.slice(0, 2), ...q.slice(2, 6), ...p.slice(6)])
-      if (l.conf > -0.25 && letters(l) > letters(a) + letters(b)) return answer(identify(catalogue, [l, ...lines.filter((x) => x !== a && x !== b)]))
+      if (l.conf > -0.25 && letters(l) > letters(a) + letters(b)) return answer(await identify(catalogue, [l, ...lines.filter((x) => x !== a && x !== b)]))
     }
     if (best.sure || best.also || !spine.found || size(spine.q)[0] < 3 * size(spine.q)[1]) return answer(best)
     const longest = best.lines.reduce((n, l) => l.conf > -0.3 ? Math.max(n, letters(l)) : n, 0)
@@ -240,7 +240,7 @@ export async function recognise(models, catalogue, img, spine) {
     if (catalogue === NOTHING && longest >= 10) return answer(best)
     return answer(best, async () => {
       const extra = await whole(models, img, spine, first.way)
-      const c = extra.length ? identify(catalogue, lines, [...more, ...extra]) : best
+      const c = extra.length ? await identify(catalogue, lines, [...more, ...extra]) : best
       const choice = c.sure || !best.book || (c.book && c.book.ct < 0.8 && c.book.s > best.book.s + 6) ? c : best
       if (choice.sure) return answer(choice)
       if (catalogue !== NOTHING) {
@@ -249,7 +249,7 @@ export async function recognise(models, catalogue, img, spine) {
       }
       if (unreadable || catalogue === NOTHING) {
         const clear = extra.find((l) => letters(l) >= Math.max(7, 2 * longest) && l.conf > -0.12)
-        if (clear) return answer(identify(catalogue, [clear]))
+        if (clear) return answer(await identify(catalogue, [clear]))
         if (!unreadable) return answer(best)
       }
       if (!choice.book || choice.book.ct > 1) {
@@ -259,14 +259,14 @@ export async function recognise(models, catalogue, img, spine) {
           // The new reading overlaps existing lines. It can support a candidate
           // but never count twice towards the amount of print explained.
           if (catalogue === NOTHING) {
-            if (l.conf > -0.07 && letters(l) >= 6) return answer(identify(catalogue, [l, ...lines]))
+            if (l.conf > -0.07 && letters(l) >= 6) return answer(await identify(catalogue, [l, ...lines]))
             continue
           }
-          const ranked = catalogue.match(lines, [l]), hit = verdict(ranked)
+          const ranked = await catalogue.match(lines, [l]), hit = verdict(ranked)
           if (hit.sure) return answer({ ...hit, lines, others: ranked.slice(0, 6) })
           // Clutter elsewhere can hide a perfectly legible title. Accept a
           // crop's own candidate only for an exact prefix or surname support.
-          const solo = verdict(catalogue.match([l])).book
+          const solo = verdict(await catalogue.match([l])).book
           if (!solo) continue
           const book = ranked.find((w) => w.isbn === solo.isbn)
           if (!book) continue

@@ -36,11 +36,11 @@ function otherVolume(r, results) {
   return seen.has(a.volume) ? b : a
 }
 
-function weakMatch(catalogue, r) {
+async function weakMatch(catalogue, r) {
   const w = r.book, title = fold(w.title), n = title.replaceAll(' ', '').length
   const printed = r.lines.some((l) => l.text === title && l.conf > -0.25)
-  const conflict = w.cl > 1.1 && r.lines.some((l) => l.conf > -0.15 && l.text !== title &&
-    l.text.includes(' ') && catalogue.isAuthor?.(l.text))
+  let conflict = false
+  if (w.cl > 1.1) for (const l of r.lines) if (l.conf > -0.15 && l.text !== title && l.text.includes(' ') && await catalogue.isAuthor?.(l.text)) { conflict = true; break }
   if (conflict) return true
   const words = title.split(' ')
   // A low score can still be explained by a long subtitle, provided the
@@ -58,7 +58,7 @@ function weakMatch(catalogue, r) {
 
 // A surname alone can put a book on the shortlist even when the title ended up
 // outside the spine. Require a whole title (or main title) on the other piece.
-export function reconcile(catalogue, results) {
+export async function reconcile(catalogue, results) {
   const out = results.slice(), pairs = []
   const loose = results.filter((r) => !r.sure && !r.also && r.text?.length >= 4)
   for (const author of loose) {
@@ -69,7 +69,7 @@ export function reconcile(catalogue, results) {
       for (const part of loose) {
         if (part === author || (part.found && author.found) || !part.lines.some((l) => l.text === title && l.conf > -0.3)) continue
         if (!aligned(part.q, author.q, false)) continue
-        const lines = [...part.lines, ...author.lines], ranked = catalogue.match(lines)
+        const lines = [...part.lines, ...author.lines], ranked = await catalogue.match(lines)
         const hit = verdict(ranked)
         if (hit.book?.isbn !== w.isbn || hit.book.s < 24) continue
         if ([part, author].some((r) => r.book && r.book.s >= hit.book.s)) continue
@@ -102,7 +102,7 @@ export function reconcile(catalogue, results) {
       continue
     }
     // Keep weak guesses among the alternatives.
-    if (!r.sure && weakMatch(catalogue, r)) {
+    if (!r.sure && await weakMatch(catalogue, r)) {
       out[i] = { ...r, book: null }
       continue
     }

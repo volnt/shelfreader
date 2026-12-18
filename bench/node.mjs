@@ -20,6 +20,6 @@ export async function read(file, books = NOTHING, set = models) {
       out[i] = { q: found[i].q, found: found[i].found, ...g }
     }
   }))
-  return books === NOTHING ? out : reconcile(books, out)
+  return books === NOTHING ? out : await reconcile(books, out)
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) for (const g of await read(process.argv[2])) if (g.text) console.log(g.text)
