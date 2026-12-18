@@ -146,7 +146,7 @@ function depth(q, x, y) {
 }
 
 // Text lines that belong to one spine whose outline was missed: same direction, on the same axis, close to each other.
-function gather(lines, { gap = 2.5, level = 0.45 } = {}, walls = []) {
+function gather(lines, { gap = 2.5, level = 0.45 } = {}) {
   const groups = []
   for (const l of lines.sort((a, b) => size(b.q)[0] - size(a.q)[0])) {
     const [len, th] = size(l.q), [x, y] = centre(l.q)
@@ -190,11 +190,31 @@ function blend(a, b, large) {
   out.push(...A, ...B.filter((k) => !A.some((t) => inside(k.q, t.q) > 0.5 || inside(t.q, k.q) > 0.5)))
   return out
 }
+// Adjacent piles can touch end to end. Look for two distinct centres under the bridge between them.
+function piles(m, spines) {
+  const cores = quads(m, m.maps[0], 0.98, 60).filter(({ q, fill }) => fill > 0.6 && size(q)[0] > 4 * size(q)[1])
+  const pairs = []
+  for (const a of cores) for (const b of cores) {
+    const q = a.q, p = b.q
+    if (a === b || slant(p, q) < 0.98) continue
+    const [l, h] = size(q), [L, H] = size(p)
+    if (Math.min(l, L) < 0.45 * Math.max(l, L)) continue
+    const x = (q[2] + q[4]) / 2, y = (q[3] + q[5]) / 2, r = Math.max(h, H)
+    if (Math.hypot(x - (p[0] + p[6]) / 2, y - (p[1] + p[7]) / 2) < r) pairs.push({ a, b, x, y, r })
+  }
+  // One gap could be a break in the middle of a book. Look for another pair meeting nearby.
+  const ends = [...new Set(pairs.filter((p) => pairs.some((t) => t.a !== p.a && t.b !== p.b && Math.hypot(t.x - p.x, t.y - p.y) < 3 * p.r)).flatMap(({ a, b }) => [a, b]))]
+  if (!ends.length) return spines
+  const keep = spines.filter(({ q }) => ends.filter(({ q: p }) => depth(q, ...centre(p)) > 0).length < 2)
+  return [...keep, ...ends.filter(({ q }) => !keep.some(({ q: p }) => depth(p, ...centre(q)) > 0))]
+}
+
 // -> [{ q, lines: [quad], found }] one entry per spine that carries text. found: its outline was seen, not only its text.
 export async function find(run, img, tick, opt = {}) {
   const look = async (im, k, tick) => {
     const m = await heat(run, im, tick), up = (l) => l.map((x) => ({ ...x, q: x.q.map((v) => v * k) }))
-    return { texts: up(quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)), spines: up(quads(m, m.maps[0], 0.5, 60).filter((s) => s.fill > 0.7)) }
+    const spines = quads(m, m.maps[0], 0.5, 60).filter((s) => s.fill > 0.7)
+    return { texts: up(quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)), spines: up(piles(m, spines)) }
   }
   const one = await look(img, 1, tick)
   let { texts, spines } = one
