@@ -82,22 +82,23 @@ The same 16 public photos (361 books) given to shelfreader, to two open-source s
 | Claude Sonnet 5.5 | 336 (93 %) | $20 | 6.4 s | sent to a service |
 | Claude Haiku 5.5 | 325 (90 %) | $1.9 | 10.9 s | sent to a service |
 | Claude Sonnet 5 | 315 (87 %) | $17 | 5.7 s | sent to a service |
-| **shelfreader 0.3.0**, letters alone | **309 (86 %)** | **free** | **3.4 s** | **stays on the device** |
+| **shelfreader 0.3.1**, letters alone | **309 (86 %)** | **free** | **3.9 s** | **stays on the device** |
 | GPT-6 Luna | 296 (82 %) | $0.64 | 10.3 s | sent to a service |
 | shelfreader 0.2.0 | 287 (80 %) | free | 3.3 s | stays on the device |
 | [Open Shelves](https://github.com/capjamesg/cv-book-svg): Grounding DINO + SAM, each spine read by GPT-6 Luna | 285 (79 %) | $0.85 | 16.0 s | spines sent to a service |
 | shelfreader 0.1.0 | 253 (70 %) | free | 2.9 s | stays on the device |
 | [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 41 (11 %) | free | 8.3 s | stays on the device |
 
-**Large models read better, and the cheap ones are now very cheap.** shelfreader 0.3.0 reads more titles than the smallest cloud model, for free, without a connection and without the photo leaving the phone. With a catalogue that holds the titles of these shelves it names 350 of the 361 books (97 %), but that is not the same test as reading.
+**Large models read better, and the cheap ones are now very cheap.** shelfreader 0.3.1 reads more titles than the smallest cloud model, for free, without a connection and without the photo leaving the phone. With a catalogue that holds the titles of these shelves it names 350 of the 361 books (97 %), but that is not the same test as reading.
 
 | Version | Titles read, 16 photos | Private French shelf, 43 books, with a catalogue |
 |---|---|---|
 | 0.1.0 | 253 (70 %) | |
 | 0.2.0 | 287 (80 %) | 31 named, 26 sure, none wrong |
 | 0.3.0 | 309 (86 %) | 33 named, 28 sure, none wrong |
+| 0.3.1 | 309 (86 %) | 36 named, 28 sure, none wrong |
 
-Claude Opus 5.5 reads 39 to 40 books of the private shelf. **That shelf is the only test no change was tuned on**: from 0.3.0, the 16 public photos, including the 8 kept aside, guided the changes, so they now measure progress rather than what a new shelf would give. Before that, the 8 photos kept aside gave 104 of 129 titles with 0.2.0, against 98 with 0.1.0.
+Claude Opus 5.5 reads 39 to 40 books of the private shelf. 0.3.1 rereads small print and suggests titles cut in two when the author is visible: the 3 extra books are all "to check". **No test is unseen any more**: 0.3.1 was tuned on the private shelf, and from 0.3.0, the 16 public photos, including the 8 kept aside, guided the changes, so they now measure progress rather than what a new shelf would give. Before that, the 8 photos kept aside gave 104 of 129 titles with 0.2.0, against 98 with 0.1.0.
 
 How it was measured:
 
