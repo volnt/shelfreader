@@ -50,10 +50,15 @@ function align({ regret, steps }, s) {
   return out
 }
 
-// A title read as at most three runs of its words, in any order and on any line: "persisted she", "solitary practitioner a guide for the wicca".
+// A title read in runs of words, in any order and on any line: "persisted she", "solitary practitioner a guide for the wicca".
 // A short word inside the title may go unread ("facebook marketing dummies"). Each run after the first costs 2.
-function pieces(ws, R) {
-  const K = 3, n = ws.length, best = Array.from({ length: n + 1 }, () => new Array(K + 1).fill(1e9))
+function pieces(ws, R, lines) {
+  const n = ws.length, K = Math.min(n, Math.max(3, lines)), best = Array.from({ length: n + 1 }, () => new Array(K + 1).fill(1e9))
+  // A repeated word needs evidence on separate lines, not two readings of the same print.
+  for (const w of new Set(ws)) {
+    const count = ws.filter((p) => p === w).length
+    if (count > 1 && R(w).slice(0, lines).filter((c) => c < 1.5 * w.length).length < count) return 1e9
+  }
   best[0][0] = 0
   for (let i = 0; i < n; i++) for (let k = 0; k <= K; k++) {
     const b = best[i][k]
@@ -145,7 +150,7 @@ export class Catalogue {
         for (let a = 0; a < J; a++) for (let b = 0; b < J; b++) if (a !== b) ct = Math.min(ct, x[a] + y[b] + 1.5)
       }
       let moved = false
-      if (ws.length > 1 && ws.length < 12 && new Set(ws).size === ws.length) { const c = pieces(ws, R); if (c < ct - 0.5) { ct = c; moved = true } } // stacked words are often read out of order: "persisted she"
+      if (ws.length > 1 && ws.length < 12) { const c = pieces(ws, R, J); if (c < ct - 0.5) { ct = c; moved = true } }
       // The surname must be readable, the other names then add to the evidence.
       const names = fold(w.author).split(' ').filter((p) => p.length > 2 && !ws.includes(p)).map((p) => ({ p, n: p.length, c: Math.min(...R(p)) / p.length }))
       const main = names.slice(-2).reduce((a, p) => (!a || p.c < a.c ? p : a), null), ca = main?.c ?? 9

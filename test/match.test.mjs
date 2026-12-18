@@ -37,3 +37,11 @@ test('a subtitle does not break a tie in favour of extra title words', () => {
   const r = new Catalogue(titles, codes).match(['HTML & CSS', 'Design and build websites', 'Jon Duckett'].map(clean))
   assert.equal(verdict(r).book?.title, 'HTML & CSS')
 })
+test('a title can fill many rows, with repeated words on separate rows', () => {
+  const title = 'English French French English Dictionary'
+  const { titles, codes } = pack([{ title, isbn: '9781234567890' }, ...BOOKS])
+  const dictionary = new Catalogue(titles, codes)
+  const rows = ['Dictionary', 'French', 'English'].map(clean)
+  assert.equal(verdict(dictionary.match(rows, rows)).book, null)
+  assert.equal(verdict(dictionary.match([...rows, clean('English'), clean('French')])).book?.title, title)
+})
