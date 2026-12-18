@@ -82,17 +82,27 @@ The same 16 public photos (361 books) given to shelfreader, to two open-source s
 | Claude Sonnet 5.5 | 336 (93 %) | $20 | 6.4 s | sent to a service |
 | Claude Haiku 5.5 | 325 (90 %) | $1.9 | 10.9 s | sent to a service |
 | Claude Sonnet 5 | 315 (87 %) | $17 | 5.7 s | sent to a service |
-| **shelfreader**, letters alone | **297 (82 %)** | **free** | **4.6 s** | **stays on the device** |
+| **shelfreader 0.3.0**, letters alone | **309 (86 %)** | **free** | **3.4 s** | **stays on the device** |
 | GPT-6 Luna | 296 (82 %) | $0.64 | 10.3 s | sent to a service |
+| shelfreader 0.2.0 | 287 (80 %) | free | 3.3 s | stays on the device |
 | [Open Shelves](https://github.com/capjamesg/cv-book-svg): Grounding DINO + SAM, each spine read by GPT-6 Luna | 285 (79 %) | $0.85 | 16.0 s | spines sent to a service |
+| shelfreader 0.1.0 | 253 (70 %) | free | 2.9 s | stays on the device |
 | [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 41 (11 %) | free | 8.3 s | stays on the device |
 
-**Large models read better, and the cheap ones are now very cheap.** shelfreader reads as many titles as the smallest cloud model, for free, without a connection and without the photo leaving the phone. With a catalogue it names 334 of the 361 books (93 %), but that catalogue holds the titles of these shelves, so this is not the same test as reading. On a private French shelf of 43 books it names 32, 27 of them sure and no wrong one; Opus 5.5 reads 39 to 40.
+**Large models read better, and the cheap ones are now very cheap.** shelfreader 0.3.0 reads more titles than the smallest cloud model, for free, without a connection and without the photo leaving the phone. With a catalogue that holds the titles of these shelves it names 350 of the 361 books (97 %), but that is not the same test as reading.
+
+| Version | Titles read, 16 photos | Private French shelf, 43 books, with a catalogue |
+|---|---|---|
+| 0.1.0 | 253 (70 %) | |
+| 0.2.0 | 287 (80 %) | 31 named, 26 sure, none wrong |
+| 0.3.0 | 309 (86 %) | 33 named, 28 sure, none wrong |
+
+Claude Opus 5.5 reads 39 to 40 books of the private shelf. **That shelf is the only test no change was tuned on**: from 0.3.0, the 16 public photos, including the 8 kept aside, guided the changes, so they now measure progress rather than what a new shelf would give. Before that, the 8 photos kept aside gave 104 of 129 titles with 0.2.0, against 98 with 0.1.0.
 
 How it was measured:
 
 - A title is found when at least three quarters of its letters are there, whatever the spaces ([`bench/score.mjs`](bench/score.mjs)). Every reader gives a list of texts and is scored by the same rule; the cloud models are asked for one entry per physical book, in one request per photo ([`bench/claude.mjs`](bench/claude.mjs), [`bench/codex.mjs`](bench/codex.mjs)).
-- None of these photos was used for training. They are not larger than 2576 px. 8 of them were used to tune shelfreader's code, the other 8 were kept aside: shelfreader finds 105 of their 129 titles (81 %), 119 named with the catalogue, 98 of them sure and no wrong one. [`bench/shelves.json`](bench/shelves.json) says which photo is in which set; the answers of every reader are in [`bench/results/`](bench/results).
+- None of these photos was used for training. They are not larger than 2576 px. Each version of shelfreader was run again on today's photos and rule ([`bench/results/`](bench/results)); its time depends on the load of the machine. [`bench/shelves.json`](bench/shelves.json) says which photo is in which set; the answers of every reader are in [`bench/results/`](bench/results).
 - Cost is the tokens of the photo and the question at list price ([`bench/price.mjs`](bench/price.mjs)), without batch or cache discounts. OpenAI prices are as reported by price trackers in December 2026. Claude models ran through the `claude` command and OpenAI models through the `codex` command, both at medium effort; the instructions these commands add are not counted. Time is what the service reports for Claude and the whole command for OpenAI, so OpenAI times include a second or so of start-up.
 - shelfreader, Grounding DINO and SAM ran on an Apple M1 Max. **Phones are slower**, and were not measured properly yet.
 - Claude Sonnet 4.5 was retired on 30 November 2026 and could not be run; Sonnet 5 stands in.

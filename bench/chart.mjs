@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs'
 
 const NAME = {
-  'shelfreader': ['shelfreader', 0], 'bookshelf-reader-api': ['Bookshelf-Reader-API + Tesseract', 0],
+  'shelfreader-0.1.0': ['shelfreader 0.1.0', 0], 'shelfreader-0.2.0': ['shelfreader 0.2.0', 0], 'shelfreader-0.3.0': ['shelfreader 0.3.0', 0], 'bookshelf-reader-api': ['Bookshelf-Reader-API + Tesseract', 0],
   'open-shelves-gpt-6-luna': ['Open Shelves (Grounded SAM) + GPT-6 Luna', 1],
   'claude-opus-5-5-medium': ['Claude Opus 5.5', 2], 'claude-sonnet-5-5-medium': ['Claude Sonnet 5.5', 2], 'claude-sonnet-5-medium': ['Claude Sonnet 5', 2],
   'claude-haiku-5-5-medium': ['Claude Haiku 5.5', 2], 'gpt-6.1-terra-medium': ['GPT-6.1 Terra (medium)', 2], 'gpt-6-luna-medium': ['GPT-6 Luna', 2],
@@ -31,6 +31,9 @@ g += `<line class="axis" x1="${L}" x2="${L + FREE}" y1="${H - B}" y2="${H - B}"/
 g += `<path class="axis" d="M${L + FREE + 4} ${H - B + 5} l6 -10 M${L + FREE + 11} ${H - B + 5} l6 -10"/>`
 g += `<text class="title" x="${(L + FREE + GAP + W - R) / 2}" y="${H - 18}" text-anchor="middle">Cost of 1,000 photos at list price (log scale)</text>`
 g += `<text class="title" transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">Titles found, 361 books on 16 photos</text>`
+// The versions of shelfreader, joined in order.
+const ver = pts.filter((p) => p.id.startsWith('shelfreader-')).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }))
+if (ver.length > 1) g += `<path class="ver" d="${ver.map((p, i) => `${i ? 'L' : 'M'}${xs(p.cost)} ${ys(p.pc)}`).join(' ')}"/>`
 // Labels beside their point: the first spot, right or left and a little up or down, that covers no point and no other label.
 const dots = pts.map((p) => [xs(p.cost), ys(p.pc)]), boxes = [], lab = []
 for (const p of [...pts].sort((a, b) => b.pc - a.pc)) {
@@ -54,8 +57,8 @@ for (const l of lab) {
   g += `<text class="label" x="${lx}" y="${l.ly.toFixed(1)}" text-anchor="${l.right ? 'start' : 'end'}">${esc(l.name)}</text></g>`
 }
 const legend = KIND.map((k, i) => `<g transform="translate(${L + 8 + [0, 170, 450][i]} 10)"><circle class="dot k${i}" cx="0" cy="0" r="5"/><text class="tick" x="10" y="4">${k}</text></g>`).join('')
-const STYLE = `.grid{stroke:#e7e7e7;stroke-width:1}.axis{stroke:#c2c2c2;stroke-width:1;fill:none}.tick{fill:#666;font:12px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.title{fill:#666;font:12px system-ui,-apple-system,"Segoe UI",sans-serif}.label{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",sans-serif}.dot{stroke:#fff;stroke-width:2}.k0{fill:#257de0}.k1{fill:#f47230}.k2{fill:#00b894}.hit{fill:transparent}.lead{stroke:#c2c2c2;stroke-width:1;fill:none}
-@media (prefers-color-scheme:dark){.bg{fill:#191919}.grid{stroke:#303030}.axis{stroke:#474747}.tick,.title{fill:#9c9c9c}.label{fill:#efefef}.lead{stroke:#474747}.dot{stroke:#191919}.k0{fill:#338ced}.k1{fill:#e76624}.k2{fill:#00a888}}`
+const STYLE = `.grid{stroke:#e7e7e7;stroke-width:1}.axis{stroke:#c2c2c2;stroke-width:1;fill:none}.tick{fill:#666;font:12px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.title{fill:#666;font:12px system-ui,-apple-system,"Segoe UI",sans-serif}.label{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",sans-serif}.dot{stroke:#fff;stroke-width:2}.k0{fill:#257de0}.k1{fill:#f47230}.k2{fill:#00b894}.hit{fill:transparent}.lead{stroke:#c2c2c2;stroke-width:1;fill:none}.ver{stroke:#84b9f3;stroke-width:2;fill:none}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.grid{stroke:#303030}.axis{stroke:#474747}.tick,.title{fill:#9c9c9c}.label{fill:#efefef}.lead{stroke:#474747}.ver{stroke:#1757ac}.dot{stroke:#191919}.k0{fill:#338ced}.k1{fill:#e76624}.k2{fill:#00a888}}`
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Titles found against cost, for each reader"><style>${STYLE}</style><rect class="bg" width="${W}" height="${H}" fill="#fff"/>${legend}${g}</svg>`
 writeFileSync(new URL('chart.svg', import.meta.url), svg)
 

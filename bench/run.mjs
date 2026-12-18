@@ -9,7 +9,7 @@ import { PRICE } from './price.mjs'
 const args = process.argv.slice(2), v = args.includes('-v'), flag = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : undefined }
 const model = flag('--model') ?? flag('--claude'), effort = flag('--effort') ?? 'medium', runs = +args.find((a) => /^\d+$/.test(a)) || 1, rows = []
 const only = args.find((a) => a.startsWith('set='))?.slice(4)
-let go, name = 'shelfreader'
+let go, name = flag('--name') ?? 'shelfreader'
 if (model) {
   if (!PRICE[model]) throw new Error('no price for ' + model)
   const [pi, po] = PRICE[model], ask = model.startsWith('gpt') ? (await import('./codex.mjs')).codex : (await import('./claude.mjs')).claude
