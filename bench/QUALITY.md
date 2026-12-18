@@ -65,6 +65,12 @@ On the same three photos containing French titles, with **no** reference books a
 
 Times are single local Node runs after warm-up, excluding catalogue loading and indexing. Packed size is the combined byte count of the two files before compression. The reader needs additional memory for its search index. The compact build was selected after comparing these photos. Results on new shelves and phones may differ.
 
+### Matching with more candidates
+
+The larger catalogue introduced competing titles. A book about *Le Petit Prince* included the author's name and the title of the original in its own title. The matcher now prefers exact author and title lines when a longer reconstructed title needs words missing from the spine. A poorly aligned competitor can still prevent a confident answer while allowing a strong tentative suggestion.
+
+With the compact catalogue **plus all 361 reference books**, the final rerun scored 350/361 on approximate titles, 349/361 on strict matches and 282/282 on confident matches. These counts match the original augmented run. Total suggestions increased from 359 to 364, so five more tentative suggestions failed the strict check. Run `node bench/quality.mjs --augmented` with the compact catalogue to repeat this separate test.
+
 ### Build a catalogue
 
 1. On the BnF page, open the Livres download and select one year's **Unimarc UTF8** directory. Put the extracted `.Unimarc_2709.UTF8` files in `bench/out/bnf/`. The 28 source files used here take about 4 GB. Keep the BnF attribution and release date with any copy you distribute and check the terms for your base data.

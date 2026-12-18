@@ -79,3 +79,23 @@ test('the same crop can be rescored with different volume evidence', () => {
   const shared = ['Naruto', 'Masashi Kishimoto'].map(clean)
   for (const n of ['3', '4', '3']) assert.equal(verdict(books.match([...shared, clean(n)])).book.volume, n)
 })
+
+test('an exact author and title on separate lines beat a speculative longer title', () => {
+  const author = 'Camille de Saint-Clair', title = 'Les grands chemins'
+  const { titles, codes } = pack([
+    { title, author, isbn: '9781234567890' },
+    { title: author + ', ' + title + ' et toi', author: 'Jean Robin', isbn: '9781234567891' },
+    { title: title + ' en images', author, isbn: '9781234567892' },
+  ])
+  const c = new Catalogue(titles, codes)
+  const match = (...rows) => verdict(c.match(rows.map(clean)))
+  assert.equal(match(author, title, 'Folio').book?.title, title)
+  assert.equal(match(author, title, 'en images').book?.title, title + ' en images')
+})
+
+test('poor title alignments can block confidence without hiding a clear suggestion', () => {
+  const best = { title: 'Les longues journées', author: '', ct: 0.4, cl: 9, left: 0, s: 35 }
+  const poor = { ...best, title: 'La vie au fil des jours', ct: 1.7, s: 34 }
+  assert.deepEqual(verdict([best, poor]), { book: best, sure: false })
+  assert.equal(verdict([best, { ...poor, ct: 0.7 }]).book, null)
+})

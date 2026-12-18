@@ -251,6 +251,20 @@ export class Catalogue {
       const short = se && vol > 0 ? more - 0.55 * Math.max(0, rest) : -99
       out.push({ ...w, ...(short > full ? { ct: sc, s: short } : { ct: ct / n, s: full }), ca, cl: names.at(-1)?.c ?? 9, vol, moved, left: extra / read })
     }
+    // A longer book title can include both an author's name and the title of
+    // their work. Prefer the two exact lines over a reconstruction which needs
+    // additional words that aren't printed (e.g. a commentary or adaptation).
+    const printed = new Set(own.filter((l) => l.conf > -0.15).map((l) => l.text))
+    if (printed.size >= 2) {
+      const exact = out.filter((w) => w.ct === 0 && w.cl === 0 && printed.has(fold(w.title)) && printed.has(fold(w.author)))
+        .map((w) => fold(w.title)).filter((t) => t.length >= 6)
+      if (exact.length) for (const w of out) {
+        if (!w.moved || w.vol > 0) continue
+        const title = fold(w.title)
+        if (exact.some((t) => (' ' + title + ' ').includes(' ' + t + ' ')) &&
+            title.split(' ').some((word) => !tokens.includes(word))) w.s -= 20
+      }
+    }
     // "Sylvia Plath" on a spine is the author far more often than a book about the author.
     const by = new Set(out.map((w) => fold(w.author)))
     const writer = (t) => by.has(t) || this.isAuthor(t)
@@ -265,9 +279,14 @@ export function verdict(r) {
   if (!r.length) return { book: null, sure: false }
   const w = r[0], t = fold(w.title), n = t.replaceAll(' ', '').length
   // Another volume of the same series counts as another book, unless the number was read on the spine.
-  const other = r.find((x) => fold(x.title) !== t || (x.volume && w.volume && x.volume !== w.volume && w.vol <= 0))?.s ?? -99, rival = r.find((x) => fold(x.title) === t && fold(x.author) !== fold(w.author))?.s ?? -99
+  const different = (x) => fold(x.title) !== t || (x.volume && w.volume && x.volume !== w.volume && w.vol <= 0)
+  const other = r.find(different)?.s ?? -99, rival = r.find((x) => fold(x.title) === t && fold(x.author) !== fold(w.author))?.s ?? -99
+  // A poor title alignment can still score well on length. Keep it as a
+  // competitor for confidence, but let a clear reading through for review.
+  const alternative = w.ct < 0.6 && n >= 10 && w.s - other <= 1.5
+    ? r.find((x) => x.ct < 1.4 && different(x))?.s ?? -99 : other
   const good = w.ct < 1.1 && w.s - other > 3, clear = w.s - rival > 2
   // A lone surname on a spine is the author, not a book called like that. And a few garbled letters can fit many short titles: hence the least score.
   const self = !t.includes(' ') && n > 5 && fold(w.author).split(' ').some((p) => p.startsWith(t.slice(0, 5)))
-  return { book: good || (w.ct < 1.4 && w.s - other > 1.5 && n > 5) ? w : null, sure: good && !self && (!w.moved || w.ct < 0.5) && ((w.cl < 1.1 && (w.s > 32 || w.vol > 0) && n >= 4) || (clear && w.left < LEFT && ((n >= 14 && w.ct < 0.6) || (n >= 10 && w.ct < 0.3 && w.s - other > 10)))) }
+  return { book: good || (w.ct < 1.4 && w.s - alternative > 1.5 && n > 5) ? w : null, sure: good && !self && (!w.moved || w.ct < 0.5) && ((w.cl < 1.1 && (w.s > 32 || w.vol > 0) && n >= 4) || (clear && w.left < LEFT && ((n >= 14 && w.ct < 0.6) || (n >= 10 && w.ct < 0.3 && w.s - other > 10)))) }
 }
