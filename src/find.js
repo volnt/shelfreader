@@ -103,7 +103,7 @@ function depth(q, x, y) {
 }
 
 // Text lines that belong to one spine whose outline was missed: same direction, on the same axis, close to each other.
-function gather(lines, { gap = 4, level = 0.45 } = {}, walls = []) {
+function gather(lines, { gap = 2.5, level = 0.45 } = {}, walls = []) {
   const groups = []
   for (const l of lines.sort((a, b) => size(b.q)[0] - size(a.q)[0])) {
     const [len, th] = size(l.q), [x, y] = centre(l.q)

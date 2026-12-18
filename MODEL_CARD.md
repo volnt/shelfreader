@@ -6,7 +6,7 @@ Outlines book spines and lines of text. MobileNetV3-large, started from the torc
 
 - **In:** `x`, RGB, `1 × 3 × H × W`, sides multiple of 32, ImageNet mean and deviation. Made for photos about 2200 px long, cut in tiles.
 - **Out:** `y`, three probability maps at half size: the thin middle of spines, whole spines, the thin middle of text lines.
-- **Taught with:** drawn shelves only (`training/synth.py`). It never saw a real shelf.
+- **Taught with:** drawn shelves only (`training/synth.py`): rows, piles, large and stacked print, glossy streaks, lamp light. It never saw a real shelf: adding crops of real photos outlined by PP-OCRv6 medium made it worse (`training/lines.py`, kept for later tries).
 
 ## BiblioReader (`models/reader.onnx`, 6.2 MB)
 
@@ -20,7 +20,7 @@ Reads one line of print. PP-OCRv6 small (PaddlePaddle authors, Apache 2.0), retr
 ## Good to know
 
 - Made for French shelves. English works too. Other alphabets do not.
-- Weak on: decorated lettering, titles stacked word by word, thin or far away spines (under about 12 px of letter height), reflections, spines partly hidden, and books lying with their title on the cover only.
-- Whole shelves were scored on six photos only, and a large vision model reads clearly more titles: see the README.
+- Weak on: decorated lettering, thin or far away spines (under about 12 px of letter height), reflections, spines partly hidden, and books lying with their title on the cover only.
+- Whole shelves were scored on 16 public photos and one private shelf, and a large vision model reads clearly more titles: see the README.
 - Some training photos are under CC BY-SA. The networks do not contain the photos. We publish the weights under Apache 2.0 and name every author; if your use depends on how share-alike applies to trained weights, take your own advice.
 - Fonts used for the drawings were those installed on a Mac. They are not distributed here.

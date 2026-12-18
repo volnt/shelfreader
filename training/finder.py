@@ -57,7 +57,7 @@ def real(n):
         cv2.fillConvexPoly(m, np.int32(np.round(((q if unsure else core(q)) / 2 - .25) * 16)), 255 if unsure else 1, cv2.LINE_8, 4)
     T[:2] = 255; a = np.clip(a, 0, 255).astype(np.uint8)
     r = random.choice([0, 0, 0, 1, 2, 3]); return np.rot90(a, r, (0, 1))[:, :, ::-1], np.rot90(T, r, (1, 2))
-PHOTOS, REAL = [], .3  # share of real photos
+PHOTOS, REAL = [], float(os.environ.get("REAL", .3))  # share of real photos
 
 class Shelves(torch.utils.data.IterableDataset):
     def __init__(self, seed, crop=576): self.seed, self.crop = seed, crop
