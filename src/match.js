@@ -137,6 +137,7 @@ export class Catalogue {
     const ids = new Set(J ? this.near(own.map((l) => l.text).join(' '), 60, numbers) : [])
     for (const l of ls) if (l.text.length >= 5) for (const i of this.near(l.text, 40, numbers)) ids.add(i)
     for (const l of ls) for (const w of l.text.split(' ')) for (const i of this.authors.get(w) || []) ids.add(i)
+    const print = new Set(own.filter((l) => l.conf > -0.25).map((l) => l.text.replaceAll(' ', '')))
     const cost = new Map(), R = (s) => { let r = cost.get(s); if (!r) cost.set(s, (r = ls.map((l) => align(l, s)))); return r }
     const long = (l) => l.text.replace(/\bcollectif\b| /g, '').length, // "Collectif" stands for the author
       read = Math.max(own.reduce((a, l) => a + long(l), 0), ...ls.slice(J).map(long)), out = []
@@ -151,6 +152,15 @@ export class Catalogue {
       }
       let moved = false
       if (ws.length > 1 && ws.length < 12) { const c = pieces(ws, R, J); if (c < ct - 0.5) { ct = c; moved = true } }
+      // An end of the title may be hidden. Require whole lines of print and keep the guess unsure.
+      if (ct > n && n >= 7 && ws.length > 1 && ws.length < 12 && new Set(ws).size === ws.length) for (let k = 1; k < ws.length; k++) {
+        for (const part of [ws.slice(0, k), ws.slice(k)]) {
+          const s = part.join(''), missing = n - s.length
+          if (missing > 1 && (s.length < 12 || part.length < 2)) continue
+          const c = Math.max(0.55 * n, 2.2 * missing + 2)
+          if (c < ct && (print.has(s) || part.every((p) => print.has(p)))) { ct = c; moved = true }
+        }
+      }
       // The surname must be readable, the other names then add to the evidence.
       const names = fold(w.author).split(' ').filter((p) => p.length > 2 && !ws.includes(p)).map((p) => ({ p, n: p.length, c: Math.min(...R(p)) / p.length }))
       const main = names.slice(-2).reduce((a, p) => (!a || p.c < a.c ? p : a), null), ca = main?.c ?? 9

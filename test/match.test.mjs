@@ -45,3 +45,12 @@ test('a title can fill many rows, with repeated words on separate rows', () => {
   assert.equal(verdict(dictionary.match(rows, rows)).book, null)
   assert.equal(verdict(dictionary.match([...rows, clean('English'), clean('French')])).book?.title, title)
 })
+test('a missing end of a title can give a suggestion but never a sure answer', () => {
+  const title = 'The Dylan Reference Manual'
+  const { titles, codes } = pack([{ title, author: 'Shalit', isbn: '9781234567890' }, ...BOOKS])
+  const catalogue = new Catalogue(titles, codes)
+  const r = verdict(catalogue.match(['Reference Manual', 'Shalit'].map(clean)))
+  assert.equal(r.book?.title, title)
+  assert.equal(r.sure, false)
+  assert.equal(verdict(catalogue.match([clean('Manual')])).book, null)
+})
