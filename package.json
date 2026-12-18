@@ -11,7 +11,8 @@
   "exports": {
     ".": "./src/index.js",
     "./core": "./src/core.js",
-    "./models/*": "./models/*"
+    "./models/*": "./models/*",
+    "./remote": "./src/remote.js"
   },
   "bin": {
     "shelfreader": "bin/shelfreader.mjs"

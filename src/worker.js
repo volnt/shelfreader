@@ -1,5 +1,6 @@
-// Reads a shelf photo on the device, away from the screen's thread. The photo never leaves the device.
+// Reads a shelf photo on the device, away from the screen's thread. The photo never leaves the device: with a remote catalogue, only the letters read do.
 import { Catalogue, NOTHING } from './match.js'
+import { remote } from './remote.js'
 import { reconcile } from './shelf.js'
 import { recognise, spines } from './read.js'
 
@@ -44,9 +45,12 @@ async function hands(files) {
 let ready, job = 0 // only the last photo is worked on
 async function load(setup) {
   let part = 0
-  const f = await fetchAll(setup, (d) => { part += d; postMessage({ step: 'load', part: Math.min(1, part) }) })
-  const run = await hands({ wasm: f.engine, finder: f.finder, reader: f.reader }), text = new TextDecoder()
-  return { models: { finder: run('finder'), reader: run('reader'), chars: JSON.parse(text.decode(f.letters)) }, books: f.titles ? new Catalogue(text.decode(f.titles), new Uint8Array(f.codes)) : NOTHING }
+  // With a server, the catalogue is downloaded only if the server cannot be reached.
+  const { titles, codes, ...models } = setup.files, text = new TextDecoder(), book = (f) => f.titles ? new Catalogue(text.decode(f.titles), new Uint8Array(f.codes)) : NOTHING
+  const f = await fetchAll(setup.remote ? { ...setup, files: models } : setup, (d) => { part += d; postMessage({ step: 'load', part: Math.min(1, part) }) })
+  const run = await hands({ wasm: f.engine, finder: f.finder, reader: f.reader })
+  const books = !setup.remote ? book(f) : remote({ url: setup.remote, fallback: titles ? async () => book(await fetchAll({ ...setup, files: { titles, codes } }, () => {})) : NOTHING })
+  return { models: { finder: run('finder'), reader: run('reader'), chars: JSON.parse(text.decode(f.letters)) }, books }
 }
 
 function pixels(bmp, w, h) {

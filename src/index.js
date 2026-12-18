@@ -30,11 +30,12 @@ async function copy(bmp) {
 // base: folder, ending with "/", where the files were copied by "npx shelfreader copy". Change its name whenever a file changes.
 // catalogue: { titles: [name, size], codes: [name, size] }, two files of that folder made by pack(). Without it, spines are read but not named.
 // cache: name under which the files are kept on the device.
-export function createReader({ base, catalogue, cache = 'shelfreader' }) {
+// remote: address of a catalogue server (see src/remote.js). Then the catalogue files above are only fetched when it cannot be reached.
+export function createReader({ base, catalogue, cache = 'shelfreader', remote }) {
   const files = { ...MODELS, ...catalogue }, where = () => new URL(base, location.href).href
   let worker, last = 0
   const start = () => worker ||= new Worker(new URL('./worker.js', import.meta.url), { type: 'module' })
-  const setup = () => ({ base: where(), files, cache })
+  const setup = () => ({ base: where(), files, cache, remote: remote && new URL(remote, location.href).href })
   return {
     // Gets everything ready before the photo is taken. A first download waits for the photo, unless on wifi or forced.
     async warm(force) {
