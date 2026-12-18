@@ -65,6 +65,25 @@ No catalogue comes with this repository. Open ones exist, for instance the loans
 
 You can [build a French catalogue from the BnF export](bench/QUALITY.md#french-catalogue-expansion) or add records to an existing catalogue. See [catalogue evaluation](bench/QUALITY.md) for measurements of coverage, identification and speed.
 
+### A catalogue on a server
+
+A catalogue of every language is too big for a phone. Keep it on a server: the phone then downloads only the networks, and sends the letters it read on each spine (never the photo). Lookups are grouped, about 80 requests for a full shelf.
+
+```js
+// browser
+const reader = createReader({ base: '/shelf-1/', remote: '/api/books', catalogue })  // catalogue: optional, used only when the server cannot be reached
+```
+
+```js
+// server, Node
+import { Catalogue } from 'shelfreader/core'
+import { answer } from 'shelfreader/remote'
+const books = new Catalogue(readFileSync('titles.txt', 'utf8'), readFileSync('codes.bin'))
+// POST /api/books, JSON in and out:  reply(answer(books, JSON.parse(body)))
+```
+
+`reader.warm()` also sends a GET to the server, so that one asleep can start loading. [`bench/openlibrary.mjs`](bench/openlibrary.mjs) builds a catalogue of every Latin-script language from the [Open Library dumps](https://openlibrary.org/developers/dumps) (CC0): one book per work and language, ranked by Open Library readers and editions. Six million books take 3.4 GB of memory and load in about 20 seconds.
+
 ## In Node
 
 [`bench/node.mjs`](bench/node.mjs) runs the same code with onnxruntime-node:

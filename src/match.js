@@ -107,6 +107,7 @@ function wrapped(words, tokens, n) {
 
 const code = (s, i) => (IDX[s.charCodeAt(i)] * N + IDX[s.charCodeAt(i + 1)]) * N + IDX[s.charCodeAt(i + 2)]
 
+const SHORT = +(globalThis.process?.env.SHORT || 60)
 export const NOTHING = { match: () => [] } // no catalogue: spines are read, no book is named
 
 export class Catalogue {
@@ -157,7 +158,10 @@ export class Catalogue {
     s = ' ' + s + ' '
     const sc = this.score, touched = this.touched, codes = new Set()
     for (let j = 0; j < s.length - 2; j++) codes.add(code(s, j))
+    // Groups found in more than one book in eight weigh little and cost the most: skipped when the text has enough others.
+    const many = globalThis.process?.env.NOSKIP ? Infinity : this.n / 8, rare = [...codes].filter((c) => this.start[c + 1] - this.start[c] <= many).length >= 4
     for (const c of codes) {
+      if (rare && this.start[c + 1] - this.start[c] > many) continue
       const v = this.idf[c] ** 2
       for (let k = this.start[c]; k < this.start[c + 1]; k++) {
         const i = this.rows[k]
@@ -188,13 +192,13 @@ export class Catalogue {
     const numbers = new Set(lines.filter((l) => l.conf > -0.7).flatMap((l) => l.text.match(/\d+/g) || []).map(Number))
     // A crop occurs in several hypotheses. Reuse its shortlist only for the same volume hints.
     const key = [...numbers].join(',')
-    const ids = new Set(J > 1 ? this.near(own.map((l) => l.text).join(' '), 60, numbers) : [])
+    const ids = new Set(J > 1 ? this.near(own.map((l) => l.text).join(' '), SHORT, numbers) : [])
     for (const l of ls) {
-      const count = J === 1 && l === own[0] ? 60 : l.text.length >= 5 ? 40 : 0
+      const count = J === 1 && l === own[0] ? SHORT : l.text.length >= 5 ? (SHORT * 2) / 3 : 0
       if (!count) continue
       let hit = this.queries.get(l)
       if (!hit || hit.key !== key || hit.text !== l.text) {
-        hit = { key, text: l.text, ids: this.near(l.text, 60, numbers) }
+        hit = { key, text: l.text, ids: this.near(l.text, SHORT, numbers) }
         this.queries.set(l, hit)
       }
       for (const i of hit.ids.slice(0, count)) ids.add(i)

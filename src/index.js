@@ -39,6 +39,7 @@ export function createReader({ base, catalogue, cache = 'shelfreader', remote })
   return {
     // Gets everything ready before the photo is taken. A first download waits for the photo, unless on wifi or forced.
     async warm(force) {
+      if (remote) fetch(setup().remote).then((r) => r.body?.cancel(), () => {}) // a server asleep starts loading its catalogue
       const here = (await caches.keys().catch(() => [])).includes(cache + ' ' + where())
       if (!worker && (force || here || navigator.connection?.type === 'wifi')) start().postMessage({ id: 0, ...setup() })
     },
