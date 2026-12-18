@@ -86,3 +86,34 @@ node bench/quality.mjs --french --catalogue=bench/out/cat-398826
 ```
 
 The importer selects printed French monographs with a personal author and a checksum-valid ISBN. It takes the first valid ISBN, the first personal author in fields 700 or 701, the main title or named part, and numeric volume information when present. Publisher collection numbers are ignored. It skips existing ISBNs and groups editions by normalized title, author, series and volume. New works rank by the number of distinct editions times `1 + log(1 + author count in the base)`. The optional limit applies to additions only. The reader keeps the original records first and gives all new works zero popularity. A returned ISBN identifies a representative edition and may differ from the physical copy.
+
+## Local photos with labelled spines
+
+Run `node bench/located.mjs --catalogue=bench/out/cat-398826 -v` to score
+a private set against the original Bibliopote catalogue. The default without
+the flag is `bench/out/cat`. The reader receives only the photo and catalogue.
+Personal photos, annotations and results stay in the ignored directory
+`bench/out/private/`. They are separate from the 16 public photos.
+
+Put images in `photos/` under that directory and write `shelves.json` there
+as an array of shelves. For example, a shelf with two spines could be recorded as
+
+```json
+[{"file":"sample.jpg","books":[
+  {"spine":[50,20,50,400,40],"title":"Voyage","author":"Martin","volume":"2"},
+  {"spine":[100,20,100,390,50]}
+]}]
+```
+
+Each spine gives the two endpoints of its centreline and its width in pixels
+in the upright reader image (long side limited to 4000 px). Omit the title
+when uncertain. Use a volume when multiple books share a title. Each box
+or text region is assigned by centre and direction to at most one spine.
+A detection means at least one book outline centred on the spine. This
+does not measure outline accuracy. Loose text alone can identify a book.
+
+The report in `results.json` counts detections across all annotated spines.
+Coverage, work matches and correct matches use only labelled references.
+A work needs the normalized title and credited surname, using the same
+rules as `quality.mjs`. A correct match also requires any specified volume.
+Both include suggestions for review. Neither checks the exact edition.
