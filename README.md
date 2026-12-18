@@ -82,7 +82,7 @@ const books = new Catalogue(readFileSync('titles.txt', 'utf8'), readFileSync('co
 // POST /api/books, JSON in and out:  reply(answer(books, JSON.parse(body)))
 ```
 
-`reader.warm()` also sends a GET to the server, so that one asleep can start loading. [`bench/openlibrary.mjs`](bench/openlibrary.mjs) builds a catalogue of every Latin-script language from the [Open Library dumps](https://openlibrary.org/developers/dumps) (CC0): one book per work and language, ranked by Open Library readers and editions. Six million books take 3.4 GB of memory and load in about 20 seconds.
+`reader.warm()` also sends a GET to the server, so that one asleep can start loading. [`bench/openlibrary.mjs`](bench/openlibrary.mjs) builds a catalogue of every Latin-script language from the [Open Library dumps](https://openlibrary.org/developers/dumps) (CC0): one book per work and language, ranked by Open Library readers and editions. Six million books take 3.4 GB of memory and load in about 20 seconds; a photo then costs the server about 12 s of CPU. On the 32 public photos, such a catalogue (6.4 million books, Open Library on top of a French one) names 322 of the 582 books, 212 with the exact title, against 50 with the French catalogue alone. On a private French shelf both find 36 of 43 books, 29 of them sure, none wrong.
 
 ## In Node
 

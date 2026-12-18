@@ -107,7 +107,7 @@ function wrapped(words, tokens, n) {
 
 const code = (s, i) => (IDX[s.charCodeAt(i)] * N + IDX[s.charCodeAt(i + 1)]) * N + IDX[s.charCodeAt(i + 2)]
 
-const SHORT = +(globalThis.process?.env.SHORT || 60)
+const SHORT = 100 // books kept per search: a big catalogue needs more
 export const NOTHING = { match: () => [] } // no catalogue: spines are read, no book is named
 
 export class Catalogue {
@@ -159,7 +159,7 @@ export class Catalogue {
     const sc = this.score, touched = this.touched, codes = new Set()
     for (let j = 0; j < s.length - 2; j++) codes.add(code(s, j))
     // Groups found in more than one book in eight weigh little and cost the most: skipped when the text has enough others.
-    const many = globalThis.process?.env.NOSKIP ? Infinity : this.n / 8, rare = [...codes].filter((c) => this.start[c + 1] - this.start[c] <= many).length >= 4
+    const many = this.n / 8, rare = [...codes].filter((c) => this.start[c + 1] - this.start[c] <= many).length >= 4
     for (const c of codes) {
       if (rare && this.start[c + 1] - this.start[c] > many) continue
       const v = this.idf[c] ** 2
