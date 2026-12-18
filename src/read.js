@@ -97,7 +97,7 @@ function two(catalogue, r) {
   if (best) return { ...r, ...best.x, also: best.y }
   // Or another well read title of the list fits the part left over: "cloud computing in easy steps internet for seniors".
   const mine = new Set(fold(w.title).split(' ')), print = own.reduce((a, l) => a + l.text.replace(/ /g, '').length, 0)
-  const z = r.others.find((z) => fold(z.title) !== fold(w.title) && z.ct < 0.3 && z.s > 15 && (z.s > 0.5 * w.s) && ((u) => u >= 6 && w.left * print >= 0.8 * u)(fold(z.title).split(' ').filter((x) => !mine.has(x)).join('').length))
+  const z = r.others.find((z) => fold(z.title) !== fold(w.title) && z.ct < 0.3 && z.s > 15 && (z.s > 0.5 * w.s || z.ct < 0.1) && ((u) => u >= 6 && w.left * print >= 0.8 * u)(fold(z.title).split(' ').filter((x) => !mine.has(x)).join('').length))
   return z ? { ...r, also: { book: z, sure: false } } : r
 }
 

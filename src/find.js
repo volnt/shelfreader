@@ -64,17 +64,25 @@ export function order(q) {
 }
 
 // Connected areas of the map -> full rectangles in photo pixels (the middle grown back).
-export function quads({ w, h }, m, thr, least, grow = (t) => t / (1 - 2 * SHRINK) - t) {
+// cut: areas that fill less of their rectangle than this are lines of print joined end to end or by bridges; they are traced apart.
+export function quads({ w, h }, m, thr, least, grow = (t) => t / (1 - 2 * SHRINK) - t, cut = 0) {
   const seen = new Uint8Array(w * h), stack = new Int32Array(w * h), out = []
+  const box = (pts, n, sum) => {
+    const r = minRect(pts), bw = r.bw + 1, bh = r.bh + 1, g = grow(Math.min(bw, bh), Math.max(bw, bh))
+    const a = (bw + g), b = (bh + g), cx = (r.cx + 0.5) * 2, cy = (r.cy + 0.5) * 2, q = []
+    for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) q.push(cx + i * a * r.ux - j * b * r.uy, cy + i * a * r.uy + j * b * r.ux)
+    return { q: order(q), conf: sum / n, fill: n / (bw * bh) }
+  }
   for (let s = 0; s < w * h; s++) {
     if (seen[s] || m[s] <= thr) continue
     let n = 0, top = 0, sum = 0
-    const edge = []
+    const edge = [], all = []
     stack[top++] = s; seen[s] = 1
     while (top) {
       const i = stack[--top], x = i % w, y = (i / w) | 0
       let inner = 0
       n++; sum += m[i]
+      if (cut) all.push(i)
       for (let d = 0; d < 4; d++) {
         const X = x + (d === 0) - (d === 1), Y = y + (d === 2) - (d === 3)
         if (X < 0 || Y < 0 || X >= w || Y >= h) continue
@@ -86,12 +94,47 @@ export function quads({ w, h }, m, thr, least, grow = (t) => t / (1 - 2 * SHRINK
       if (inner < 4) edge.push([x, y])
     }
     if (n < least) continue
-    const r = minRect(edge), bw = r.bw + 1, bh = r.bh + 1, g = grow(Math.min(bw, bh), Math.max(bw, bh))
-    const a = (bw + g), b = (bh + g), cx = (r.cx + 0.5) * 2, cy = (r.cy + 0.5) * 2, q = []
-    for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) q.push(cx + i * a * r.ux - j * b * r.uy, cy + i * a * r.uy + j * b * r.ux)
-    out.push({ q: order(q), conf: sum / n, fill: n / (bw * bh) })
+    const t = box(edge, n, sum)
+    if (t.fill >= cut || n < 3 * least) { out.push(t); continue }
+    const apart = (px, k) => { // each piece is checked again, along its own direction
+      for (const p of trace(px, w)) {
+        if (p.length < least) continue
+        const b = box(p.map((i) => [i % w, (i / w) | 0]), p.length, p.reduce((a, i) => a + m[i], 0))
+        b.fill < cut && k < 3 && p.length < px.length && p.length >= 3 * least ? apart(p, k + 1) : out.push(b)
+      }
+    }
+    apart(all, 0)
   }
   return out
+}
+
+// Pixels of one area -> pixels of each line in it. The area is walked along its main direction in steps of 2 pixels; in each step,
+// runs across are matched to the line that was closest in the previous steps. A jump across starts another line.
+export function trace(px, w) {
+  let mx = 0, my = 0
+  for (const i of px) { mx += i % w; my += (i / w) | 0 }
+  mx /= px.length; my /= px.length
+  let xx = 0, xy = 0, yy = 0
+  for (const i of px) { const x = (i % w) - mx, y = ((i / w) | 0) - my; xx += x * x; xy += x * y; yy += y * y }
+  const a = 0.5 * Math.atan2(2 * xy, xx - yy), ux = Math.cos(a), uy = Math.sin(a)
+  const bins = new Map()
+  for (const i of px) {
+    const x = (i % w) - mx, y = ((i / w) | 0) - my, u = Math.floor((x * ux + y * uy) / 2), v = y * ux - x * uy
+    let b = bins.get(u); if (!b) bins.set(u, (b = [])); b.push([v, i])
+  }
+  const lines = [], live = []
+  for (const u of [...bins.keys()].sort((p, q) => p - q)) {
+    const col = bins.get(u).sort((p, q) => p[0] - q[0]), runs = []
+    for (const [v, i] of col) { const r = runs.at(-1); if (r && v - r.hi <= 1.5) { r.hi = v; r.px.push(i) } else runs.push({ lo: v, hi: v, px: [i] }) }
+    for (const r of runs) {
+      const c = (r.lo + r.hi) / 2, t = r.hi - r.lo + 1
+      let best = null
+      for (const l of live) if (u - l.u <= 2 && Math.abs(l.c - c) < Math.max(1.5, 0.35 * Math.max(t, l.t)) && Math.abs(l.t - t) < Math.max(2, 0.35 * l.t) && (!best || Math.abs(l.c - c) < Math.abs(best.c - c))) best = l
+      if (best && best.u < u) { best.px.push(...r.px); best.c = 0.7 * best.c + 0.3 * c; best.t = 0.92 * best.t + 0.08 * t; best.u = u }
+      else { const l = { c, t, u, px: [...r.px] }; live.push(l); lines.push(l) }
+    }
+  }
+  return lines.map((l) => l.px)
 }
 
 export const size = (q) => [Math.hypot(q[2] - q[0], q[3] - q[1]), Math.hypot(q[6] - q[0], q[7] - q[1])] // along, across
@@ -151,7 +194,7 @@ function blend(a, b, large) {
 export async function find(run, img, tick, opt = {}) {
   const look = async (im, k, tick) => {
     const m = await heat(run, im, tick), up = (l) => l.map((x) => ({ ...x, q: x.q.map((v) => v * k) }))
-    return { texts: up(quads(m, m.maps[2], 0.4, 14).filter((t) => Math.min(...size(t.q)) >= 5)), spines: up(quads(m, m.maps[0], 0.5, 60).filter((s) => s.fill > 0.7)) }
+    return { texts: up(quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)), spines: up(quads(m, m.maps[0], 0.5, 60).filter((s) => s.fill > 0.7)) }
   }
   const one = await look(img, 1, tick)
   let { texts, spines } = one
@@ -168,6 +211,7 @@ export async function find(run, img, tick, opt = {}) {
   let usual = 0
   if (thick.length > 5 && area(thick) > 1.5 * area(texts.filter((t) => t.conf > 0.6))) { let left = area(thick) / 2; usual = size(thick.find((s) => (left -= area([s])) <= 0).q)[1] }
   if (usual) spines = spines.filter((s) => size(s.q)[1] < (opt.fat ?? 3.3) * usual)
+  opt.seen?.({ texts, spines, usual }) // for bench/
   const loose = []
   for (const t of texts) {
     const [x, y] = centre(t.q), [l, h] = size(t.q)
