@@ -315,14 +315,58 @@ function recover(m, spines, rejected, texts) {
   })
 }
 
-// -> [{ q, lines: [quad], found }] one entry per spine that carries text. found: its outline was seen, not only its text.
+// A front cover often has its own broad component in the spine map. Look
+// for print across that component before discarding oversized outlines.
+// This also keeps same-height titles on neighbouring covers out of gather().
+function covers(boxes, spines, texts, long) {
+  const candidates = []
+  for (const { q, fill, conf } of boxes) {
+    const [l, h] = size(q)
+    if (fill < 0.5 || conf < 0.7 || l < Math.max(100, 0.09 * long) || l > 2.3 * h || Math.abs(q[3] - q[1]) < 0.86 * l) continue
+    const { distance, narrow } = axis(q)
+    const rows = texts.filter(({ q: p }) => {
+      const [L, H] = size(p)
+      if (L < 2 * H || L < 0.22 * h || L > 1.06 * h || slant(p, q) > 0.3) return false
+      const [u, v] = distance(p)
+      return u < 0.45 * l && v < 0.3 * h && v + L / 2 < 0.57 * h
+    })
+    if (!rows.length) continue
+    let blocked = false, neighbour = false, stacked = 0
+    for (const { q: p } of spines) {
+      const [L, H] = size(p)
+      // A horizontal stack can also form a tall block of parallel text.
+      if (L > 3 * H && L > 0.55 * h && slant(q, p) < 0.3 && depth(q, ...centre(p)) > 0) stacked++
+      if (L < 0.55 * l || L < 3 * H || slant(q, p) < 0.95) continue
+      const [u, v] = distance(p)
+      if (u > 0.38 * l) continue
+      if (v < 0.32 * h) blocked = true
+      else if (v < h && L < 1.4 * l) neighbour = true
+    }
+    if (blocked || stacked >= 2) continue
+    const lines = rows.map((t) => t.q).sort((a, b) => size(b)[0] - size(a)[0])
+    const [L, H] = size(lines[0])
+    if (L < 0.36 * h) continue
+    // A lone line needs both a convincing outline and a nearby upright book.
+    const title = axis(lines[0])
+    const distinct = lines.slice(1).some((p) => slant(lines[0], p) > 0.97 &&
+      title.distance(p)[1] > 0.75 * Math.max(H, size(p)[1]))
+    if (!distinct && !(neighbour && fill > 0.7 && L > 0.5 * h && H > 0.05 * l)) continue
+    const width = Math.min(h, Math.max(0.7 * h, L * 1.05))
+    candidates.push({ q: narrow(width), lines, found: true, cover: true })
+  }
+  // Two overlapping regions claiming the same words may be pieces of one
+  // thick spine. Leave those to the normal assignment, never read them twice.
+  return candidates.filter((a) => !candidates.some((b) => b !== a && a.lines.some((p) => b.lines.includes(p))))
+}
+
+// -> [{ q, lines: [quad], found, cover? }] for outlines with print and loose text.
 export async function find(run, img, tick, opt = {}) {
   const look = async (im, k, tick) => {
     const m = await heat(run, im, tick), up = (l) => l.map((x) => ({ ...x, q: x.q.map((v) => v * k) }))
     const boxes = quads(m, m.maps[0], 0.5, 60)
     const texts = quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)
     const spines = separate(m, boxes.filter((s) => s.fill > 0.7), texts)
-    return { texts: up(texts), spines: up(recover(m, spines, boxes.filter((s) => s.fill <= 0.7), texts)) }
+    return { boxes, texts: up(texts), spines: up(recover(m, spines, boxes.filter((s) => s.fill <= 0.7), texts)) }
   }
   const one = await look(img, 1, tick)
   let { texts, spines } = one
@@ -340,8 +384,26 @@ export async function find(run, img, tick, opt = {}) {
   if (thick.length > 5 && area(thick) > 1.5 * area(texts.filter((t) => t.conf > 0.6))) { let left = area(thick) / 2; usual = size(thick.find((s) => (left -= area([s])) <= 0).q)[1] }
   if (usual) spines = spines.filter((s) => size(s.q)[1] < (opt.fat ?? 3.3) * usual)
   opt.seen?.({ texts, spines, usual }) // for bench/
+  const faces = covers(one.boxes, spines, texts, Math.max(img.w, img.h))
+  const used = new Set(faces.flatMap((f) => f.lines))
+  if (faces.length) {
+    // Each face replaces its broad detection and any nested outlines.
+    spines = spines.filter((s) => !faces.some((f) => {
+      const overlap = inside(s.q, f.q)
+      return overlap > 0.6 || (overlap >= 0.45 && inside(f.q, s.q) > 0.85)
+    }))
+    // Drop small details of the illustration and nested captions. A longer
+    // neighbouring spine keeps its own text, even when its box overlaps.
+    for (const { q } of faces) {
+      const [, h] = size(q)
+      for (const { q: p } of texts) {
+        if (size(p)[0] < 0.95 * h && depth(q, ...centre(p)) > 0.05 * h && inside(p, q) > 0.9) used.add(p)
+      }
+    }
+  }
   const loose = []
   for (const t of texts) {
+    if (used.has(t.q)) continue
     const [x, y] = centre(t.q), [l, h] = size(t.q)
     if (usual && h > (opt.tall ?? 1.6) * usual) continue // wood grain, shadows
     let best = null, d = -2
@@ -352,12 +414,11 @@ export async function find(run, img, tick, opt = {}) {
     }
     best ? best.lines.push(t.q) : loose.push(t)
   }
-  return [...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })), ...gather(loose, opt)
+  return [...faces, ...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })), ...gather(loose, opt)
     // An isolated speck outside every spine has to carry enough print to identify a book.
     .filter((g) => g.length > 1 || size(g[0].q)[0] >= Math.min(48, 0.022 * Math.max(img.w, img.h)))
     .map((g) => ({ q: around(g.map((l) => l.q)), lines: g.map((l) => l.q), found: false }))]
 }
-
 const cubic = (t) => { const a = -0.75, u = 1 - t, f = (x) => ((a + 2) * x - (a + 3)) * x * x + 1, g = (x) => ((a * x - 5 * a) * x + 8 * a) * x - 4 * a; return [g(1 + t), f(t), f(u), g(1 + u)] }
 // Cuts a text line out of the photo as a straight strip 48 pixels high, ready for the reader (blue, green, red from -1 to 1).
 export function strip({ data, w, h }, q, pad = 0.08) {

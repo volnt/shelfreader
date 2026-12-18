@@ -85,3 +85,42 @@ test('a short strong core inside a broken outline needs a matching line', async 
   assert.equal((await fragment(24)).length, 1)
   assert.equal((await fragment(8)).length, 0)
 })
+
+test('two covers keep their own title and author beside six narrow spines', async () => {
+  const books = await outlines((box, text) => {
+    for (const x of [6, 18, 30, 190, 202, 214]) {
+      box(x, 11, 5, 72)
+      text(x + 1, 21, 3, 54)
+    }
+    for (const x of [61, 133]) {
+      box(x, 22, 29, 50)
+      text(x - 5, 26, 39, 5)
+      text(x - 5, 40, 39, 5)
+    }
+  })
+  const faces = books.filter(s => s.cover)
+  assert.equal(books.length, 8)
+  assert.deepEqual(faces.map(s => s.lines.length), [2, 2])
+  assert.ok(faces[0].lines.every(q => q[2] < faces[1].lines[0][0]))
+  assert.ok(books.filter(s => !s.cover).every(s => s.lines.length === 1))
+})
+
+test('a broad patch or one isolated caption alone is not a front cover', async () => {
+  const books = await outlines((box, text) => {
+    box(61, 22, 29, 50)
+    text(56, 26, 39, 5)
+    box(133, 22, 29, 50)
+  })
+  assert.ok(!books.some(s => s.cover))
+})
+
+test('one cover and the wider box around its decoration count only once', async () => {
+  const books = await outlines((box, text) => {
+    box(61, 22, 29, 50)
+    text(63, 26, 25, 4)
+    text(63, 40, 25, 4)
+    text(50, 50, 3, 10)
+  })
+  assert.equal(books.length, 1)
+  assert.equal(books[0].cover, true)
+})

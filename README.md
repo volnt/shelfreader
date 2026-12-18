@@ -3,11 +3,15 @@
 Reads the books on a shelf from **one photo**, entirely on the device: in a browser, in a web view, or in Node. No server, no API key, and the photo never leaves the phone.
 
 ```
-photo ──▶ BiblioFinder ──▶ spines and text lines ──▶ BiblioReader ──▶ letters ──▶ your catalogue ──▶ books
+photo ──▶ BiblioFinder ──▶ spines, covers and text lines ──▶ BiblioReader ──▶ letters ──▶ your catalogue ──▶ books
            5.8 MB                                      6.2 MB                       (optional)
 ```
 
 Both networks are small and included in [`models/`](models). What they can and cannot do is in the [model card](MODEL_CARD.md).
+
+A single photo can mix upright front covers and spines. Keep the titles
+and authors readable. The reader groups print on each cover using the same
+detector and OCR as for spines. Artwork alone cannot identify a book.
 
 ## In a browser
 
@@ -23,19 +27,19 @@ const reader = createReader({ base: '/shelf-1/' })
 reader.warm()                           // optional: gets ready before the photo is taken
 
 await reader.read(file, (m) => {        // file: what <input type="file"> gives
-  if (m.step === 'spines') draw(m.spines)             // [{ q: [x0,y0, … x3,y3], found }] in pixels of the photo
-  if (m.step === 'book') show(m.i, m.text, m.book)    // one spine was read
+  if (m.step === 'spines') draw(m.spines)             // [{ q: [x0,y0, … x3,y3], found, cover }] in pixels of the photo
+  if (m.step === 'book') show(m.i, m.text, m.book)    // one book was read
 })
 ```
 
-`read` resolves once every spine was looked at. Doubtful ones then get a second look, with more `book` messages until `done`.
+`read` resolves once every region was looked at. Doubtful ones then get a second look, with more `book` messages until `done`.
 
 | step | comes with |
 |---|---|
 | `photo` | `blob`, `w`, `h`: a light copy for the screen |
 | `load`, `find` | `part`, from 0 to 1 |
-| `spines` | `spines`: outlines `q`; `found` is false for text outside any outline |
-| `book` | `i`, `text`, `book`, `sure`, optional `also`, `others`, `hint` (the line read best, to search with), `more` (a second look will follow) |
+| `spines` | `spines`: outlines `q`, `cover` for face-out books, `found` is false for text outside any outline |
+| `book` | `i`, `cover`, `text`, `book`, `sure`, optional `also`, `others`, `hint` (the line read best, to search with), `more` (a second look will follow) |
 | `first`, `done` | |
 
 `read` rejects with a `ShelfError` whose `code` is `unreadable`, `small`, `offline` or `failed`. `reader.stop()` gives up on the current photo.

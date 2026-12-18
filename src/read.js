@@ -29,7 +29,7 @@ async function quick(models, img, spine) {
   let way = null
   for (const q of spine.lines.filter((q) => size(q)[0] > 1.6 * size(q)[1]).sort((a, b) => size(b)[0] - size(a)[0])) { // the rest are logos and specks
     let l
-    const guess = way ?? habit(img)
+    const guess = way ?? (spine.cover ? null : habit(img))
     if (guess !== null) l = { ...await one(models, img, guess ? turned(q) : q), up: guess }
     // A publisher may set the author or subtitle across the spine. It need not
     // share the title's orientation, even on a very uniform shelf.
@@ -38,7 +38,10 @@ async function quick(models, img, spine) {
       const a = l && !guess ? l : await one(models, img, q), b = l && guess ? l : await one(models, img, turned(q)), up = b.conf > a.conf
       l = { ...(up ? b : a), up }
     }
-    if (way === null && l.conf > -0.5 && l.text.length > 3) learn(img, way = l.up)
+    if (way === null && l.conf > -0.5 && l.text.length > 3) {
+      way = l.up
+      if (!spine.cover) learn(img, way)
+    }
     lines.push(l)
     if (!spine.found && l.conf < -0.8) break // wood grain, shadows: no outline, and its longest line says nothing
   }
@@ -98,7 +101,7 @@ const ALSO = 0.3 // part of the print left unexplained by the book found, above 
 // Two books taken for one spine: their print reads as one line. Each cut of a long line is tried, and a book is looked for on both sides.
 function two(catalogue, r, spine) {
   const w = r.book, own = r.lines
-  if (!w || w.left < ALSO || !catalogue.match) return r
+  if (spine.cover || !w || w.left < ALSO || !catalogue.match) return r
   // Two copies side by side can share an outline. Only count a second copy
   // if each half independently identifies the same title AND surname.
   if (spine.found && w.author && w.cl < 0.4 && own.length >= 4) {
@@ -212,7 +215,7 @@ export function readingOrder(lines, spine) {
 // One spine, from its picture to its book. The first answer comes fast. When it is not sure, "next" looks again, which takes
 // three times longer and seldom finds a sure book: the caller shows what it has before.
 export async function recognise(models, catalogue, img, spine) {
-  const first = await quick(models, img, spine), answer = (r, next) => ({ ...r, next, text: readingOrder(r.lines, spine).map((l) => l.text).filter(Boolean).join(' '),
+  const first = await quick(models, img, spine), answer = (r, next) => ({ ...r, cover: !!spine.cover, next, text: readingOrder(r.lines, spine).map((l) => l.text).filter(Boolean).join(' '),
     hint: r.lines.filter((l) => l.conf > -0.25 && letters(l) > 5).sort((a, b) => letters(b) - letters(a))[0]?.text || '' }) // the line read best, to search with
   const r = two(catalogue, identify(catalogue, first.lines), spine)
   if (r.sure || (!spine.found && !first.lines.some((l) => letters(l) > 3 && l.conf > -0.7))) return answer(r)
