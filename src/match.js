@@ -35,12 +35,12 @@ export function cut(l, i) {
 const D = new Float64Array(400)
 function align({ regret, steps }, s) {
   const m = 2 * s.length
-  if (m > 398) return 1e9
+  if (m > 398 || s.length > steps) return 1e9
   D.fill(1e9, 0, m + 1); D[0] = 0
   let out = 1e9
   for (let t = 0; t < steps; t++) {
     const g = t * N, blank = regret[g]
-    for (let j = m; j > 0; j--) { // downwards, so that D[j-1] and D[j-2] are still the previous step
+    for (let j = Math.min(m, 2 * t + 1); j > 0; j--) { // downwards, so that D[j-1] and D[j-2] are still the previous step
       let v = Math.min(D[j], D[j - 1])
       if (j & 1) { const c = s.charCodeAt(j >> 1); if (j > 2 && s.charCodeAt((j >> 1) - 1) !== c && D[j - 2] < v) v = D[j - 2]; D[j] = v + regret[g + IDX[c]] }
       else D[j] = v + blank
@@ -67,6 +67,42 @@ function pieces(ws, R, lines) {
     if (k < K) for (let j = i + 1; j <= n; j++) best[j][k + 1] = Math.min(best[j][k + 1], b + Math.min(...R(ws.slice(i, j).join(' '))) + (k ? 2 : 0))
   }
   return Math.min(...best[n])
+}
+
+// A title printed across a narrow spine can wrap at any letter, even in the middle
+// of a word. Account for each printed token once. Short connecting words are often
+// absent from the line detector. Numbers and distinctive words must survive.
+function wrapped(words, tokens, n) {
+  const available = tokens.slice()
+  let missing = 0, hits = 0, breaks = 0, typo = 0
+  for (const word of words) {
+    const i = available.indexOf(word)
+    if (i >= 0) { available.splice(i, 1); hits++; continue }
+    // One wrong letter in a longer word, supported by two other intact words.
+    if (!typo && word.length >= 5 && words.length >= 3) {
+      const j = available.findIndex((v) => {
+        if (v.length !== word.length) return false
+        let errors = 0
+        for (let k = 0; k < v.length; k++) if (word[k] !== v[k] && ++errors > 1) return false
+        return true
+      })
+      if (j >= 0) { available.splice(j, 1); typo++; continue }
+    }
+    let split = false
+    for (let k = 3; k <= word.length - 3; k++) {
+      const a = available.indexOf(word.slice(0, k)), b = available.lastIndexOf(word.slice(k))
+      if (a < 0 || b < 0 || a === b) continue
+      available.splice(Math.max(a, b), 1)
+      available.splice(Math.min(a, b), 1)
+      hits++; breaks++; split = true
+      break
+    }
+    if (!split) {
+      if (word.length >= 4 || /[0-9]/.test(word)) return Infinity
+      missing += word.length
+    }
+  }
+  return hits >= 2 && missing <= 0.3 * n ? 2 * missing + 2 * breaks + hits - 1 + 6 * typo : Infinity
 }
 
 const code = (s, i) => (IDX[s.charCodeAt(i)] * N + IDX[s.charCodeAt(i + 1)]) * N + IDX[s.charCodeAt(i + 2)]
@@ -100,6 +136,8 @@ export class Catalogue {
       this.norm[i] = s ** 0.4 + 8 // (length ** .5) ** .8
     }
     this.score = new Float32Array(n)
+    this.touched = new Uint32Array(Math.ceil(n / 32))
+    this.queries = new WeakMap()
     this.authors = new Map() // last name -> books, most popular first
     for (let i = 0, p; i < n; i++) {
       const a = fold(text.slice((p = text.indexOf('\t', at[i]) + 1), text.indexOf('\t', p))), l = a.slice(a.lastIndexOf(' ') + 1)
@@ -111,22 +149,36 @@ export class Catalogue {
     const d = (v >>> 30 ? '979' : '978') + String(v & 0x3fffffff).padStart(9, '0'), k = [...d].reduce((x, c, j) => x + c * (1 + 2 * (j & 1)), 0)
     return { title: t, author: a, series: s, volume: n, isbn: d + ((10 - (k % 10)) % 10), pop: this.pop[i] }
   }
+  isAuthor(t) {
+    return (this.authors.get(t.slice(t.lastIndexOf(' ') + 1)) || []).some((i) => fold(this.work(i).author) === t)
+  }
   // Books sharing the rarest groups of three letters with the text.
   near(s, n, numbers) {
     s = ' ' + s + ' '
-    const sc = this.score.fill(0), codes = new Set()
+    const sc = this.score, touched = this.touched, codes = new Set()
     for (let j = 0; j < s.length - 2; j++) codes.add(code(s, j))
-    for (const c of codes) { const v = this.idf[c] ** 2; for (let k = this.start[c]; k < this.start[c + 1]; k++) sc[this.rows[k]] += v }
+    for (const c of codes) {
+      const v = this.idf[c] ** 2
+      for (let k = this.start[c]; k < this.start[c + 1]; k++) {
+        const i = this.rows[k]
+        sc[i] += v
+        touched[i >>> 5] |= 1 << (i & 31)
+      }
+    }
     const best = []
     let least = 0
-    for (let i = 0; i < this.n; i++) {
+    // Visit only matching records, in catalogue order so ties still favour popular editions.
+    for (let b = 0; b < touched.length; b++) for (let mask = touched[b]; mask; mask &= mask - 1) {
+      const i = 32 * b + 31 - Math.clz32(mask & -mask)
       if (!sc[i]) continue
       const v = (sc[i] / this.norm[i]) * (1 + 0.03 * this.pop[i]) * (this.vol[i] && numbers.has(this.vol[i]) ? 1.6 : 1)
+      sc[i] = 0
       if (best.length < n || v > least) {
         best.push([v, i])
         if (best.length >= 2 * n) { best.sort((a, b) => b[0] - a[0]); best.length = n; least = best[n - 1][0] }
       }
     }
+    touched.fill(0)
     return best.sort((a, b) => b[0] - a[0]).slice(0, n).map((b) => b[1])
   }
   // lines of one spine, and other readings of the same print (whole) -> [{ s: score, ct: cost per title letter, ca: cost per author letter, ...book }] best first
@@ -134,9 +186,21 @@ export class Catalogue {
     const fit = (l) => l.text.replace(/[ \d]/g, '').length >= 3 && l.conf > -0.9, own = lines.filter(fit), J = own.length, ls = [...own, ...whole.filter(fit)]
     if (!ls.length) return []
     const numbers = new Set(lines.filter((l) => l.conf > -0.7).flatMap((l) => l.text.match(/\d+/g) || []).map(Number))
-    const ids = new Set(J ? this.near(own.map((l) => l.text).join(' '), 60, numbers) : [])
-    for (const l of ls) if (l.text.length >= 5) for (const i of this.near(l.text, 40, numbers)) ids.add(i)
+    // A crop occurs in several hypotheses. Reuse its shortlist only for the same volume hints.
+    const key = [...numbers].join(',')
+    const ids = new Set(J > 1 ? this.near(own.map((l) => l.text).join(' '), 60, numbers) : [])
+    for (const l of ls) {
+      const count = J === 1 && l === own[0] ? 60 : l.text.length >= 5 ? 40 : 0
+      if (!count) continue
+      let hit = this.queries.get(l)
+      if (!hit || hit.key !== key || hit.text !== l.text) {
+        hit = { key, text: l.text, ids: this.near(l.text, 60, numbers) }
+        this.queries.set(l, hit)
+      }
+      for (const i of hit.ids.slice(0, count)) ids.add(i)
+    }
     for (const l of ls) for (const w of l.text.split(' ')) for (const i of this.authors.get(w) || []) ids.add(i)
+    const tokens = lines.filter((l) => l.conf > -0.5).flatMap((l) => l.text.split(' '))
     const print = new Set(own.filter((l) => l.conf > -0.25).map((l) => l.text.replaceAll(' ', '')))
     const cost = new Map(), R = (s) => { let r = cost.get(s); if (!r) cost.set(s, (r = ls.map((l) => align(l, s)))); return r }
     const long = (l) => l.text.replace(/\bcollectif\b| /g, '').length, // "Collectif" stands for the author
@@ -150,8 +214,12 @@ export class Catalogue {
         const x = R(ws.slice(0, k).join(' ')), y = R(ws.slice(k).join(' '))
         for (let a = 0; a < J; a++) for (let b = 0; b < J; b++) if (a !== b) ct = Math.min(ct, x[a] + y[b] + 1.5)
       }
-      let moved = false
+      let moved = false, wrappedTitle = false
       if (ws.length > 1 && ws.length < 12) { const c = pieces(ws, R, J); if (c < ct - 0.5) { ct = c; moved = true } }
+      if (ct > 0.25 * n && J > 1 && n >= 10 && ws.length >= 2) {
+        const c = wrapped(ws, tokens, n)
+        if (c < ct) { ct = c; moved = wrappedTitle = true }
+      }
       // An end of the title may be hidden. Require whole lines of print and keep the guess unsure.
       if (ct > n && n >= 7 && ws.length > 1 && ws.length < 12 && new Set(ws).size === ws.length) for (let k = 1; k < ws.length; k++) {
         for (const part of [ws.slice(0, k), ws.slice(k)]) {
@@ -165,6 +233,11 @@ export class Catalogue {
       const names = fold(w.author).split(' ').filter((p) => p.length > 2 && !ws.includes(p)).map((p) => ({ p, n: p.length, c: Math.min(...R(p)) / p.length }))
       const main = names.slice(-2).reduce((a, p) => (!a || p.c < a.c ? p : a), null), ca = main?.c ?? 9
       const seen = ca < 1.5 ? names.slice(-3).filter((p) => p.c < 1.5) : main ? [main] : [], na = seen.reduce((a, p) => a + p.n, 0), au = seen.reduce((a, p) => a + Math.max(0, 2.2 - p.c) * Math.min(p.n, 9), 0)
+      // A printed main title and the surname can stand alone when a catalogue
+      // adds a subtitle. Keep these matches tentative.
+      const mainTitle = w.title.includes(':') ? fold(w.title.split(':', 1)[0]) : t
+      const mainOnly = names.at(-1)?.c < 0.4 && ct > n && mainTitle !== t && mainTitle.length >= 6 && print.has(mainTitle.replaceAll(' ', ''))
+      if (mainOnly) { ct = 0.8 * n; moved = true }
       // Series and volume: "One Piece 63" is another book than "One Piece 62".
       const serie = fold(w.series), sn = serie.replaceAll(' ', '').length, sc = sn > 2 ? Math.min(...R(serie)) / sn : 9, se = sc < 1.2 ? (2.2 - sc) * sn : 0
       const vol = w.volume ? (numbers.has(+w.volume) ? 5 : -2) : 0
@@ -172,14 +245,15 @@ export class Catalogue {
       const rest = read - (au ? na : 0) - (se ? sn : 0), more = au + se + vol + 0.9 * w.pop, extra = Math.max(0, rest - n)
       // A clearly read title can have a subtitle missing from the catalogue.
       const subtitle = extra > n && n >= 7 && ws.length > 1 && (own.some((l) => l.text === t) || ws.every((p) => own.some((l) => l.text === p)))
-      const full = 2.2 * n - ct + more - 0.55 * extra + (subtitle ? 9 : 0)
+      const credited = ca < 0.4 && n >= 6 && own.some((l) => (' ' + l.text + ' ').includes(' ' + t + ' '))
+      const full = (credited ? 10 : 0) + (mainOnly ? 1.8 * mainTitle.length : 2.2 * n - ct) + more - 0.55 * extra + (subtitle || wrappedTitle ? 9 : 0)
       // Comics often print only the series and the number.
       const short = se && vol > 0 ? more - 0.55 * Math.max(0, rest) : -99
       out.push({ ...w, ...(short > full ? { ct: sc, s: short } : { ct: ct / n, s: full }), ca, cl: names.at(-1)?.c ?? 9, vol, moved, left: extra / read })
     }
     // "Sylvia Plath" on a spine is the author far more often than a book about the author.
     const by = new Set(out.map((w) => fold(w.author)))
-    const writer = (t) => by.has(t) || (this.authors.get(t.slice(t.lastIndexOf(' ') + 1)) || []).some((i) => fold(this.work(i).author) === t)
+    const writer = (t) => by.has(t) || this.isAuthor(t)
     for (const w of out) { const t = fold(w.title); if ((t.includes(' ') && writer(t)) || /^(le )?collectif$/.test(t)) w.s -= 25 }
     return out.sort((a, b) => b.s - a.s)
   }

@@ -35,10 +35,12 @@ await reader.read(file, (m) => {        // file: what <input type="file"> gives
 | `photo` | `blob`, `w`, `h`: a light copy for the screen |
 | `load`, `find` | `part`, from 0 to 1 |
 | `spines` | `spines`: outlines `q`; `found` is false for text outside any outline |
-| `book` | `i`, `text`, `book`, `sure`, `others`, `hint` (the line read best, to search with), `more` (a second look will follow) |
+| `book` | `i`, `text`, `book`, `sure`, optional `also`, `others`, `hint` (the line read best, to search with), `more` (a second look will follow) |
 | `first`, `done` | |
 
 `read` rejects with a `ShelfError` whose `code` is `unreadable`, `small`, `offline` or `failed`. `reader.stop()` gives up on the current photo.
+
+Replace the previous result for index `i` on each `book` message, including when `book` becomes null. A final check across the shelf can revise earlier guesses up to `done`. If two books share an outline, `also` holds the second result as `{ book, sure }`.
 
 It starts module workers with `new URL('./worker.js', import.meta.url)`, which Vite and webpack 5 understand. With Vite, add `optimizeDeps: { exclude: ['shelfreader'] }` and `worker: { format: 'es' }`.
 
@@ -56,6 +58,8 @@ npx shelfreader pack books.json public/shelf-1
 It prints the `catalogue` option to give to `createReader`. `sure` is strict on purpose: show those as found, and the others as a question. A catalogue of 213,000 French titles takes 19 MB before compression.
 
 No catalogue comes with this repository. Open ones exist, for instance the loans of the Paris libraries (ODbL) or the BnF catalogue (Licence Ouverte). Their licences apply to what you make of them.
+
+See [catalogue evaluation](bench/QUALITY.md) for the latest comparison of text recognition, identification and confident matches.
 
 ## In Node
 

@@ -54,3 +54,28 @@ test('a missing end of a title can give a suggestion but never a sure answer', (
   assert.equal(r.sure, false)
   assert.equal(verdict(catalogue.match([clean('Manual')])).book, null)
 })
+
+test('wrapped words and a title spanning more than twelve words', () => {
+  const title = 'Les mésaventures fantastiques de la duchesse de Bretagne au pays des neuf couronnes'
+  const { titles, codes } = pack([{ title, author: 'Amélie Dubois', isbn: '9781234567890' }, ...BOOKS])
+  const c = new Catalogue(titles, codes)
+  const rows = ['couronnes', 'Les mésaven', 'tures', 'fantastiques', 'de la duchesse',
+    'de Bretagne', 'au pays des neuf', 'Dubois'].map(clean)
+  assert.equal(verdict(c.match(rows)).book?.title, title)
+  assert.notEqual(verdict(c.match(rows.slice(1))).book?.title, title)
+})
+
+test('sparse catalogue lookup clears scores, including bit 31 and the last partial word', () => {
+  const { titles, codes } = pack(Array.from({ length: 67 }, (_, i) =>
+    ({ title: 'Récit ' + i, isbn: String(9780000000000 + i) })))
+  const c = new Catalogue(titles, codes)
+  for (const i of [31, 32, 63, 66, 0, 31]) {
+    assert.equal(c.near('recit ' + i, 1, new Set())[0], i)
+    assert.deepEqual(c.near('zzz', 5, new Set()), [])
+  }
+})
+
+test('the same crop can be rescored with different volume evidence', () => {
+  const shared = ['Naruto', 'Masashi Kishimoto'].map(clean)
+  for (const n of ['3', '4', '3']) assert.equal(verdict(books.match([...shared, clean(n)])).book.volume, n)
+})

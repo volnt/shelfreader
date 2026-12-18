@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import ort from 'onnxruntime-node'
 import sharp from 'sharp'
-import { recognise, spines, NOTHING } from '../src/core.js'
+import { recognise, spines, reconcile, NOTHING } from '../src/core.js'
 
 const model = (n) => fileURLToPath(new URL('../models/' + n, import.meta.url)), LONG = 2200 // like src/worker.js
 export const network = async (file) => { const s = await ort.InferenceSession.create(file, { intraOpNumThreads: 4 }); return async (x, dims) => (await s.run({ [s.inputNames[0]]: new ort.Tensor('float32', x, dims) }))[s.outputNames[0]].data }
@@ -20,6 +20,6 @@ export async function read(file, books = NOTHING, set = models) {
       out[i] = { q: found[i].q, found: found[i].found, ...g }
     }
   }))
-  return out
+  return books === NOTHING ? out : reconcile(books, out)
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) for (const g of await read(process.argv[2])) if (g.text) console.log(g.text)
