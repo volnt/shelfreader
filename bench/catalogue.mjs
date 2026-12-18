@@ -1,14 +1,17 @@
 // A catalogue for the benchmark: one you give (titles.txt and codes.bin in bench/out/cat, for example the Paris one of Bibliopote),
 // plus every book of shelves.json, so that the catalogue knows the books like it would in real life.
 import { readFileSync, existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 import { Catalogue } from '../src/core.js'
 import { pack } from '../src/pack.js'
 import { SHELVES } from './score.mjs'
-const F = new URL('out/cat/', import.meta.url)
-export function catalogue({ shelves = true } = {}) { // shelves: false for the given catalogue alone
+export const defaultFolder = fileURLToPath(new URL('out/cat/', import.meta.url))
+export function catalogue({ shelves = true, folder = defaultFolder } = {}) { // shelves: false for the given catalogue alone
   const books = []
-  if (existsSync(new URL('titles.txt', F))) {
-    const c = new Catalogue(readFileSync(new URL('titles.txt', F), 'utf8'), readFileSync(new URL('codes.bin', F)))
+  if (existsSync(join(folder, 'titles.txt'))) {
+    const c = new Catalogue(readFileSync(join(folder, 'titles.txt'), 'utf8'), readFileSync(join(folder, 'codes.bin')))
+    if (!shelves) return c
     for (let i = 0; i < c.n; i++) { const w = c.work(i); books.push({ ...w, popularity: w.pop }) }
   }
   let n = 0

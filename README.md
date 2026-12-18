@@ -59,7 +59,7 @@ It prints the `catalogue` option to give to `createReader`. `sure` is strict on 
 
 No catalogue comes with this repository. Open ones exist, for instance the loans of the Paris libraries (ODbL) or the BnF catalogue (Licence Ouverte). Their licences apply to what you make of them.
 
-See [catalogue evaluation](bench/QUALITY.md) for the latest comparison of text recognition, identification and confident matches.
+You can [build a French catalogue from the BnF export](bench/QUALITY.md#french-catalogue-expansion) or add records to an existing catalogue. See [catalogue evaluation](bench/QUALITY.md) for measurements of coverage, identification and speed.
 
 ## In Node
 

@@ -1,11 +1,12 @@
-// node bench/quality.mjs [--augmented] [--french] [-v]
+// node bench/quality.mjs [--catalogue=path] [--augmented] [--french] [-v]
 // The default catalogue must contain only real records. The augmented run
 // isolates matching quality when all reference books are known to the reader.
 import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fold } from '../src/core.js'
 import { SHELVES, photo, score } from './score.mjs'
-import { catalogue } from './catalogue.mjs'
+import { catalogue, defaultFolder } from './catalogue.mjs'
 
 // A stricter companion to score(). Allow differences in accents and punctuation,
 // and separate volume metadata. Require the credited surname when supplied.
@@ -57,8 +58,9 @@ export function measure(s, results) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { read } = await import('./node.mjs')
   const flags = new Set(process.argv.slice(2)), augmented = flags.has('--augmented')
-  if (!existsSync(new URL('out/cat/titles.txt', import.meta.url))) throw Error('Provide titles.txt and codes.bin in bench/out/cat for a comparable run')
-  const books = catalogue({ shelves: augmented })
+  const folder = [...flags].find(f => f.startsWith('--catalogue='))?.slice('--catalogue='.length) ?? defaultFolder
+  if (!existsSync(join(folder, 'titles.txt'))) throw Error('Provide titles.txt and codes.bin in ' + folder)
+  const books = catalogue({ shelves: augmented, folder })
   const shelves = SHELVES.filter((s) => !flags.has('--french') || /french|boite-a-livres/.test(s.file))
   console.log(augmented ? 'Catalogue with reference books' : 'Local catalogue only', books.n, 'records')
   console.log('Compatible references', coverage(shelves, books))

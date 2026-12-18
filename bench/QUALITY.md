@@ -33,9 +33,9 @@ Only 24 references have a compatible record in the local catalogue under the str
 
 The [original scorer](score.mjs) measures approximate title text. For example, it can count a longer title by a different author and miss a volume number stored separately. The [stricter check](quality.mjs) requires an exact normalized title, allows a separate volume field and checks for the last word of the reference author in the candidate author field when provided. It counts each reference once and prioritizes confident answers. Neither check establishes the exact edition or verifies the position of each book.
 
-## Reproduce
+## Reproduce the original comparison
 
-Run from the repository root with dependencies installed. Catalogue runs require a packed catalogue at `bench/out/cat/{titles.txt,codes.bin}`. Its contents affect both coverage and ranking.
+Run from the repository root with dependencies installed. For the catalogue runs below, use the original 398,826 records in `bench/out/cat/{titles.txt,codes.bin}` or pass `--catalogue=bench/out/cat-398826` to `quality.mjs`. Its contents affect both coverage and ranking.
 
 ```sh
 node bench/run.mjs -v
@@ -50,3 +50,33 @@ The catalogue tool reports the number of compatible references, then the origina
 4761267ec2f55f22eb9a9b2576bb11210417935e5c59709fd8d265e6046ab67d  codes.bin
 e72cef6d1e12a2b2af93be4e2c1401e8270074cbafc33b71802072b73a4f3b1d  titles.txt
 ```
+
+## French catalogue expansion
+
+The [Bibliothèque nationale de France retrospective book export](https://api.bnf.fr/index.php/fr/notices-bibliographiques-de-la-bibliographie-nationale-francaise) supplies bibliographic metadata for the expansion. This run used the 2025 Livres release, files `P174_0_20260114.Unimarc_2709.UTF8` through `P174_27_20260114.Unimarc_2709.UTF8`. The original 398,826 records and their popularity bytes are unchanged. The importer reads no photos, benchmark titles or reference authors.
+
+On the same three photos containing French titles, with **no** reference books added, both expansions found all 27 references that had a compatible record. The compact version recovered *La cendre et le feu*, *Enquête aux Archives Freud* and *Si on me touche, je n'existe plus*. Five of its seven tentative suggestions failed the strict check. The remaining 13 references include English books and multi-work titles. The measurements below use all 40 references.
+
+| Local catalogue | Records | Packed MB | Strict matches | Correct among confident | Seconds for 3 photos |
+|---|---:|---:|---:|---:|---:|
+| Original | 398,826 | 18.9 | 24/40 | 23/23 | 13.3 |
+| Compact | 798,826 | 39.5 | 27/40 | 25/25 | 14.2 |
+| Full | 1,597,430 | 81.8 | 27/40 | 25/25 | 16.2 |
+
+Times are single local Node runs after warm-up, excluding catalogue loading and indexing. Packed size is the combined byte count of the two files before compression. The reader needs additional memory for its search index. The compact build was selected after comparing these photos. Results on new shelves and phones may differ.
+
+### Build a catalogue
+
+1. On the BnF page, open the Livres download and select one year's **Unimarc UTF8** directory. Put the extracted `.Unimarc_2709.UTF8` files in `bench/out/bnf/`. The 28 source files used here take about 4 GB. Keep the BnF attribution and release date with any copy you distribute and check the terms for your base data.
+2. Run the importer from the repository root. Each output directory must be new. For these examples, `bench/out/cat-398826` contains the original pair of files identified by the hashes above. Omit the base to build from the BnF alone, or use `-` as the base to apply a limit without a starting catalogue.
+3. Use the resulting `titles.txt` and `codes.bin` together. The importer prints their byte sizes for `createReader`. The default benchmark directory is `bench/out/cat`. Use `--catalogue` to test any other directory.
+
+```sh
+node --max-old-space-size=6144 bench/bnf.mjs bench/out/bnf bench/out/cat bench/out/cat-398826 400000
+node --max-old-space-size=6144 bench/bnf.mjs bench/out/bnf bench/out/cat-full bench/out/cat-398826
+node bench/quality.mjs --french
+node bench/quality.mjs --french --catalogue=bench/out/cat-full
+node bench/quality.mjs --french --catalogue=bench/out/cat-398826
+```
+
+The importer selects printed French monographs with a personal author and a checksum-valid ISBN. It takes the first valid ISBN, the first personal author in fields 700 or 701, the main title or named part, and numeric volume information when present. Publisher collection numbers are ignored. It skips existing ISBNs and groups editions by normalized title, author, series and volume. New works rank by the number of distinct editions times `1 + log(1 + author count in the base)`. The optional limit applies to additions only. The reader keeps the original records first and gives all new works zero popularity. A returned ISBN identifies a representative edition and may differ from the physical copy.

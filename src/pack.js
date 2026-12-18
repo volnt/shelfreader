@@ -1,6 +1,6 @@
 // A list of books -> the two compact files a Catalogue reads. Popular books win when a spine fits several.
 import { fold } from './match.js'
-const core = (isbn) => {
+export const core = (isbn) => {
   const d = String(isbn).replace(/[^0-9Xx]/g, ''), ten = d.length === 10
   if (!ten && !/^97[89]\d{10}$/.test(d)) throw new Error('not an ISBN: ' + isbn)
   return (+d.slice(ten ? 0 : 3, ten ? 9 : 12) | ((!ten && d.startsWith('979') ? 1 : 0) << 30)) >>> 0
