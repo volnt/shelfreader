@@ -117,3 +117,19 @@ Coverage, work matches and correct matches use only labelled references.
 A work needs the normalized title and credited surname, using the same
 rules as `quality.mjs`. A correct match also requires any specified volume.
 Both include suggestions for review. Neither checks the exact edition.
+
+## Spine separation regression check
+
+The local three-photo set was used to tune the detector. Its 48 annotated
+spines include eight with uncertain titles, scored only for detection.
+With the original Paris catalogue, the change from 0.3.1 recovered nine
+outlines (39 to 48) and six title, author and volume matches (24 to 30
+of 40, including tentative suggestions). Five extra outlines remained in
+both runs, including four fragments of another shelf. Detection here
+measures recall at annotated locations. It does not imply perfect segmentation.
+
+In a local Node run on those photos, OCR calls rose from 775 to 822,
+and elapsed time from 9.1 to 9.9 seconds. On the 16 public photos with
+the original catalogue plus their references, strict matches stayed at
+349/361. Confident matches went from 282/282 to 283/283. Both runs took
+about 75 seconds. These single runs do not establish phone performance.

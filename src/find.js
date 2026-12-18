@@ -191,7 +191,7 @@ function blend(a, b, large) {
   return out
 }
 // Look for distinct centres under a bridge in the spine map.
-function separate(m, spines) {
+function separate(m, spines, texts) {
   const cores = quads(m, m.maps[0], 0.98, 60).filter(({ q, fill }) => fill > 0.55 && size(q)[0] > 3.5 * size(q)[1])
   // Two thin neighbours side by side can share an outline. Both must run most of its length.
   spines = spines.flatMap((s) => {
@@ -214,16 +214,115 @@ function separate(m, spines) {
   const keep = spines.filter(({ q }) => ends.filter(({ q: p }) => depth(q, ...centre(p)) > 0).length < 2)
   // A low-confidence bridge can swallow an entire row. Keep strong centres that
   // have no surviving outline, including isolated books printed across the spine.
-  const rescue = cores.filter(({ q }) => size(q)[0] > 0.13 * Math.max(m.w, m.h) * 2)
+  const long = Math.max(m.w, m.h) * 2
+  const rescue = cores.filter(({ q }) => {
+    const [l, h] = size(q)
+    // A partially visible spine needs an aligned text line spanning the core.
+    return l > 0.13 * long || (l > 0.1 * long && texts.some(({ q: p }) => {
+      const [L, H] = size(p)
+      return L > 0.8 * l && L < 1.2 * l && H < h && slant(p, q) > 0.97 && depth(q, ...centre(p)) > 0
+    }))
+  })
   return [...keep, ...[...new Set([...ends, ...rescue])].filter(({ q }) => !keep.some(({ q: p }) => depth(p, ...centre(q)) > 0))]
+}
+
+// A broad, patchy component can be two books joined by a short bridge.
+// Average along its length so that the gap survives even where they touch.
+function splitPair(m, q) {
+  const [l, h] = size(q), [x, y] = centre(q)
+  if (l < 2 * h || h < 32) return []
+  const ux = (q[2] - q[0]) / l, uy = (q[3] - q[1]) / l
+  const point = (u, v) => [x + ux * u - uy * v, y + uy * u + ux * v]
+  // Undo the padding in quads(). Sample 41 offsets across the original
+  // component. Require two sustained bands separated by a clear trough.
+  const length = l - h / 2, bands = []
+  let start
+  for (let i = 0; i <= 40; i++) {
+    let sum = 0
+    for (let j = 0; j < 48; j++) {
+      const [a, b] = point(length * ((j + 0.5) / 48 - 0.5), h * (i - 20) / 80)
+      if (a >= 0 && b >= 0 && a < 2 * m.w && b < 2 * m.h) sum += m.maps[0][(b >> 1) * m.w + (a >> 1)]
+    }
+    if (sum / 48 >= 0.55) start ??= i
+    else if (start != null) {
+      if (i - start >= 4) bands.push([start, i - 1])
+      start = null
+    }
+  }
+  if (start != null && 41 - start >= 4) bands.push([start, 40])
+  if (bands.length !== 2 || bands[1][0] - bands[0][1] < 4) return []
+  const offsets = bands.map(([a, b]) => h * (a + b - 40) / 160)
+  const half = (offsets[1] - offsets[0]) / 2, end = length / 2 + half
+  return offsets.map((v) => [...point(-end, v - half), ...point(end, v - half), ...point(end, v + half), ...point(-end, v + half)])
+}
+
+// Distances along and across a spine's axis, independent of shelf orientation.
+function axis(q) {
+  const [l, h] = size(q), [x, y] = centre(q), ux = (q[2] - q[0]) / l, uy = (q[3] - q[1]) / l
+  const distance = (p) => {
+    const [X, Y] = centre(p)
+    return [Math.abs((X - x) * ux + (Y - y) * uy), Math.abs((Y - y) * ux - (X - x) * uy)]
+  }
+  const narrow = (width) => q.map((a, i) => a + (i < 4 ? 1 : -1) * (h - width) / 2 * (i % 2 ? ux : -uy))
+  return { distance, narrow }
+}
+
+// A ragged boundary can leave the middle of a book below the usual
+// rectangularity threshold. Require its own line of print and a neighbour
+// in the same row before giving it a separate outline.
+function recover(m, spines, rejected, texts) {
+  const added = []
+  for (const { q, fill, conf } of rejected) {
+    const [l, h] = size(q)
+    if (conf < 0.68 || fill < 0.3) continue
+    if (fill <= 0.54) {
+      const pair = splitPair(m, q)
+      if (pair.length && pair.every((p) => !spines.some((s) => depth(s.q, ...centre(p)) > 0) &&
+        texts.some((t) => size(t.q)[0] > 0.13 * l && depth(p, ...centre(t.q)) > 0 && slant(t.q, p) > 0.97))) {
+        added.push(...pair.map((p) => ({ q: p, fill, conf })))
+      }
+      continue
+    }
+    const width = h * fill // estimate mean width from the occupied area
+    if (l < 2.5 * h || width < 0.1 * l) continue
+    const { distance, narrow } = axis(q)
+    if (!texts.some(({ q: p }) => size(p)[0] > 0.28 * l && size(p)[0] < 1.15 * l && slant(p, q) > 0.95 &&
+      depth(q, ...centre(p)) > 0 && distance(p)[1] < 0.45 * width)) continue
+    let row = false, duplicate = false
+    for (const { q: p } of spines) {
+      if (slant(p, q) < 0.94) continue
+      const [u, v] = distance(p), [L, H] = size(p)
+      if (u > 0.36 * (l + L)) continue
+      if (v < 0.38 * (width + H * 0.75)) duplicate = true
+      else if (L > 0.45 * l && L < 2.4 * l && v < 2.5 * (width + H)) row = true
+    }
+    if (row && !duplicate) added.push({ q: narrow(width), fill, conf })
+  }
+  if (!added.length) return spines
+  // The original outlines were grown independently. Limit the width on
+  // both sides of each new boundary before assigning the text lines.
+  const all = spines.concat(added)
+  return all.map((s) => {
+    const { q } = s, [l, h] = size(q), { distance, narrow } = axis(q)
+    let width = h
+    for (const neighbour of added.includes(s) ? all : added) {
+      const p = neighbour.q
+      if (p === q || slant(q, p) < 0.95) continue
+      const [u, v] = distance(p), [L, H] = size(p)
+      if (u < 0.3 * Math.min(l, L) && v >= 0.4 * h && v > 0.5 * H) width = Math.min(width, v)
+    }
+    return width === h ? s : { ...s, q: narrow(width) }
+  })
 }
 
 // -> [{ q, lines: [quad], found }] one entry per spine that carries text. found: its outline was seen, not only its text.
 export async function find(run, img, tick, opt = {}) {
   const look = async (im, k, tick) => {
     const m = await heat(run, im, tick), up = (l) => l.map((x) => ({ ...x, q: x.q.map((v) => v * k) }))
-    const spines = quads(m, m.maps[0], 0.5, 60).filter((s) => s.fill > 0.7)
-    return { texts: up(quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)), spines: up(separate(m, spines)) }
+    const boxes = quads(m, m.maps[0], 0.5, 60)
+    const texts = quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)
+    const spines = separate(m, boxes.filter((s) => s.fill > 0.7), texts)
+    return { texts: up(texts), spines: up(recover(m, spines, boxes.filter((s) => s.fill <= 0.7), texts)) }
   }
   const one = await look(img, 1, tick)
   let { texts, spines } = one
