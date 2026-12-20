@@ -14,6 +14,13 @@ const BANDS = [-0.1, -0.2, -0.3] // the same for a whole spine
 const band = (q, a, b) => [0, 1].map((i) => [0, 1].map((c) => [a, b].map((k) => q[2 * i + c] + (q[6 - 2 * i + c] - q[2 * i + c]) * k))).flat(2).reduce((o, v, n) => { o[[0, 6, 1, 7, 2, 4, 3, 5][n]] = v; return o }, [])
 const letters = (l) => l.text.replaceAll(' ', '').length
 
+// Grow along the baseline independently of the vertical margins. This
+// gives clipped letters room without picking up print from the next spine.
+export function extend(q, amount) {
+  const [l, h] = size(q)
+  return q.map((v, i) => v + (i < 2 || i >= 6 ? -1 : 1) * amount * h / l * (q[2 + i % 2] - q[i % 2]))
+}
+
 async function one(models, img, q, pad) {
   const to = (models.to ||= folder(models.chars)), L = models.chars.length, s = strip(img, q, pad), p = await models.reader(s.x, [1, 3, 48, s.w])
   return { ...line(p, p.length / L, L, to), q }
@@ -43,23 +50,34 @@ async function quick(models, img, spine) {
       if (!spine.cover) learn(img, way)
     }
     lines.push(l)
-    if (!spine.found && l.conf < -0.8) break // wood grain, shadows: no outline, and its longest line says nothing
+    // A long decorative streak can be grouped with a real title.
+    // Stop only if the longest remaining marks are small as well.
+    if (!spine.found && l.conf < -0.8 && size(q)[0] < 0.09 * Math.max(img.w, img.h)) break
   }
   return { lines, way }
 }
 
 // Badly read lines again: other margins, then as two rows of print taken for one. more: other readings of the same print.
 async function slow(models, img, { lines, way }) {
-  const out = [], more = []
+  const out = [], more = [], long = Math.max(img.w, img.h)
   for (let l of lines) {
     const q = l.q, [len, h] = size(q) // already the right way up
-    if (l.conf < -1.6 && letters(l) < 3) { out.push(l); continue } // no print there
+    if (len < 0.028 * long || (l.conf < -1.6 && letters(l) < 3)) { out.push(l); continue }
+    if (l.conf < -0.035 && l.conf > -0.55 && len > 2.5 * h && len >= 0.04 * long) {
+      const wide = await one(models, img, extend(q, 0.93), -0.03)
+      const gained = letters(wide) - letters(l)
+      const better = wide.conf > l.conf + 0.035 || (gained >= 2 && wide.conf > l.conf - 0.05)
+      if (better && wide.conf > -0.18 && gained >= 0 && (l.conf < -0.1 || wide.text.includes(l.text) || gained >= 2)) {
+        more.push(l)
+        l = { ...wide, up: l.up }
+      }
+    }
     if (l.conf < -0.35 && len > 2 * h) {
       const b = await one(models, img, q, LOOK), better = b.conf > l.conf + 0.05, rest = better ? l : b
       if (rest.conf > -0.9 && letters(rest) > 3) more.push(rest)
       if (better) l = b
     }
-    if (l.conf < -0.15 && len < 9 * h && h >= 12) {
+    if (l.conf < -0.15 && len < 9 * h && h >= 12 && len >= 0.04 * long) {
       let two = null, half = null
       for (const Q of way === null ? [q, turned(q)] : [q]) {
         const pair = [await one(models, img, band(Q, 0, 0.52), 0.04), await one(models, img, band(Q, 0.48, 1), 0.04)], conf = Math.min(pair[0].conf, pair[1].conf)
@@ -77,7 +95,11 @@ async function slow(models, img, { lines, way }) {
 // The whole spine read in one go, both ways up, at several heights.
 async function whole(models, img, { q }, way) {
   const out = [], [l, t] = size(q)
-  if (l >= 3 * t) for (const pad of BANDS) for (const Q of way === null ? [q, turned(q)] : [way ? turned(q) : q]) { const r = await one(models, img, Q, pad); if (letters(r) > 4 && r.conf > -0.9) out.push(r) }
+  if (l >= 3 * t) for (const pad of BANDS) for (const Q of way === null ? [q, turned(q)] : [way ? turned(q) : q]) {
+    const r = await one(models, img, Q, pad)
+    if (letters(r) > 4 && r.conf > -0.9) out.push(r)
+    if (letters(r) >= 12 && r.conf > -0.035) return out
+  }
   return out
 }
 

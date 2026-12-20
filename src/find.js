@@ -160,6 +160,70 @@ function gather(lines, { gap = 2.5, level = 0.45 } = {}) {
   return groups
 }
 
+// Two copies side by side can share an outline. Look for corresponding
+// author lines with separate titles, or two long lines well apart with
+// one against the edge. Keep an ordinary title and subtitle together.
+export function separatePrint(spine) {
+  const { q, lines } = spine, [l, h] = size(q)
+  if (lines.length < 2 || l < 3 * h || spine.cover) return [spine]
+  const [x, y] = centre(q), u = (q[2] - q[0]) / l, v = (q[3] - q[1]) / l
+  const offsets = lines.map((p) => {
+    const [X, Y] = centre(p), [L, H] = size(p)
+    return { p, x: (X - x) * u + (Y - y) * v, y: (Y - y) * u - (X - x) * v, L, H }
+  })
+  const aligned = offsets.filter((a) => a.L > 0.15 * l && slant(a.p, q) > 0.98 && a.H > 0.09 * h)
+  for (const a of aligned) for (const b of aligned) {
+    const gap = b.y - a.y
+    if (gap < 0.29 * h || gap < 0.9 * Math.max(a.H, b.H)) continue
+    const mid = (a.y + b.y) / 2
+    if (aligned.some((c) => Math.abs(c.y - mid) < 0.09 * h)) continue
+    const edge = Math.max(-a.y, b.y) > 0.37 * h && gap > 0.48 * h &&
+      Math.min(a.L, b.L) > 0.32 * l && Math.max(a.L, b.L) > 0.55 * l && Math.min(a.H, b.H) > 0.19 * h
+    const repeated = Math.abs(a.x - b.x) < 0.05 * l && Math.abs(a.L - b.L) < 0.04 * l &&
+      [a, b].every((t) => aligned.some((c) => Math.abs(c.y - t.y) < 0.08 * h && Math.abs(c.x - t.x) > 0.27 * l && c.L > 0.25 * l))
+    if (!edge && !repeated) continue
+    const boundary = q.slice(0, 4).map((z, i) => z + (0.5 * h + mid) * (i % 2 ? u : -v))
+    return [
+      { ...spine, q: [...q.slice(0, 4), ...boundary.slice(2), ...boundary.slice(0, 2)], lines: offsets.filter((t) => t.y < mid).map((t) => t.p) },
+      { ...spine, q: [...boundary, ...q.slice(4)], lines: offsets.filter((t) => t.y >= mid).map((t) => t.p) }
+    ]
+  }
+  return [spine]
+}
+
+// Without a book outline, a pair of centred words sometimes belongs
+// together across rows. Do not steal long words from a continuous line.
+// Keep at most two rows per stack to avoid chaining across the shelf.
+export function looseGroups(lines, opt, long) {
+  const edges = [], used = new Set(), groups = []
+  // Only protect close, substantial continuations. A distant sticker
+  // or a short logo along the same baseline can belong to another book.
+  const substantial = lines.filter(({ q }) => size(q)[0] >= 0.06 * long && size(q)[0] >= 3 * size(q)[1])
+  const continuous = new Set(gather(substantial, { gap: 0.5 }).filter((g) => g.length > 1).flat())
+  const candidates = lines.filter((a) => {
+    const [l, h] = size(a.q)
+    return l > 1.7 * h && l >= 0.04 * long && a.conf >= 0.6 && (l < 0.09 * long || !continuous.has(a))
+  })
+  for (const [i, a] of candidates.entries()) {
+    const [l, h] = size(a.q), { distance } = axis(a.q)
+    for (let j = 0; j < i; j++) {
+      const b = candidates[j], [L, H] = size(b.q)
+      if (slant(a.q, b.q) < 0.98 || Math.max(h, H) > 1.65 * Math.min(h, H)) continue
+      const [x, y] = distance(b.q), t = (h + H) / 2
+      if (x > 0.28 * Math.max(l, L) || y < 0.6 * t || y > 1.55 * t) continue
+      if (Math.max(l, L) > 5 * t && (Math.min(l, L) < 0.09 * long || y > 1.1 * t)) continue
+      edges.push({ a, b, cost: x / Math.max(l, L) + y / t })
+    }
+  }
+  for (const { a, b } of edges.sort((a, b) => a.cost - b.cost)) {
+    if (used.has(a) || used.has(b)) continue
+    used.add(a)
+    used.add(b)
+    groups.push([a, b])
+  }
+  return [...groups, ...gather(lines.filter((l) => !used.has(l)), opt)]
+}
+
 // One quad around several, in the direction of the first.
 function around(qs) {
   const q = qs[0], l = size(q)[0], ux = (q[2] - q[0]) / l, uy = (q[3] - q[1]) / l
@@ -414,9 +478,9 @@ export async function find(run, img, tick, opt = {}) {
     }
     best ? best.lines.push(t.q) : loose.push(t)
   }
-  return [...faces, ...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })), ...gather(loose, opt)
+  return [...faces, ...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })).flatMap(separatePrint), ...looseGroups(loose, opt, Math.max(img.w, img.h))
     // An isolated speck outside every spine has to carry enough print to identify a book.
-    .filter((g) => g.length > 1 || size(g[0].q)[0] >= Math.min(48, 0.022 * Math.max(img.w, img.h)))
+    .filter((g) => size(g[0].q)[0] >= Math.max(img.w, img.h) * (g.length > 1 ? 0.024 : 0.039))
     .map((g) => ({ q: around(g.map((l) => l.q)), lines: g.map((l) => l.q), found: false }))]
 }
 const cubic = (t) => { const a = -0.75, u = 1 - t, f = (x) => ((a + 2) * x - (a + 3)) * x * x + 1, g = (x) => ((a * x - 5 * a) * x + 8 * a) * x - 4 * a; return [g(1 + t), f(t), f(u), g(1 + u)] }

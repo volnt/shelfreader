@@ -106,6 +106,10 @@ The new set includes duplicates, overlapping books, covers, library stickers, re
 
 Each identifiable physical copy counts once, even when both its cover and spine are visible. Uncertain fragments listed as `optional` do not enter the denominator. The extension was labelled from enlarged images before running Shelfreader. No independent reviewer checked the lists. The metric measures approximate title recall. It can miss errors in volume numbers and does not check the location of each book.
 
+### Browser and Android WebView
+
+The [Chromium comparison](bench/browser/README.md) runs the bundled reader with the same WebAssembly workers as the Android app. It measures the first pass and the time until all retries finish. The above Node measurements use a different inference engine and image decoder.
+
 ### Comparison on the original 16 photos
 
 The chart and table below use the original 361 books shared by all readers (18 December 2026, one run each). The other readers have yet to run on the extension.
