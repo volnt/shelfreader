@@ -81,7 +81,8 @@ onmessage = async ({ data: { id, bmp, ...setup } }) => {
     for (let round = 0; round < 2; round++) await all(got.flatMap((r, i) => r.next ? [i] : []), async (i) => tell(i, got[i] = await got[i].next()))
     if (!gone() && books !== NOTHING) {
       const results = got.map((r, i) => ({ ...r, q: found[i].q, found: found[i].found }))
-      (await reconcile(books, results)).forEach((r, i) => { if (r !== results[i]) tell(i, r) })
+      const revised = await reconcile(books, results)
+      revised.forEach((r, i) => { if (r !== results[i]) tell(i, r) })
     }
     if (!gone()) say({ step: 'done' })
   } catch (e) { ready = null; say({ step: 'error', message: String(e?.message || e) }) }

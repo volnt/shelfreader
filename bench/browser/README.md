@@ -21,13 +21,17 @@ CHROME=/path/to/chrome node bench/browser/run.mjs candidate all
 
 The runner overwrites `bench/out/candidate.json` after each photo. Change the name for another run. Use `original` or `extension` in place of `all` for one split.
 
+## Check the final catalogue pass
+
+Run `node bench/browser/run.mjs catalogue /path/to/catalogue` with a French catalogue containing `titles.txt` and `codes.bin`. This separate check scans `french-pile.jpg` and handles the worker’s HTTP lookups in Playwright using the local catalogue. It requires a match and fails on browser errors even after the initial results are visible. It does not write benchmark scores.
+
 ## Chromium results on 20 December 2026
 
 | Version | Original 16 | Additional 16 | All 32 | Mean first pass | Mean total | 95th percentile total |
 |---|---:|---:|---:|---:|---:|---:|
 | 0.5.0 (94d840a) | 307/361 | 158/221 | 465/582 (79.9%) | 2.734 s | 5.237 s | 9.255 s |
-| 0.5.1 | 311/361 | 162/221 | 473/582 (81.3%) | 2.616 s | 4.486 s | 8.030 s |
+| 0.5.1 | 312/361 | 162/221 | 474/582 (81.4%) | 2.702 s | 4.593 s | 8.150 s |
 
-The updated reader gained nine titles and lost one. The old reading “pre” had counted for *Prey*. The three newer shelves with French books went from 14/26 to 15/26. The three original shelves with French books stayed at 38/40. Mean time through the last retry fell by 14%. Reaching more than 95% across all photos still requires 80 additional titles.
+The updated reader gained nine titles and retained all previously counted titles. The three newer shelves with French books went from 14/26 to 15/26. The three original shelves with French books stayed at 38/40. Mean time through the last retry fell by 12%. Reaching more than 95% across all photos still requires 79 additional titles.
 
 The reader separates some merged outlines using parallel print, pairs stacked rows outside outlines and retries uncertain lines with extra space along their baseline. Skipping small isolated marks saves time, but can lose short titles. The two versions used identical network files. The app’s additional catalogue suggestions are excluded from this image-only comparison.

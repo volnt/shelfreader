@@ -480,7 +480,7 @@ export async function find(run, img, tick, opt = {}) {
   }
   return [...faces, ...spines.filter((s) => s.lines.length).map((s) => ({ q: s.q, lines: s.lines, found: true })).flatMap(separatePrint), ...looseGroups(loose, opt, Math.max(img.w, img.h))
     // An isolated speck outside every spine has to carry enough print to identify a book.
-    .filter((g) => size(g[0].q)[0] >= Math.max(img.w, img.h) * (g.length > 1 ? 0.024 : 0.039))
+    .filter((g) => g.length > 1 || size(g[0].q)[0] >= 0.039 * Math.max(img.w, img.h))
     .map((g) => ({ q: around(g.map((l) => l.q)), lines: g.map((l) => l.q), found: false }))]
 }
 const cubic = (t) => { const a = -0.75, u = 1 - t, f = (x) => ((a + 2) * x - (a + 3)) * x * x + 1, g = (x) => ((a * x - 5 * a) * x + 8 * a) * x - 4 * a; return [g(1 + t), f(t), f(u), g(1 + u)] }
