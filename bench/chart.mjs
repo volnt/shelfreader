@@ -44,9 +44,12 @@ g += `<text class="title" transform="translate(16 ${(T + H - B) / 2}) rotate(-90
 const ver = pts.filter((p) => p.id.startsWith('shelfreader-')).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }))
 if (ver.length > 1) g += `<path class="ver" d="${ver.map((p, i) => `${i ? 'L' : 'M'}${xs(p.cost)} ${ys(p.pc)}`).join(' ')}"/>`
 // Labels beside their point: the first spot, right or left and a little up or down, that covers no point and no other label.
-const dots = pts.map((p) => [xs(p.cost), ys(p.pc)]), boxes = [], lab = []
+// Versions of shelfreader with the same score share one label; the last version is in bold.
+const dots = pts.map((p) => [xs(p.cost), ys(p.pc)]), boxes = [], lab = [], last = ver.at(-1)
 for (const p of [...pts].sort((a, b) => b.pc - a.pc)) {
-  const x = xs(p.cost), y = ys(p.pc), name = `${p.name} ${p.pc.toFixed(0)} %`, w = name.length * 6.4
+  const same = ver.filter((v) => ver.includes(p) && v.found === p.found && v.cost === p.cost)
+  if (same.length && same[0] !== p) { lab.push({ p, x: xs(p.cost), y: ys(p.pc), name: '', right: true, ly: ys(p.pc) + 4 }); continue }
+  const x = xs(p.cost), y = ys(p.pc), title = same.length > 1 ? `${p.name} to ${same.at(-1).name.split(' ').pop()}` : p.name, name = `${title} ${p.pc.toFixed(0)} %`, w = name.length * (p === last ? 7 : 6.4)
   let best
   for (const dy of [0, -14, 14, -28, 28, -42, 42]) for (const right of [true, false]) {
     if (best) break
@@ -63,10 +66,10 @@ for (const l of lab) {
   g += `<g class="pt" data-id="${p.id}">`
   if (Math.abs(l.ly - 4 - l.y) > 4) g += `<path class="lead" d="M${l.x + (l.right ? 6 : -6)} ${l.y} L${lx + (l.right ? -3 : 3)} ${l.ly - 4}"/>`
   g += `<circle class="hit" cx="${l.x}" cy="${l.y}" r="14"/><circle class="dot k${p.kind}" cx="${l.x}" cy="${l.y}" r="6"/>`
-  g += `<text class="label" x="${lx}" y="${l.ly.toFixed(1)}" text-anchor="${l.right ? 'start' : 'end'}">${esc(l.name)}</text></g>`
+  g += `<text class="label${p === last ? ' last' : ''}" x="${lx}" y="${l.ly.toFixed(1)}" text-anchor="${l.right ? 'start' : 'end'}">${esc(l.name)}</text></g>`
 }
 const legend = KIND.map((k, i) => `<g transform="translate(${L + 8 + [0, 170, 450][i]} 10)"><circle class="dot k${i}" cx="0" cy="0" r="5"/><text class="tick" x="10" y="4">${k}</text></g>`).join('')
-const STYLE = `.grid{stroke:#e7e7e7;stroke-width:1}.axis{stroke:#c2c2c2;stroke-width:1;fill:none}.tick{fill:#666;font:12px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.title{fill:#666;font:12px system-ui,-apple-system,"Segoe UI",sans-serif}.label{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",sans-serif}.dot{stroke:#fff;stroke-width:2}.k0{fill:#257de0}.k1{fill:#f47230}.k2{fill:#00b894}.hit{fill:transparent}.lead{stroke:#c2c2c2;stroke-width:1;fill:none}.ver{stroke:#84b9f3;stroke-width:2;fill:none}
+const STYLE = `.grid{stroke:#e7e7e7;stroke-width:1}.axis{stroke:#c2c2c2;stroke-width:1;fill:none}.tick{fill:#666;font:12px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.title{fill:#666;font:12px system-ui,-apple-system,"Segoe UI",sans-serif}.label{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",sans-serif}.last{font-weight:700}.dot{stroke:#fff;stroke-width:2}.k0{fill:#257de0}.k1{fill:#f47230}.k2{fill:#00b894}.hit{fill:transparent}.lead{stroke:#c2c2c2;stroke-width:1;fill:none}.ver{stroke:#84b9f3;stroke-width:2;fill:none}
 @media (prefers-color-scheme:dark){.bg{fill:#191919}.grid{stroke:#303030}.axis{stroke:#474747}.tick,.title{fill:#9c9c9c}.label{fill:#efefef}.lead{stroke:#474747}.ver{stroke:#1757ac}.dot{stroke:#191919}.k0{fill:#338ced}.k1{fill:#e76624}.k2{fill:#00a888}}`
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Titles found against cost, for each reader"><style>${STYLE}</style><rect class="bg" width="${W}" height="${H}" fill="#fff"/>${legend}${g}</svg>`
 mkdirSync(new URL('out/', import.meta.url), { recursive: true })

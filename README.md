@@ -7,6 +7,10 @@ photo ──▶ BiblioFinder ──▶ spines, covers and text lines ──▶ B
            5.8 MB                                      6.2 MB                       (optional)
 ```
 
+![Titles found against the cost of 1,000 photos: shelfreader 0.6.0 finds 90 % for free, next to cloud models from 82 % to 96 %](bench/chart.svg)
+
+Titles read on 16 public photos (361 books), against what 1,000 photos cost. These photos guided shelfreader's tuning, and one of them taught its reader; on all 32 public photos it reads 86 %. Details and limits: [comparison](#comparison-on-the-original-16-photos).
+
 Both networks are small and included in [`models/`](models). What they can and cannot do is in the [model card](MODEL_CARD.md).
 
 A single photo can mix upright front covers and spines. Keep the titles
@@ -117,9 +121,7 @@ The [Chromium comparison](bench/browser/README.md) runs the bundled reader with 
 
 ### Comparison on the original 16 photos
 
-The chart and table below use the original 361 books shared by all readers (18 December 2026, one run each). The other readers have yet to run on the extension.
-
-![Titles found against the cost of 1,000 photos](bench/chart.svg)
+The [chart at the top](#shelfreader) and the table below use the original 361 books shared by all readers (one run each: 18 December 2026, and 22 December for shelfreader 0.6.0). The other readers have yet to run on the extension.
 
 | Reader | Titles found | 1,000 photos | Time a photo | The photo |
 |---|---|---|---|---|
@@ -145,7 +147,7 @@ The chart and table below use the original 361 books shared by all readers (18 D
 | 0.3.0 | 309 (86 %) | 33 named, 28 sure, none wrong |
 | 0.3.1 | 309 (86 %) | 36 named, 28 sure, none wrong |
 | 0.4.0 | 309 (86 %) | 36 named, 29 sure, none wrong |
-| 0.6.0 | 324 (90 %) | not run with this catalogue ([other test](bench/QUALITY.md#what-060-changes)) |
+| 0.6.0 | 324 (90 %) | 34 named, 26 sure, none wrong |
 
 Claude Opus 5.5 reads 39 to 40 books of the private shelf. 0.3.1 rereads small print and suggests titles cut in two when the author is visible: the 3 extra books are all "to check". **The original sets guided tuning.** 0.3.1 was tuned on the private shelf, and from 0.3.0, the 16 public photos, including the 8 kept aside, guided the changes, so they now measure progress rather than what a new shelf would give. Before that, the 8 photos kept aside gave 104 of 129 titles with 0.2.0, against 98 with 0.1.0.
 
