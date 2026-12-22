@@ -94,15 +94,20 @@ npm install && node bench/node.mjs photo.jpg
 
 ## How good is it?
 
-The public benchmark has **32 [photos](bench/photos) and 582 [reference books](bench/shelves.json)**. Shelfreader 0.4.0 ran locally without a catalogue, with the same title rule on every photo. [Per-photo results](bench/results/expanded/shelfreader-0.4.0.json) include the raw text and missed titles.
+The public benchmark has **32 [photos](bench/photos) and 582 [reference books](bench/shelves.json)**. Shelfreader 0.6.0 ran locally without a catalogue, with the same title rule on every photo. [Per-photo results](bench/results/expanded/shelfreader-0.6.0.json) include the raw text and missed titles.
 
-| Photos | Titles read | Recall | Mean time per photo |
-|---|---:|---:|---:|
-| Original 16 | 309/361 | 85.6% | 3.5 s |
-| 16 added after 0.4.0 | 158/221 | 71.5% | 2.5 s |
-| **All 32** | **467/582** | **80.2%** | **3.0 s** |
+| Photos | 0.5.1 | 0.6.0 | Recall | Mean time per photo |
+|---|---:|---:|---:|---:|
+| Original 16 | 312/361 | 324/361 | 89.8% | 2.2 s |
+| 16 added after 0.4.0 | 162/221 | 179/221 | 81.0% | 1.7 s |
+| **All 32** | **474/582** | **503/582** | **86.4%** | **1.9 s** (0.5.1: 2.6 s) |
+| 31, without `books-on-a-shelf-2.jpg` | 412/509 | 442/509 | 86.8% | |
 
-The new set includes duplicates, overlapping books, covers, library stickers, reflections and several languages. The three new photos containing French books yielded 14/26 titles. The reader found 11/14 in an [open book box](bench/photos/french-childrens.jpg), 2/7 [behind glass](bench/photos/french-glass.jpg) and 1/5 at an [outdoor bookstall](bench/photos/french-bookstall.jpg). This small, deliberately varied sample cannot predict accuracy for a typical French shelf.
+**Correction.** Earlier versions of this page said that no benchmark photo had been used for training. That was wrong: strips of `books-on-a-shelf-2.jpg`, the photo with the most books (73), were among those BiblioReader learnt from, and still are. The last row leaves it out. BiblioFinder never saw it.
+
+0.6.0 brings a spine finder taught with real photos, that nobody had to outline: see [the model card](MODEL_CARD.md) and [how outlines are measured](bench/QUALITY.md#spine-outlines).
+
+The new set includes duplicates, overlapping books, covers, library stickers, reflections and several languages. The three new photos containing French books yielded 17/26 titles. The reader found 12/14 in an [open book box](bench/photos/french-childrens.jpg), 2/7 [behind glass](bench/photos/french-glass.jpg) and 3/5 at an [outdoor bookstall](bench/photos/french-bookstall.jpg). This small, deliberately varied sample cannot predict accuracy for a typical French shelf.
 
 Each identifiable physical copy counts once, even when both its cover and spine are visible. Uncertain fragments listed as `optional` do not enter the denominator. The extension was labelled from enlarged images before running Shelfreader. No independent reviewer checked the lists. The metric measures approximate title recall. It can miss errors in volume numbers and does not check the location of each book.
 
@@ -122,15 +127,16 @@ The chart and table below use the original 361 books shared by all readers (18 D
 | GPT-6.1 Terra, medium effort | 338 (94 %) | $7.0 | 11.7 s | sent to a service |
 | Claude Sonnet 5.5 | 336 (93 %) | $20 | 6.4 s | sent to a service |
 | Claude Haiku 5.5 | 325 (90 %) | $1.9 | 10.9 s | sent to a service |
+| **shelfreader 0.6.0**, letters alone | **324 (90 %)** | **free** | **2.2 s** | **stays on the device** |
 | Claude Sonnet 5 | 315 (87 %) | $17 | 5.7 s | sent to a service |
-| **shelfreader 0.4.0**, letters alone | **309 (86 %)** | **free** | **3.5 s** | **stays on the device** |
+| shelfreader 0.4.0 | 309 (86 %) | free | 3.5 s | stays on the device |
 | GPT-6 Luna | 296 (82 %) | $0.64 | 10.3 s | sent to a service |
 | shelfreader 0.2.0 | 287 (80 %) | free | 3.3 s | stays on the device |
 | [Open Shelves](https://github.com/capjamesg/cv-book-svg): Grounding DINO + SAM, each spine read by GPT-6 Luna | 285 (79 %) | $0.85 | 16.0 s | spines sent to a service |
 | shelfreader 0.1.0 | 253 (70 %) | free | 2.9 s | stays on the device |
 | [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 41 (11 %) | free | 8.3 s | stays on the device |
 
-**Large models read better, and the cheap ones are now very cheap.** shelfreader 0.4.0 reads more titles than the smallest cloud model, for free, without a connection and without the photo leaving the phone. With a catalogue that holds the titles of these shelves it names 350 of the 361 books (97 %), but that is not the same test as reading.
+**Large models read better, and the cheap ones are now very cheap.** shelfreader 0.6.0 reads about as many titles as Claude Haiku 5.5, for free, without a connection and without the photo leaving the phone. These 16 photos guided its tuning, which the cloud models did not have, and one of them taught its reader. With a catalogue that holds the titles of these shelves it names 339 of the 361 books (94 %), but that is not the same test as reading.
 
 | Version | Titles read, 16 photos | Private French shelf, 43 books, with a catalogue |
 |---|---|---|
@@ -139,13 +145,14 @@ The chart and table below use the original 361 books shared by all readers (18 D
 | 0.3.0 | 309 (86 %) | 33 named, 28 sure, none wrong |
 | 0.3.1 | 309 (86 %) | 36 named, 28 sure, none wrong |
 | 0.4.0 | 309 (86 %) | 36 named, 29 sure, none wrong |
+| 0.6.0 | 324 (90 %) | not run with this catalogue ([other test](bench/QUALITY.md#what-060-changes)) |
 
 Claude Opus 5.5 reads 39 to 40 books of the private shelf. 0.3.1 rereads small print and suggests titles cut in two when the author is visible: the 3 extra books are all "to check". **The original sets guided tuning.** 0.3.1 was tuned on the private shelf, and from 0.3.0, the 16 public photos, including the 8 kept aside, guided the changes, so they now measure progress rather than what a new shelf would give. Before that, the 8 photos kept aside gave 104 of 129 titles with 0.2.0, against 98 with 0.1.0.
 
 How it was measured:
 
 - A title is found when at least three quarters of its letters are there, whatever the spaces ([`bench/score.mjs`](bench/score.mjs)). Every reader gives a list of texts and is scored by the same rule; the cloud models are asked for one entry per physical book, in one request per photo ([`bench/claude.mjs`](bench/claude.mjs), [`bench/codex.mjs`](bench/codex.mjs)).
-- None of these photos was used for training. They are not larger than 2576 px. Each version of shelfreader was run on the same original 16 photos and rule ([`bench/results/`](bench/results)); its time depends on the load of the machine. [`bench/shelves.json`](bench/shelves.json) says which photo is in which set; the answers of every reader are in [`bench/results/`](bench/results).
+- One of these photos, `books-on-a-shelf-2.jpg`, was used to train BiblioReader (see the correction above); the others were not. They are not larger than 2576 px. Each version of shelfreader was run on the same original 16 photos and rule ([`bench/results/`](bench/results)); its time depends on the load of the machine. [`bench/shelves.json`](bench/shelves.json) says which photo is in which set; the answers of every reader are in [`bench/results/`](bench/results).
 - Cost is the tokens of the photo and the question at list price ([`bench/price.mjs`](bench/price.mjs)), without batch or cache discounts. OpenAI prices are as reported by price trackers in December 2026. Claude models ran through the `claude` command and OpenAI models through the `codex` command, both at medium effort; the instructions these commands add are not counted. Time is what the service reports for Claude and the whole command for OpenAI, so OpenAI times include a second or so of start-up.
 - shelfreader, Grounding DINO and SAM ran on an Apple M1 Max. **Phones are slower**, and were not measured properly yet.
 - Claude Sonnet 4.5 was retired on 30 November 2026 and could not be run; Sonnet 5 stands in.
@@ -156,6 +163,7 @@ How it was measured:
 node bench/run.mjs -v                                  # all 32 photos, results/expanded/
 node bench/run.mjs set=extension -v                    # 16 additions only
 node bench/run.mjs set=original -v                     # historical comparison, tune + final
+node bench/spines.mjs -v                               # are the spines outlined?
 node bench/quality.mjs set=extension --french          # requires a local catalogue (bench/QUALITY.md)
 node bench/run.mjs --model claude-haiku-5-5 -v         # a Claude model, through the claude command: uses your own quota
 node bench/run.mjs --model gpt-6-luna -v               # an OpenAI model, through the codex command

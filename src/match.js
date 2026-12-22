@@ -208,7 +208,7 @@ export class Catalogue {
     const print = new Set(own.filter((l) => l.conf > -0.25).map((l) => l.text.replaceAll(' ', '')))
     const cost = new Map(), R = (s) => { let r = cost.get(s); if (!r) cost.set(s, (r = ls.map((l) => align(l, s)))); return r }
     const long = (l) => l.text.replace(/\bcollectif\b| /g, '').length, // "Collectif" stands for the author
-      read = Math.max(own.reduce((a, l) => a + long(l), 0), ...ls.slice(J).map(long)), out = []
+      read = Math.max(1, own.reduce((a, l) => a + (l.conf > -0.3 && imprint(l.text) ? 0 : long(l)), 0), ...ls.slice(J).map(long)), out = []
     for (const i of ids) {
       const w = this.work(i), t = fold(w.title), n = t.replaceAll(' ', '').length
       if (!n) continue
@@ -276,6 +276,16 @@ export class Catalogue {
     return out.sort((a, b) => b.s - a.s)
   }
 }
+
+// Publishers, collections and words about the edition. A line made of nothing else says nothing against a title.
+const IMPRINT = new Set(`edition editions editeur editeurs publisher publishers publishing publications press books book series collection
+bestselling bestseller bestsellers international new york times paperback hardcover illustrated revised texte integral inedit roman romans
+poche livre folio gallimard jeunesse hachette flammarion grasset fayard seuil points babel actes sud albin michel robert laffont julliard plon stock
+minuit pocket jailu denoel larousse bordas nathan casterman dargaud dupuis glenat delcourt rivages payot belin hatier magnard milan bayard
+penguin vintage picador harpercollins harper collins bantam doubleday knopf anchor macmillan faber bloomsbury routledge springer wiley pearson mcgraw hill
+oreilly addison wesley prentice hall oxford cambridge university harvard princeton yale mit norton scribner schuster simon random house taschen phaidon
+suhrkamp fischer rowohlt reclam insel hanser dtv planeta alianza anagrama mondadori einaudi feltrinelli adelphi de du le la les et and the of a`.split(/\s+/))
+export const imprint = (text) => { const ws = text.split(' '); return ws.every((w) => IMPRINT.has(w) || /^\d+(st|nd|rd|th|e|eme)?$/.test(w)) && ws.some((w) => w.length > 3 && IMPRINT.has(w)) }
 
 const LEFT = 0.3 // part of the print that a title alone may leave unexplained: "The Intelligent Enneagram" is not "Intelligent ?"
 // -> { book, sure } ; book is null when nothing fits well enough to be shown

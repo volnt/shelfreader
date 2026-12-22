@@ -1,6 +1,6 @@
 # Photo credits
 
-BiblioReader learnt from small strips of text cut out of 368 photos of Wikimedia Commons; 41 more were only used to test it. The 32 public benchmark photos in `bench/photos/` are listed first. The extension uses smaller Wikimedia Commons JPEGs. Each photo retains its own licence. Thank you to their authors.
+BiblioReader learnt from small strips of text cut out of 368 photos of Wikimedia Commons; 41 more were only used to test it. BiblioFinder learnt from 250 of the same 368 photos, and its settings were chosen on the 41. The 32 public benchmark photos in `bench/photos/` are listed first. The extension uses smaller Wikimedia Commons JPEGs. Each photo retains its own licence. Thank you to their authors.
 
 | Benchmark photo | Author | Licence |
 |---|---|---|

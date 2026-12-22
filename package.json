@@ -1,6 +1,6 @@
 {
   "name": "shelfreader",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Reads the books on a shelf from one photo, entirely on the device",
   "license": "Apache-2.0",
   "type": "module",

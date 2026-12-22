@@ -1,5 +1,8 @@
 // Finds book spines and their text lines in a photo. Images are { data: RGBA bytes, w, h }. Quads are [x0,y0, x1,y1, x2,y2, x3,y3].
-const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225], SHRINK = 0.25, TILE = 1184, OVER = 160
+const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225], SHRINK = 0.25, SPINE = 0.75, TILE = 1184, OVER = 160
+
+// Spine outlines are grown a little less than the shape of the map implies: they then fit the books more closely (measured on 41 training photos kept aside).
+const GROW = (t) => t * SPINE
 
 // Few tiles, just large enough: a photo makes four, one for each worker, so that none waits for a second round.
 const cut = (len) => {
@@ -294,17 +297,18 @@ function separate(m, spines, texts) {
 // Average along its length so that the gap survives even where they touch.
 function splitPair(m, q) {
   const [l, h] = size(q), [x, y] = centre(q)
-  if (l < 2 * h || h < 32) return []
+  const thick = h / (1 + SPINE)
+  if (l < 2 * h || thick < 16) return []
   const ux = (q[2] - q[0]) / l, uy = (q[3] - q[1]) / l
   const point = (u, v) => [x + ux * u - uy * v, y + uy * u + ux * v]
   // Undo the padding in quads(). Sample 41 offsets across the original
   // component. Require two sustained bands separated by a clear trough.
-  const length = l - h / 2, bands = []
+  const length = l - thick * SPINE, bands = []
   let start
   for (let i = 0; i <= 40; i++) {
     let sum = 0
     for (let j = 0; j < 48; j++) {
-      const [a, b] = point(length * ((j + 0.5) / 48 - 0.5), h * (i - 20) / 80)
+      const [a, b] = point(length * ((j + 0.5) / 48 - 0.5), thick * (i - 20) / 40)
       if (a >= 0 && b >= 0 && a < 2 * m.w && b < 2 * m.h) sum += m.maps[0][(b >> 1) * m.w + (a >> 1)]
     }
     if (sum / 48 >= 0.55) start ??= i
@@ -315,7 +319,7 @@ function splitPair(m, q) {
   }
   if (start != null && 41 - start >= 4) bands.push([start, 40])
   if (bands.length !== 2 || bands[1][0] - bands[0][1] < 4) return []
-  const offsets = bands.map(([a, b]) => h * (a + b - 40) / 160)
+  const offsets = bands.map(([a, b]) => thick * (a + b - 40) / 80)
   const half = (offsets[1] - offsets[0]) / 2, end = length / 2 + half
   return offsets.map((v) => [...point(-end, v - half), ...point(end, v - half), ...point(end, v + half), ...point(-end, v + half)])
 }
@@ -423,12 +427,45 @@ function covers(boxes, spines, texts, long) {
   return candidates.filter((a) => !candidates.some((b) => b !== a && a.lines.some((p) => b.lines.includes(p))))
 }
 
+// Lines of print. Two lines of large letters are often joined here and there, like a ladder: across it, the map then dips between two bands.
+export function print(m, dip = 0.85) {
+  return quads(m, m.maps[2], 0.4, 14, undefined, 0.5).flatMap((t) => rungs(m, t, dip)).filter((t) => Math.min(...size(t.q)) >= 5)
+}
+function rungs(m, t, dip) {
+  const [l, h] = size(t.q), [x, y] = centre(t.q), thick = h / 2, length = l - thick, n = Math.floor(thick / 2) // rows of the map
+  if (n < 6 || length < 1.2 * thick) return [t]
+  const ux = (t.q[2] - t.q[0]) / l, uy = (t.q[3] - t.q[1]) / l, rows = [], at = (i) => ((i + 0.5) / n - 0.5) * thick
+  for (let i = 0; i < n; i++) {
+    let sum = 0
+    for (let j = 0; j < 48; j++) {
+      const u = length * ((j + 0.5) / 48 - 0.5), v = at(i), a = Math.floor(x + ux * u - uy * v), b = Math.floor(y + uy * u + ux * v)
+      if (a >= 0 && b >= 0 && a < 2 * m.w && b < 2 * m.h) sum += m.maps[2][(b >> 1) * m.w + (a >> 1)]
+    }
+    rows.push(sum / 48)
+  }
+  let cut = -1, low = 1
+  for (let i = 2; i < n - 2; i++) {
+    const side = Math.min(Math.max(...rows.slice(0, i)), Math.max(...rows.slice(i + 1)))
+    if (side >= 0.5 && rows[i] / side < low) { low = rows[i] / side; cut = i }
+  }
+  if (low > dip) return [t]
+  const parts = [[0, cut], [cut + 1, n]].map(([a, b]) => {
+    const top = Math.max(...rows.slice(a, b))
+    while (rows[a] < top / 2) a++
+    while (rows[b - 1] < top / 2) b--
+    const w = (b - a) * thick / n, v = (at(a) + at(b - 1)) / 2, L = (length + w) / 2, q = []
+    for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) q.push(x + i * L * ux - (v + j * w) * uy, y + i * L * uy + (v + j * w) * ux)
+    return { ...t, q: order(q), w }
+  })
+  return parts.every((p) => p.w >= 0.18 * thick && length > 1.5 * p.w) ? parts.map(({ w, ...p }) => p) : [t]
+}
+
 // -> [{ q, lines: [quad], found, cover? }] for outlines with print and loose text.
 export async function find(run, img, tick, opt = {}) {
   const look = async (im, k, tick) => {
     const m = await heat(run, im, tick), up = (l) => l.map((x) => ({ ...x, q: x.q.map((v) => v * k) }))
-    const boxes = quads(m, m.maps[0], 0.5, 60)
-    const texts = quads(m, m.maps[2], 0.4, 14, undefined, opt.cut ?? 0.5).filter((t) => Math.min(...size(t.q)) >= 5)
+    const boxes = quads(m, m.maps[0], 0.5, 60, GROW)
+    const texts = print(m)
     const spines = separate(m, boxes.filter((s) => s.fill > 0.7), texts)
     return { boxes, texts: up(texts), spines: up(recover(m, spines, boxes.filter((s) => s.fill <= 0.7), texts)) }
   }

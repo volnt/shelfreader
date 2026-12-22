@@ -1,10 +1,46 @@
 # Public benchmark
 
-The [32 photos](photos/) have 582 scored book instances. The original 16 photos were used during development. The 16 in `set=extension` were selected and annotated after 0.4.0, before running that version on them. They come from [Wikimedia Commons](../CREDITS.md), with no matching source pages among the 409 photos used for OCR training or strip evaluation. Three new library photos come from the same library as two original photos. Scenes and languages are unevenly represented.
+The [32 photos](photos/) have 582 scored book instances. The original 16 photos were used during development. The 16 in `set=extension` were selected and annotated after 0.4.0, before running that version on them. They come from [Wikimedia Commons](../CREDITS.md), with no matching source pages among the 409 photos used for OCR training or strip evaluation. **One of the original 16 does have one:** `books-on-a-shelf-2.jpg` (73 books) is also training photo 0405, whose strips taught BiblioReader. An earlier version of this page missed it. BiblioFinder was never taught with it, nor with two photos of the same series by the same author. Three new library photos come from the same library as two original photos. Scenes and languages are unevenly represented.
 
-Run `node bench/run.mjs` for all 32 or add `set=extension` for the 16 additions. Full runs go in `bench/results/expanded/`. Use `node bench/chart.mjs --expanded` to compare them. The original chart and results remain separate. [Shelfreader 0.4.0 results](results/expanded/shelfreader-0.4.0.json) include one text-only run per photo.
+Run `node bench/run.mjs` for all 32 or add `set=extension` for the 16 additions. Full runs go in `bench/results/expanded/`: [0.6.0](results/expanded/shelfreader-0.6.0.json). Use `node bench/chart.mjs --expanded` to compare them. The original chart and results remain separate. [Shelfreader 0.4.0 results](results/expanded/shelfreader-0.4.0.json) include one text-only run per photo.
 
 The reference lists follow visible titles, with one entry per physical book. Some titles obscured by stickers could be checked against records such as [Eating & Designing](https://www.agricolajerez.com/es/product/eating-designing-grafica-en-restaurantes) and [The Illusion of Life II](https://libcat.canterbury.ac.nz/Record/1788796). Other checks included [C’était Broadway](https://www.cercle-enseignement.com/Ouvrages/Gallimard/Folio/C-etait-Broadway) and [Chamalo et sa baby-sitter](https://www.ricochet-jeunes.org/livres/chamalo-et-sa-baby-sitter). Some obscure titles, diacritics and partial credits may still need corrections. Authors are only used by the stricter catalogue check.
+
+## Spine outlines
+
+`node bench/spines.mjs` compares the outlines with [spines.json](spines.json): 449 spines of 30 of the public photos. Segment Anything 2.1 drew them from the lines of print, then every one was looked at (by a large model, not a person) and the wrong ones removed: two books in one, stickers, a window. The list is not complete, so an outline elsewhere is not counted as wrong. The same method made the training outlines, so its habits may favour 0.6.0. `found` is an overlap of at least half (IoU 0.5), `close` three quarters.
+
+| | Found | Close | Pieces of a spine |
+|---|---:|---:|---:|
+| 0.5.1 | 407 (90.6 %) | 265 (59.0 %) | 43 |
+| 0.6.0 | 420 (93.5 %) | 388 (86.4 %) | 21 |
+
+The settings and the network were chosen on 41 training photos kept aside, which are less tidy than the public ones. Their reference is what larger models see, not what a person typed. 19 of them have outlines (504 spines), 37 lines of print to outline, 30 lines sure enough to compare the letters.
+
+| 41 photos kept aside | 0.5.1 | 0.6.0 |
+|---|---:|---:|
+| Spines found | 58.1 % | 79.4 % |
+| Lines of print outlined | 60 % | 79 % |
+| Lines of print read (three quarters of the letters) | 608/737 | 676/737 |
+
+The final choice between three close candidates also looked at the public titles and the private shelves.
+
+## What 0.6.0 changes
+
+- A finder taught with real photos ([model card](../MODEL_CARD.md)).
+- Two lines of large letters joined like a ladder are parted.
+- Lines holding only a publisher, a collection or words about the edition no longer count against a title. The better finder reads more of them.
+
+Both versions with the 398,826 records plus the reference books of the photos, stricter matches, run on the same day:
+
+| | 0.5.1 | 0.6.0 |
+|---|---:|---:|
+| Original 16 | 346/361 | 336/361 |
+| 16 added later | 168/221 | 184/221 |
+| All 32 | 514/582 | 520/582 |
+| Confident and correct | 398 of 401 | 419 of 422 |
+
+**The original photos went down.** The rules around the previous network had been tuned on them. The private French shelves also lost a little: 33 to 32 works of 40, 48 to 46 spines detected. Both missing spines are books lying under another one. The three confident answers that differ from the lists are the same kind in both versions, for instance a volume number.
 
 ## Original shelf recognition experiment
 

@@ -28,7 +28,8 @@ for (const shelf of shelves) routes.set('/' + shelf.file, photo(shelf))
 const server = createServer((req, res) => {
   if (req.url === '/') return res.end('<!doctype html>')
   const path = routes.get(req.url)
-  if (!path) { res.writeHead(404); return res.end() }
+  if (req.url === '/favicon.ico') { res.writeHead(204); return res.end() }
+  if (!path) { console.error('Not found:', req.url); res.writeHead(404); return res.end() }
   res.setHeader('content-type', path.endsWith('.js') ? 'text/javascript' : path.endsWith('.jpg') ? 'image/jpeg' : 'application/octet-stream')
   res.end(readFileSync(path))
 })
