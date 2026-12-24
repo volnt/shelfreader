@@ -1,6 +1,6 @@
 // Are the spines outlined? node bench/spines.mjs [model=finder.onnx] [-v]
 // Compares the outlines of find() with bench/spines.json: spines of the public photos outlined by Segment Anything 2.1 and
-// checked by eye (see bench/QUALITY.md). Not every spine is listed there, so an outline elsewhere is not counted as wrong.
+// checked by eye (see bench/README.md). Not every spine is listed there, so an outline elsewhere is not counted as wrong.
 //   found: one outline shares at least half of its area with the spine (IoU 0.5). close: three quarters.
 //   pieces: other outlines lying mostly inside one spine of the list.
 import { readFileSync } from 'node:fs'
