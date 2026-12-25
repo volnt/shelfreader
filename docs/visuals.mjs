@@ -82,38 +82,32 @@ async function gallery(all) {
   await sharp(svg(W, H, g)).composite(layers).flatten({ background: NIGHT }).jpeg({ quality: 84, mozjpeg: true }).toFile(out('gallery.jpg'))
 }
 
-// 4. Price, speed and accuracy of each reader, from the saved answers. `node docs/visuals.mjs chart` draws only this one.
+// 4. shelfreader next to well-known models, the best figure of each column in blue. `node docs/visuals.mjs chart` draws only this one.
 function chart() {
-  const READERS = [['claude-opus-5-5-medium', 'Claude Opus 5.5'], ['gpt-6.1-terra-medium', 'GPT-6.1 Terra'], ['claude-sonnet-5-5-medium', 'Claude Sonnet 5.5'], ['claude-sonnet-5-medium', 'Claude Sonnet 5'], ['claude-haiku-5-5-medium', 'Claude Haiku 5.5'], ['shelfreader-0.6.0', 'shelfreader'], ['gpt-6-luna-medium', 'GPT-6 Luna'], ['open-shelves-gpt-6-luna', 'Open Shelves + GPT-6 Luna'], ['bookshelf-reader-api', 'Bookshelf-Reader + Tesseract']]
-  const shelves = TEST, n = shelves.reduce((a, s) => a + s.books.length, 0)
+  const READERS = [['shelfreader-0.6.0', 'shelfreader'], ['claude-opus-5-5-medium', 'Claude Opus 5.5'], ['gpt-6.1-terra-medium', 'GPT-6.1 Terra'], ['claude-sonnet-5-5-medium', 'Claude Sonnet 5.5'], ['claude-haiku-5-5-medium', 'Claude Haiku 5.5']]
+  const n = TEST.reduce((a, s) => a + s.books.length, 0)
   const rows = READERS.map(([id, name]) => {
     const r = JSON.parse(readFileSync(new URL(`../bench/results/${id}.json`, import.meta.url))), sum = (k) => r.reduce((a, x) => a + (x[k] || 0), 0)
-    if (r.length !== shelves.length || sum('books') !== n) throw Error('Another photo set in ' + id)
-    return { name, pc: 100 * sum('found') / n, cost: 1000 * sum('dollars') / r.length, s: sum('ms') / r.length / 1000, us: id.startsWith('shelfreader') }
-  }).sort((a, b) => b.pc - a.pc || b.us - a.us)
-  // Three panels of equal weight. On top of each: the figure of shelfreader and its rank, counted from the results.
-  const W = 820, L = 214, P = 190, G = 12, BAR = 112, R = 30, T = 118, H = T + rows.length * R + 8, us = rows.find((r) => r.us)
-  const PANELS = [
-    ['Price', 'for 1,000 photos', (r) => r.cost, (c) => !c ? 'free' : '$' + (c < 1 ? c.toFixed(2) : c < 10 ? c.toFixed(1) : Math.round(c)), 1],
-    ['Speed', 'per photo', (r) => r.s, (s) => s.toFixed(1) + ' s', 1],
-    ['Accuracy', 'titles read', (r) => r.pc, (p) => p.toFixed(0) + ' %', -1],
-  ].map(([name, unit, get, show, way]) => {
-    const better = rows.filter((r) => way * (get(r) - get(us)) < 0).length, tie = rows.some((r) => r !== us && get(r) === get(us))
-    return { name, unit, get, show, max: Math.max(...rows.map(get)), rank: (tie ? 'joint ' : '') + (['1st', '2nd', '3rd'][better] ?? better + 1 + 'th') }
+    if (r.length !== TEST.length || sum('books') !== n) throw Error('Another photo set in ' + id)
+    return { name, pc: 100 * sum('found') / n, cost: 1000 * sum('dollars') / r.length, s: sum('ms') / r.length / 1000 }
   })
-  const label = PANELS.map((p) => `${p.name}, ${p.unit}: shelfreader ${p.show(p.get(us))}, ${p.rank} of ${rows.length}. ` + rows.filter((r) => !r.us).map((r) => `${r.name} ${p.show(p.get(r))}`).join(', ')).join('. ')
-  for (const [mode, bg, ink, dim, blue, grey, card] of [['light', '#ffffff', '#191919', '#666666', '#257de0', '#c9ced6', '#eef5fd'], ['dark', '#0d1117', '#efefef', '#9c9c9c', '#338ced', '#4a515c', '#13233a']]) {
-    const t = (x, y, s, o = '') => `<text x="${x}" y="${y}" fill="${ink}" ${o}>${esc(s)}</text>`
-    let g = t(L - 14, 62, 'shelfreader', 'text-anchor="end" font-size="17" font-weight="700"') + t(L - 14, 82, `among ${rows.length} readers`, `text-anchor="end" font-size="12" style="fill:${dim}"`)
-    rows.forEach((r, i) => { g += t(L - 14, T + i * R + 15, r.name, `text-anchor="end" font-size="13" ${r.us ? 'font-weight="700"' : ''}`) })
-    PANELS.forEach((p, k) => {
-      const x = L + k * (P + G)
-      g += `<rect x="${x}" y="8" width="${P}" height="94" rx="8" fill="${card}"/>` + t(x + 12, 28, p.name, 'font-size="13" font-weight="600"') + t(x + P - 12, 28, p.unit, `text-anchor="end" font-size="12" style="fill:${dim}"`)
-      g += t(x + 12, 65, p.show(p.get(us)), 'font-size="30" font-weight="700"') + t(x + 12, 90, p.rank, 'font-size="14" font-weight="700"')
-      rows.forEach((r, i) => {
-        const y = T + i * R, w = BAR * p.get(r) / p.max, c = Math.min(4, w / 2)
-        if (w > 0) g += `<path d="M${x + 12} ${y + 2}h${(w - c).toFixed(1)}a${c} ${c} 0 0 1 ${c} ${c}v${16 - 2 * c}a${c} ${c} 0 0 1 -${c} ${c}h-${(w - c).toFixed(1)}z" fill="${r.us ? blue : grey}"/>`
-        g += t(x + 12 + (w > 0 ? w + 7 : 0), y + 15, p.show(p.get(r)), `font-size="13" ${r.us ? 'font-weight="700"' : ''}`)
+  const COLS = [
+    ['Price', '1,000 photos', (r) => r.cost, (c) => !c ? 'Free' : '$' + (c < 1 ? c.toFixed(2) : c < 10 ? c.toFixed(1) : Math.round(c)), Math.min],
+    ['Speed', 'a photo', (r) => r.s, (s) => s.toFixed(1) + ' s', Math.min],
+    ['Accuracy', 'titles read', (r) => r.pc, (p) => p.toFixed(0) + ' %', Math.max],
+  ].map(([name, unit, get, show, pick]) => ({ name, unit, get, show, best: pick(...rows.map(get)) }))
+  const W = 820, L = 238, C = (W - L - 8) / 3, T = 62, R = 46, H = T + rows.length * R + 8
+  const label = rows.map((r) => `${r.name}: ${COLS.map((c) => c.show(c.get(r)) + ' ' + c.unit).join(', ')}`).join('. ')
+  for (const [mode, bg, ink, dim, line, fill, on] of [['light', '#ffffff', '#191919', '#666666', '#e4e4e4', '#dcebfc', '#0c447c'], ['dark', '#0d1117', '#efefef', '#9c9c9c', '#2c323b', '#123a66', '#cfe4fb']]) {
+    const t = (x, y, s, o = '', c = ink) => `<text x="${x}" y="${y}" fill="${c}" ${o}>${esc(s)}</text>`, mid = (k) => L + C * k + C / 2
+    let g = COLS.map((c, k) => t(mid(k), 26, c.name, 'text-anchor="middle" font-size="16" font-weight="700"') + t(mid(k), 46, c.unit, 'text-anchor="middle" font-size="13"', dim)).join('')
+    rows.forEach((r, i) => {
+      const y = T + i * R, b = i ? '' : 'font-weight="700"'
+      g += `<path d="M8 ${y}H${W - 8}" stroke="${line}"/>` + t(18, y + 29, r.name, `font-size="17" ${b}`)
+      COLS.forEach((c, k) => {
+        const best = c.get(r) === c.best
+        if (best) g += `<rect x="${L + C * k + 5}" y="${y + 5}" width="${C - 10}" height="${R - 10}" rx="6" fill="${fill}"/>`
+        g += t(mid(k), y + 29, c.show(c.get(r)), `text-anchor="middle" font-size="17" ${best || !i ? 'font-weight="700"' : ''}`, best ? on : ink)
       })
     })
     writeFileSync(out(`compare-${mode}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif" style="font-variant-numeric:tabular-nums" role="img" aria-label="${esc(label)}"><rect width="${W}" height="${H}" rx="8" fill="${bg}"/>${g}</svg>\n`)
