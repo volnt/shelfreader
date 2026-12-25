@@ -1,12 +1,12 @@
-// Where is each book lost? The three steps of shelfreader, each compared with what larger open models do on the same photo.
-// node bench/stages.mjs [set=tune|final|all] [only=<part of a file name>] [-v] [draw: a picture of each lost book in bench/out/miss]
+// Where is each book lost? For tuning, so on the training shelves only. The three steps of shelfreader, each compared with what larger open models do on the same photo.
+// node bench/stages.mjs [only=<part of a file name>] [-v] [draw: a picture of each lost book in bench/out/miss]
 //  1. spines: the finder outlines spines and their lines of text. Checked by reading the lines found by PP-OCRv6 medium det with our own reader.
 //  2. reading: our reader on our lines. Checked with PP-OCRv6 medium rec on the lines of PP-OCRv6 medium det.
 //  3. catalogue: from the letters read to a book. Checked with a catalogue that knows every book of the shelf, and with the real one alone.
 import { existsSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
-import { SHELVES, photo, part } from './score.mjs'
+import { TRAIN, photo, part } from './score.mjs'
 import { models, read, pixels } from './node.mjs'
 import { recognise } from '../src/read.js'
 import { size } from '../src/find.js'
@@ -50,7 +50,7 @@ async function draw(s, b, step, r, where) {
 const total = Object.fromEntries(STEPS.map((k) => [k, 0]))
 let books = 0, inReal = 0, namedReal = 0
 console.log('photo'.padEnd(28), STEPS.map((k) => k.padStart(9)).join(''), '  real catalogue: has / named')
-for (const s of SHELVES.filter((s) => (!opt.only || s.file.includes(opt.only)) && ((opt.set || 'all') === 'all' || s.set === opt.set))) {
+for (const s of TRAIN.filter((s) => !opt.only || s.file.includes(opt.only))) {
   const r = await read(photo(s), all), mine = r.map((g) => g.text || ''), named = r.flatMap((g) => [g.book, g.also?.book].filter(Boolean).map((b) => b.title))
   const ours = await lines(photo(s), models), big = await lines(photo(s), theirs), byReal = real ? (await read(photo(s), real)).flatMap((g) => [g.book, g.also?.book].filter(Boolean).map((b) => b.title)) : []
   const long = mine.filter((t) => t.replaceAll(' ', '').length > 3), fits = (t, texts) => texts.some((x) => part(t, x) >= 0.75), count = Object.fromEntries(STEPS.map((k) => [k, []]))

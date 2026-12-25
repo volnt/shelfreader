@@ -1,0 +1,2678 @@
+[
+ {
+  "file": "books-on-a-shelf-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Books_on_a_shelf_2.jpg",
+  "author": "MarkBuckawicki",
+  "licence": "CC0",
+  "note": "1920 px wide, two rows of a bookshop",
+  "books": [
+   {
+    "title": "Ultimate Guide to Google AdWords",
+    "author": "Marshall, Todd"
+   },
+   {
+    "title": "The New eBay",
+    "author": "Alexander"
+   },
+   {
+    "title": "Node.js the Right Way",
+    "author": "Wilson"
+   },
+   {
+    "title": "Blogging to Drive Business",
+    "author": "Butow, Bollwitt"
+   },
+   {
+    "title": "Likeable Social Media",
+    "author": "Kerpen"
+   },
+   {
+    "title": "The Zen of Social Media Marketing",
+    "author": "Shama Kabani"
+   },
+   {
+    "title": "Influence Marketing",
+    "author": "Brown, Fiorella"
+   },
+   {
+    "title": "How to Measure Social Media",
+    "author": "Kelly"
+   },
+   {
+    "title": "Social Media Engagement for Dummies",
+    "author": "Sherman, Elliott Smith"
+   },
+   {
+    "title": "Social Media Commerce for Dummies",
+    "author": "Collier"
+   },
+   {
+    "title": "Learn Twitter in 10 Minutes",
+    "author": "Lynn C Schreiber"
+   },
+   {
+    "title": "Facebook Marketing for Dummies",
+    "author": "Haydon"
+   },
+   {
+    "title": "You Should Test That!",
+    "author": "Goward"
+   },
+   {
+    "title": "Jump Start Responsive Web Design",
+    "author": "Sharkie, Fisher"
+   },
+   {
+    "title": "Can't Buy Me Like",
+    "author": "Bob Garfield, Doug Levy"
+   },
+   {
+    "title": "The Smarter Startup",
+    "author": "Cabage, Zhang"
+   },
+   {
+    "title": "Content Rules",
+    "author": ""
+   },
+   {
+    "title": "Ambigrams Revealed",
+    "author": "Prokhorov"
+   },
+   {
+    "title": "WordPress on Demand",
+    "author": ""
+   },
+   {
+    "title": "Drupal for Designers",
+    "author": "Nordin"
+   },
+   {
+    "title": "Web Words That Work",
+    "author": "Miller"
+   },
+   {
+    "title": "Web Words That Work",
+    "author": "Miller"
+   },
+   {
+    "title": "Building Touch Interfaces with HTML5",
+    "author": "Woods"
+   },
+   {
+    "title": "Microinteractions",
+    "author": "Saffer"
+   },
+   {
+    "title": "UX for Lean Startups",
+    "author": "Klein"
+   },
+   {
+    "title": "Product Design for the Web",
+    "author": "Randy J. Hunt"
+   },
+   {
+    "title": "Blog Inc.",
+    "author": "Joy Deangdeelert Cho"
+   },
+   {
+    "title": "Don't Make Me Think! Revisited",
+    "author": "Steve Krug"
+   },
+   {
+    "title": "Don't Make Me Think! Revisited",
+    "author": "Steve Krug"
+   },
+   {
+    "title": "Responsive Design with WordPress",
+    "author": "Casabona"
+   },
+   {
+    "title": "WordPress Visual QuickStart Guide",
+    "author": "Beck"
+   },
+   {
+    "title": "WordPress: The Missing Manual",
+    "author": "MacDonald"
+   },
+   {
+    "title": "Edge Animate on Demand",
+    "author": ""
+   },
+   {
+    "title": "Starting an Online Business for Dummies",
+    "author": "Holden"
+   },
+   {
+    "title": "Typography Sketchbooks",
+    "author": "Heller, Talarico"
+   },
+   {
+    "title": "Drupal 7 Explained",
+    "author": "Burge"
+   },
+   {
+    "title": "The Web Designer's Idea Book",
+    "author": "McNeil"
+   },
+   {
+    "title": "Thou Shall Not Use Comic Sans",
+    "author": "Sean Adams, Peter Dawson, John Foster, Tony Seddon"
+   },
+   {
+    "title": "Stylin' with CSS",
+    "author": "Wyke-Smith"
+   },
+   {
+    "title": "Designing Web & Mobile Graphics",
+    "author": "Schmitt"
+   },
+   {
+    "title": "Facebook for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Skype for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Mobile Web Designer's Idea Book",
+    "author": ""
+   },
+   {
+    "title": "Networking for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Writing for the Web",
+    "author": ""
+   },
+   {
+    "title": "Talking Back to Facebook",
+    "author": "James P. Steyer"
+   },
+   {
+    "title": "Talking Back to Facebook",
+    "author": "James P. Steyer"
+   },
+   {
+    "title": "Open Access",
+    "author": "Suber"
+   },
+   {
+    "title": "Who Owns the Future?",
+    "author": "Jaron Lanier"
+   },
+   {
+    "title": "Easy Facebook",
+    "author": "Miller"
+   },
+   {
+    "title": "Raising Digital Families for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Internet and E-mail for Seniors with Windows 8",
+    "author": "Studio Visual Steps"
+   },
+   {
+    "title": "Sams Teach Yourself Vine in 10 Minutes",
+    "author": ""
+   },
+   {
+    "title": "C++ Primer",
+    "author": "Lippman, Lajoie, Moo"
+   },
+   {
+    "title": "My Windows 8.1 Computer for Seniors",
+    "author": "Miller"
+   },
+   {
+    "title": "Hybrid Cloud for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Cloud Computing in Easy Steps",
+    "author": ""
+   },
+   {
+    "title": "Internet for Seniors in Easy Steps",
+    "author": ""
+   },
+   {
+    "title": "Teach Yourself Visually Facebook",
+    "author": "Harvell"
+   },
+   {
+    "title": "eBay for Dummies",
+    "author": "Collier"
+   },
+   {
+    "title": "eBay Business All-in-One for Dummies",
+    "author": "Collier"
+   },
+   {
+    "title": "eBay Business All-in-One for Dummies",
+    "author": "Collier"
+   },
+   {
+    "title": "The Complete Idiot's Guide to Microsoft Windows 8",
+    "author": ""
+   },
+   {
+    "title": "HTML & CSS",
+    "author": "Jon Duckett"
+   },
+   {
+    "title": "Search Engine Optimization for Dummies",
+    "author": "Kent"
+   },
+   {
+    "title": "Google Semantic Search",
+    "author": "Amerland"
+   },
+   {
+    "title": "Microsoft Word 2013 QuickSteps",
+    "author": ""
+   },
+   {
+    "title": "WordPress for Dummies",
+    "author": ""
+   },
+   {
+    "title": "Writing for the Web",
+    "author": "Felder"
+   },
+   {
+    "title": "SEO Made Easy",
+    "author": "Bailyn"
+   },
+   {
+    "title": "Inbound Marketing and SEO",
+    "author": "Fishkin, Høgenhaven"
+   },
+   {
+    "title": "SEO for 2013",
+    "author": "Odom, Habermann"
+   },
+   {
+    "title": "Carry On",
+    "author": "Schneier"
+   }
+  ],
+  "set": "tune"
+ },
+ {
+  "file": "programming.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Programming_language_textbooks.jpg",
+  "author": "K.lee",
+  "licence": "Public domain",
+  "note": "One row, close and sharp",
+  "books": [
+   {
+    "title": "The π-calculus: A Theory of Mobile Processes",
+    "author": "Sangiorgi, Walker"
+   },
+   {
+    "title": "Squeak: Open Personal Computing and Multimedia",
+    "author": "Guzdial, Rose"
+   },
+   {
+    "title": "The Scheme Programming Language",
+    "author": "Dybvig"
+   },
+   {
+    "title": "Systems Programming with Modula-3",
+    "author": "Nelson"
+   },
+   {
+    "title": "Learning Python",
+    "author": "Lutz, Ascher"
+   },
+   {
+    "title": "Programming Perl",
+    "author": "Wall, Christiansen, Orwant"
+   },
+   {
+    "title": "Miranda: The Craft of Functional Programming",
+    "author": "Thompson"
+   },
+   {
+    "title": "Elements of ML Programming",
+    "author": "Ullman"
+   },
+   {
+    "title": "The Little MLer",
+    "author": "Felleisen, Friedman"
+   },
+   {
+    "title": "The Java Programming Language",
+    "author": "Arnold, Gosling"
+   },
+   {
+    "title": "The Dylan Reference Manual",
+    "author": "Shalit"
+   },
+   {
+    "title": "The C++ Programming Language",
+    "author": "Stroustrup"
+   },
+   {
+    "title": "The C Programming Language",
+    "author": "Kernighan, Ritchie"
+   },
+   {
+    "title": "Software Construction and Data Structures with Ada 95",
+    "author": "Feldman"
+   }
+  ],
+  "set": "tune"
+ },
+ {
+  "file": "kitchen.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bookshelf_(49790583186).jpg",
+  "author": "Ajay Suresh",
+  "licence": "CC BY 2.0",
+  "note": "Home shelf, several languages and print directions. Made smaller",
+  "books": [
+   {
+    "title": "The Flavor Matrix",
+    "author": "Briscione"
+   },
+   {
+    "title": "We're Pregnant!",
+    "author": "Kulp"
+   },
+   {
+    "title": "Be Prepared",
+    "author": "Gary Greenberg, Jeannie Hayden"
+   },
+   {
+    "title": "A Little Tea Book",
+    "author": "Sebastian Beckwith"
+   },
+   {
+    "title": "The Everything Store",
+    "author": "Brad Stone"
+   },
+   {
+    "title": "Web Analytics 2.0",
+    "author": "Kaushik"
+   },
+   {
+    "title": "The America's Test Kitchen Cooking School Cookbook",
+    "author": ""
+   },
+   {
+    "title": "The Food Lab",
+    "author": "J. Kenji López-Alt"
+   },
+   {
+    "title": "The Authoritative Calvin and Hobbes",
+    "author": "Watterson"
+   },
+   {
+    "title": "The Essential Calvin and Hobbes",
+    "author": "Watterson"
+   },
+   {
+    "title": "The Indispensable Calvin and Hobbes",
+    "author": "Watterson"
+   },
+   {
+    "title": "Bigger Leaner Stronger",
+    "author": "Michael Matthews"
+   },
+   {
+    "title": "The Happiness Project",
+    "author": "Gretchen Rubin"
+   },
+   {
+    "title": "The DevOps Handbook",
+    "author": "Gene Kim, Jez Humble, Patrick Debois, John Willis"
+   },
+   {
+    "title": "The Men's Health Big Book of Food & Nutrition",
+    "author": ""
+   },
+   {
+    "title": "Strength Training Anatomy",
+    "author": "Delavier"
+   },
+   {
+    "title": "The Life-Changing Magic of Tidying Up",
+    "author": "Kondo"
+   },
+   {
+    "title": "Quantum Computing for Babies",
+    "author": "Ferrie, whurley"
+   },
+   {
+    "title": "Catching Fire",
+    "author": "Collins"
+   },
+   {
+    "title": "Mockingjay",
+    "author": "Collins"
+   },
+   {
+    "title": "The Hunger Games",
+    "author": "Collins"
+   },
+   {
+    "title": "Pocket Old Irish Stories",
+    "author": ""
+   },
+   {
+    "title": "Le Petit Prince",
+    "author": "Antoine de Saint-Exupéry"
+   },
+   {
+    "title": "Piet en de Piraten",
+    "author": "Tjibbe Veldkamp, Wouter Tulp"
+   },
+   {
+    "title": "Goodnight, Goodnight, Construction Site",
+    "author": "Rinker, Lichtenheld"
+   },
+   {
+    "title": "Le jardin du temps",
+    "author": "Song Ji-Hye"
+   },
+   {
+    "title": "La última avellana",
+    "author": "Susanna Isern, Mariana Ruiz Johnson"
+   },
+   {
+    "title": "She Persisted",
+    "author": "Chelsea Clinton, Alexandra Boiger"
+   }
+  ],
+  "optional": [
+   "The collection April 2019",
+   "NOMOS Glashütte",
+   "ぐりとぐら",
+   "なかがわ"
+  ],
+  "set": "tune"
+ },
+ {
+  "file": "piles.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bookshelf@work_(4239651).jpg",
+  "author": "Steve Jurvetson",
+  "licence": "CC BY 2.0",
+  "note": "Books lying in piles and leaning, flash",
+  "books": [
+   {
+    "title": "The Future of Life",
+    "author": ""
+   },
+   {
+    "title": "Accelerating Change Conference 2003",
+    "author": ""
+   },
+   {
+    "title": "The World Technology Summit 2004",
+    "author": ""
+   },
+   {
+    "title": "Robo sapiens",
+    "author": "Menzel, D'Aluisio"
+   },
+   {
+    "title": "Linked",
+    "author": "Barabási"
+   },
+   {
+    "title": "Smart Mobs",
+    "author": "Rheingold"
+   },
+   {
+    "title": "Code and Other Laws of Cyberspace",
+    "author": "Lessig"
+   },
+   {
+    "title": "As the Future Catches You",
+    "author": "Juan Enriquez"
+   },
+   {
+    "title": "Genetic Programming IV",
+    "author": "Koza, Keane, Streeter, Mydlowec, Yu, Lanza"
+   },
+   {
+    "title": "Sync",
+    "author": "Steven Strogatz"
+   },
+   {
+    "title": "Ultimate Zero and One",
+    "author": "Williams, Clearwater"
+   },
+   {
+    "title": "Mind Wide Open",
+    "author": "Steven Johnson"
+   },
+   {
+    "title": "On Intelligence",
+    "author": "Jeff Hawkins"
+   },
+   {
+    "title": "DNA",
+    "author": "James D. Watson"
+   },
+   {
+    "title": "Hard Drive",
+    "author": ""
+   },
+   {
+    "title": "A New Kind of Science",
+    "author": "Wolfram"
+   },
+   {
+    "title": "Darwin's Dangerous Idea",
+    "author": "Daniel C. Dennett"
+   },
+   {
+    "title": "Prey",
+    "author": "Michael Crichton"
+   },
+   {
+    "title": "Designing the Molecular World",
+    "author": "Ball"
+   },
+   {
+    "title": "Out of Control",
+    "author": "Kelly"
+   },
+   {
+    "title": "Gödel, Escher, Bach",
+    "author": "Douglas R. Hofstadter"
+   },
+   {
+    "title": "Biohazard",
+    "author": "Ken Alibek"
+   },
+   {
+    "title": "The Nudist on the Late Shift",
+    "author": "Po Bronson"
+   },
+   {
+    "title": "Breakfast at Buck's",
+    "author": "MacNiven"
+   },
+   {
+    "title": "The Age of Spiritual Machines",
+    "author": "Ray Kurzweil"
+   },
+   {
+    "title": "Guns, Germs, and Steel",
+    "author": "Jared Diamond"
+   },
+   {
+    "title": "Nature via Nurture",
+    "author": "Matt Ridley"
+   },
+   {
+    "title": "Biocosm",
+    "author": "James N. Gardner"
+   },
+   {
+    "title": "The Scientist in the Crib",
+    "author": "Alison Gopnik, Andrew N. Meltzoff, Patricia K. Kuhl"
+   },
+   {
+    "title": "Release 2.0",
+    "author": "Esther Dyson"
+   },
+   {
+    "title": "The Diamond Age",
+    "author": "Neal Stephenson"
+   },
+   {
+    "title": "The Selfish Gene",
+    "author": "Richard Dawkins"
+   },
+   {
+    "title": "The Red Queen",
+    "author": "Matt Ridley"
+   },
+   {
+    "title": "Nanofuture",
+    "author": "J. Storrs Hall"
+   },
+   {
+    "title": "The Blind Watchmaker",
+    "author": "Dawkins"
+   },
+   {
+    "title": "The Future of Ideas",
+    "author": "Lawrence Lessig"
+   },
+   {
+    "title": "The Fabric of Reality",
+    "author": "David Deutsch"
+   },
+   {
+    "title": "Complexity",
+    "author": "M. Mitchell Waldrop"
+   },
+   {
+    "title": "Emergence",
+    "author": "Holland"
+   },
+   {
+    "title": "A Shortcut Through Time",
+    "author": "George Johnson"
+   },
+   {
+    "title": "The Wisdom of Crowds",
+    "author": "James Surowiecki"
+   },
+   {
+    "title": "The New Humanists",
+    "author": "John Brockman"
+   },
+   {
+    "title": "Redesigning Humans",
+    "author": "Stock"
+   },
+   {
+    "title": "Free Culture",
+    "author": "Lawrence Lessig"
+   },
+   {
+    "title": "QED",
+    "author": "Feynman"
+   }
+  ],
+  "set": "tune"
+ },
+ {
+  "file": "dictionaries.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dictionaries_on_a_bookcase.jpg",
+  "author": "Hippietrail",
+  "licence": "Public domain",
+  "note": "Yellow light, blurred in places, many languages",
+  "books": [
+   {
+    "title": "Collins German Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Collins Spanish Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Larousse Diccionario Español/Inglés English/Spanish",
+    "author": ""
+   },
+   {
+    "title": "The Compact Oxford English Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Webster's Third New International Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Eastern Europe Phrasebook",
+    "author": ""
+   },
+   {
+    "title": "India Phrasebook",
+    "author": ""
+   },
+   {
+    "title": "Diccionario Amuzgo-Español",
+    "author": "Tapia García"
+   },
+   {
+    "title": "The Concise Oxford English-Arabic Dictionary",
+    "author": ""
+   },
+   {
+    "title": "ABC Chinese-English Dictionary",
+    "author": "DeFrancis"
+   },
+   {
+    "title": "Chinese: An Essential Grammar",
+    "author": "Yip Po-Ching, Don Rimmington"
+   },
+   {
+    "title": "Hrvatsko-engleski-hrvatski",
+    "author": ""
+   },
+   {
+    "title": "Czech-English English-Czech",
+    "author": "Trnka"
+   },
+   {
+    "title": "Estonian-English English-Estonian Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Le Robert & Collins Compact",
+    "author": ""
+   },
+   {
+    "title": "Conversemos en garífuna",
+    "author": "Salvador Suazo"
+   },
+   {
+    "title": "Collins German Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Alemán",
+    "author": ""
+   },
+   {
+    "title": "Gramática de la lengua guatusa",
+    "author": "Adolfo Constenla Umaña"
+   },
+   {
+    "title": "The New Bantam-Megiddo Hebrew & English Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Hindi",
+    "author": ""
+   }
+  ],
+  "optional": [
+   "Pocket Hindi-English Dictionary",
+   "Diccionario de la lengua española Real Academia",
+   "Georgian English",
+   "Svensk engelsk",
+   "Lonely Planet"
+  ],
+  "set": "tune"
+ },
+ {
+  "file": "witchcraft-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pile_of_books_about_Wicca_2.JPG",
+  "author": "HelenOnline",
+  "licence": "CC BY-SA 3.0",
+  "note": "One pile on a table",
+  "set": "tune",
+  "books": [
+   {
+    "title": "Witchcraft for Tomorrow",
+    "author": "Doreen Valiente"
+   },
+   {
+    "title": "An ABC of Witchcraft",
+    "author": "Doreen Valiente"
+   },
+   {
+    "title": "Wicca",
+    "author": "Vivianne Crowley"
+   },
+   {
+    "title": "People of the Earth",
+    "author": "Ellen Evert Hopman, Lawrence Bond"
+   },
+   {
+    "title": "The Spiral Dance",
+    "author": "Starhawk"
+   },
+   {
+    "title": "Wicca: A Guide for the Solitary Practitioner",
+    "author": "Cunningham"
+   },
+   {
+    "title": "Sabbats",
+    "author": "McCoy"
+   },
+   {
+    "title": "Ancient Ways",
+    "author": "Campanelli"
+   },
+   {
+    "title": "Wheel of the Year",
+    "author": "Campanelli"
+   },
+   {
+    "title": "The Encyclopedia of Witches, Witchcraft & Wicca",
+    "author": "Guiley"
+   }
+  ]
+ },
+ {
+  "file": "design-library.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_08_English_April-2012.JPG",
+  "author": "Sasa 38300",
+  "licence": "CC BY-SA 3.0",
+  "note": "Library shelf, close, call number labels over the titles",
+  "set": "tune",
+  "books": [
+   {
+    "title": "Impressive: Printmaking, Letterpress & Graphic Design"
+   },
+   {
+    "title": "Illustrator Illustrated No. 1"
+   },
+   {
+    "title": "Illustrator Illustrated 2"
+   },
+   {
+    "title": "Art Directors' Index to Illustration, Graphics & Design"
+   },
+   {
+    "title": "Sustainable Graphic Design",
+    "author": "Jedlička"
+   },
+   {
+    "title": "Sticky Graphics",
+    "author": "Carolyn Knight"
+   },
+   {
+    "title": "Design Basics Index",
+    "author": "Krause"
+   },
+   {
+    "title": "Graphic Design Solutions"
+   },
+   {
+    "title": "Design Anarchy"
+   },
+   {
+    "title": "Lemon Poppy Seed"
+   },
+   {
+    "title": "The Thames and Hudson Encyclopaedia of Graphic Design + Designers"
+   },
+   {
+    "title": "Looking Closer"
+   },
+   {
+    "title": "Looking Closer 2"
+   },
+   {
+    "title": "Looking Closer 3"
+   },
+   {
+    "title": "Looking Closer Four"
+   },
+   {
+    "title": "Looking Closer Five"
+   },
+   {
+    "title": "Graphic Design: The New Basics",
+    "author": "Lupton, Phillips"
+   }
+  ],
+  "optional": [
+   "It's a Matter of Illustration",
+   "Japan-ness in Architecture",
+   "Graphic Designers"
+  ]
+ },
+ {
+  "file": "esperanto-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cundoki.jpg",
+  "author": "Alifono",
+  "licence": "CC BY-SA 4.0",
+  "note": "One tall pile, several languages",
+  "set": "tune",
+  "books": [
+   {
+    "title": "Ni devas vivi"
+   },
+   {
+    "title": "We Europeans",
+    "author": "Richard Hill"
+   },
+   {
+    "title": "Linguanomics",
+    "author": "Gabrielle Hogan-Brun"
+   },
+   {
+    "title": "Bonvenon en nia mondo",
+    "author": "Bent Jensenius"
+   },
+   {
+    "title": "Een wereldtaal",
+    "author": "Marc van Oostendorp"
+   },
+   {
+    "title": "Linguistic Imperialism Continued",
+    "author": "Robert Phillipson"
+   },
+   {
+    "title": "Lingva arto"
+   },
+   {
+    "title": "Promenante tra la lingvoj",
+    "author": "André Cherpillod"
+   },
+   {
+    "title": "Le défi des langues",
+    "author": "Claude Piron"
+   },
+   {
+    "title": "Dangerous Language: Esperanto under Hitler and Stalin",
+    "author": "Ulrich Lins"
+   },
+   {
+    "title": "L'homme qui a défié Babel",
+    "author": "René Centassi, Henri Masson"
+   },
+   {
+    "title": "Languages in a Globalising World",
+    "author": "Maurais, Morris"
+   },
+   {
+    "title": "Towards an Ecology of World Languages",
+    "author": "Calvet"
+   },
+   {
+    "title": "Every Word is a Bird We Teach to Sing",
+    "author": "Daniel Tammet"
+   },
+   {
+    "title": "We are the Romani People",
+    "author": "Ian Hancock"
+   },
+   {
+    "title": "Monumente pri Esperanto",
+    "author": "Hugo Röllinger"
+   },
+   {
+    "title": "Esperanto",
+    "author": "I. F. Bociort"
+   },
+   {
+    "title": "Esperanto 1887-2012"
+   },
+   {
+    "title": "Linguistic Justice for Europe & for the World",
+    "author": "Van Parijs"
+   },
+   {
+    "title": "Nia diligenta kolegaro"
+   },
+   {
+    "title": "Historio de la esperanta literaturo",
+    "author": "Minnaja, Silfer"
+   },
+   {
+    "title": "La arto labori kune"
+   },
+   {
+    "title": "Debout dans Babel"
+   },
+   {
+    "title": "Bonan tagon! Mia nomo estas Parzival'"
+   }
+  ]
+ },
+ {
+  "file": "french-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bibliography_-_GooDiff_or_how_free_software_could_help_us_from_the_legal_gray_goo%3F_(4137514619).jpg",
+  "author": "Alexandre Dulaunoy from Les Bulles, Chiny, Belgium",
+  "licence": "CC BY-SA 2.0",
+  "note": "French books in a pile, very close",
+  "set": "final",
+  "books": [
+   {
+    "title": "Le bluff technologique",
+    "author": "Jacques Ellul"
+   },
+   {
+    "title": "Le manifeste de 1971, L'avenir de la société industrielle",
+    "author": "Theodore Kaczynski"
+   },
+   {
+    "title": "L'immatériel",
+    "author": "André Gorz"
+   },
+   {
+    "title": "Œuvres complètes Volume 1",
+    "author": "Ivan Illich"
+   },
+   {
+    "title": "Free Software, Free Society",
+    "author": "Richard M. Stallman"
+   },
+   {
+    "title": "Modulations",
+    "author": "Peter Shapiro"
+   }
+  ]
+ },
+ {
+  "file": "boite-a-livres.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_%C3%A0_livres,_chemin_des_Grandes_Terres_(Neyron).jpg",
+  "author": "Benoît Prieur",
+  "licence": "CC0",
+  "note": "French street library, words printed across the spines",
+  "set": "final",
+  "books": [
+   {
+    "title": "L'amant de Lady Chatterley",
+    "author": "D.H. Lawrence"
+   },
+   {
+    "title": "La vie quotidienne au temps des pharaons, La vie de Van Gogh, La fin du monde",
+    "author": "Fersen"
+   },
+   {
+    "title": "Faux jour, Le vivier, Le mort saisit le vif, La tête sur les épaules",
+    "author": "Henri Troyat"
+   },
+   {
+    "title": "Un sac de billes",
+    "author": "Joseph Joffo"
+   },
+   {
+    "title": "La dentellière d'Alençon",
+    "author": "Janine Montupet"
+   },
+   {
+    "title": "Portrait d'un artiste",
+    "author": "Alain Duhamel"
+   },
+   {
+    "title": "L'œil du lapin",
+    "author": "Cavanna"
+   },
+   {
+    "title": "La cendre et le feu",
+    "author": "Simone Pesquiès-Courbier"
+   },
+   {
+    "title": "L'herbe d'or",
+    "author": "Pierre Jakez Hélias"
+   },
+   {
+    "title": "L'abbé Pierre",
+    "author": "Bernard Chevallier"
+   },
+   {
+    "title": "Merci pour ce moment",
+    "author": "Valérie Trierweiler"
+   },
+   {
+    "title": "N'ayez pas peur",
+    "author": "André Frossard"
+   }
+  ],
+  "optional": [
+   "Si vous aimez lire servez vous",
+   "Merci de ne pas rapporter",
+   "Christian Zuber"
+  ]
+ },
+ {
+  "file": "autism-french-english.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Books_about_autism_-_french_and_english.jpg",
+  "author": "Tsaag Valren",
+  "licence": "CC BY 4.0",
+  "note": "Home shelf, French and English, seen from below",
+  "set": "final",
+  "books": [
+   {
+    "title": "Si l'autisme n'est pas une maladie, qu'est-ce ?",
+    "author": "Laurent Mottron"
+   },
+   {
+    "title": "Guide de survie de la personne autiste",
+    "author": "Jean-Philippe Piat"
+   },
+   {
+    "title": "Comprendre l'autisme pour les nuls"
+   },
+   {
+    "title": "Enquête aux Archives Freud",
+    "author": "Jeffrey Masson"
+   },
+   {
+    "title": "Autisme : j'accuse !",
+    "author": "Hugo Horiot"
+   },
+   {
+    "title": "NeuroTribes",
+    "author": "Steve Silberman"
+   },
+   {
+    "title": "The Pattern Seekers",
+    "author": "Simon Baron-Cohen"
+   },
+   {
+    "title": "Des gènes, des synapses, des autismes",
+    "author": "Thomas Bourgeron"
+   },
+   {
+    "title": "Autisme : Les Écrits Fondateurs d'Hans Asperger",
+    "author": "Rebecchi Kevin"
+   },
+   {
+    "title": "The Autism Matrix",
+    "author": "Eyal"
+   },
+   {
+    "title": "Les enfants d'Asperger",
+    "author": "Edith Sheffer"
+   },
+   {
+    "title": "Le bizarre incident du chien pendant la nuit",
+    "author": "Mark Haddon"
+   },
+   {
+    "title": "Éloge du voyage à l'usage des autistes et de ceux qui ne le sont pas assez",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Je suis à l'est !",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Je suis né un jour bleu",
+    "author": "Daniel Tammet"
+   },
+   {
+    "title": "Si on me touche, je n'existe plus",
+    "author": "Donna Williams"
+   },
+   {
+    "title": "Sais-tu pourquoi je saute ?",
+    "author": "Naoki Higashida"
+   },
+   {
+    "title": "De l'amour en Autistan",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Voyages en Autistan 2",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Voyages en Autistan",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Ils sont parmi nous",
+    "author": "Josef Schovanec"
+   },
+   {
+    "title": "Nos intelligences multiples",
+    "author": "Josef Schovanec"
+   }
+  ]
+ },
+ {
+  "file": "adoption-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Selected_Adoption_Titles.jpg",
+  "author": "Severance74",
+  "licence": "CC0",
+  "note": "One tall pile, close and sharp",
+  "set": "final",
+  "books": [
+   {
+    "title": "Surviving the White Gaze",
+    "author": "Rebecca Carroll"
+   },
+   {
+    "title": "Adoptionland: From Orphans to Activists"
+   },
+   {
+    "title": "Whatever Next?",
+    "author": "Josephine Jay, Adaline Bara, Hannah Feben-Smith"
+   },
+   {
+    "title": "Genetic Stigma in Law and Literature",
+    "author": "Alice Diver"
+   },
+   {
+    "title": "I Would Meet You Anywhere",
+    "author": "Ito"
+   },
+   {
+    "title": "A Ghost at Heart's Edge",
+    "author": "Susan Ito, Tina Cervin"
+   },
+   {
+    "title": "The Adoption Triangle",
+    "author": "Arthur D. Sorosky"
+   },
+   {
+    "title": "Searching for Life",
+    "author": "Arditti"
+   },
+   {
+    "title": "Jean Paton and the Struggle to Reform American Adoption",
+    "author": "Carp"
+   },
+   {
+    "title": "The Baby Thief",
+    "author": "Barbara Bisantz Raymond"
+   },
+   {
+    "title": "A Living Remedy",
+    "author": "Nicole Chung"
+   },
+   {
+    "title": "Beggars and Choosers",
+    "author": "Rickie Solinger"
+   },
+   {
+    "title": "Living Downstream",
+    "author": "Sandra Steingraber"
+   },
+   {
+    "title": "The Child Catchers",
+    "author": "Kathryn Joyce"
+   },
+   {
+    "title": "A Child of the Indian Race",
+    "author": "White Hawk"
+   },
+   {
+    "title": "Relinquished",
+    "author": "Gretchen Sisson"
+   },
+   {
+    "title": "Woman of Interest",
+    "author": "Tracy O'Neill"
+   },
+   {
+    "title": "Who Is a Worthy Mother?",
+    "author": "Wellington"
+   },
+   {
+    "title": "Invisible Boy",
+    "author": "Harrison Mooney"
+   }
+  ],
+  "optional": [
+   "Twice Born",
+   "Betty Jean Lifton"
+  ]
+ },
+ {
+  "file": "kashmir-pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pile_of_books_on_Kashmir.jpg",
+  "author": "DiplomatTesterMan",
+  "licence": "CC BY-SA 4.0",
+  "note": "One pile, close, lamp light",
+  "set": "final",
+  "books": [
+   {
+    "title": "In a State of Violent Peace",
+    "author": "Meera Khanna"
+   },
+   {
+    "title": "Kashmir Diary",
+    "author": "Arjun Ray"
+   },
+   {
+    "title": "Kashmir: The Vajpayee Years",
+    "author": "A.S. Dulat"
+   },
+   {
+    "title": "My Kashmir: The Dying of the Light",
+    "author": "Wajahat Habibullah"
+   },
+   {
+    "title": "Kashmir: The Case for Freedom",
+    "author": "Tariq Ali"
+   },
+   {
+    "title": "Article 370",
+    "author": "Noorani"
+   },
+   {
+    "title": "Kashmir 1947",
+    "author": "Jha"
+   },
+   {
+    "title": "Paradise at War",
+    "author": "Radha Kumar"
+   },
+   {
+    "title": "The Line of Control",
+    "author": "Happymon Jacob"
+   },
+   {
+    "title": "Bonding with Kashmir",
+    "author": "Sanjay Nahar"
+   },
+   {
+    "title": "Between the Great Divide",
+    "author": "Anam Zakaria"
+   },
+   {
+    "title": "Gilgit-Baltistan and its Saga of Unending Human Rights Violations",
+    "author": "Alok Bansal"
+   },
+   {
+    "title": "The Kashmir Dispute",
+    "author": "A.G. Noorani"
+   },
+   {
+    "title": "Where Borders Bleed",
+    "author": "Rajiv Dogra"
+   }
+  ]
+ },
+ {
+  "file": "design-careers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_28_English_April-2012.JPG",
+  "author": "Sasa 38300",
+  "licence": "CC BY-SA 3.0",
+  "note": "Library shelf, call number labels over the titles",
+  "set": "final",
+  "books": [
+   {
+    "title": "Designing a Digital Portfolio"
+   },
+   {
+    "title": "Designing Creative Portfolios",
+    "author": "Gregg Berryman"
+   },
+   {
+    "title": "The Big Book of Self-Promotion"
+   },
+   {
+    "title": "Preparing for a Career in Media"
+   },
+   {
+    "title": "The Education of an Art Director",
+    "author": "Heller, Vienne"
+   },
+   {
+    "title": "Building Design Portfolios",
+    "author": "Sara Eisenman"
+   },
+   {
+    "title": "How to Grow as a Graphic Designer",
+    "author": "Fishel"
+   },
+   {
+    "title": "Starting Your Career as a Freelance Illustrator or Graphic Designer",
+    "author": "Fleishman"
+   },
+   {
+    "title": "Careers by Design",
+    "author": "Goldfarb"
+   },
+   {
+    "title": "The Design Entrepreneur",
+    "author": "Steven Heller, Lita Talarico"
+   },
+   {
+    "title": "Becoming a Graphic Designer",
+    "author": "Heller, Fernandes"
+   },
+   {
+    "title": "Becoming a Graphic Designer",
+    "author": "Heller, Fernandes"
+   },
+   {
+    "title": "Marketing Illustration",
+    "author": "Heller, Marshall"
+   },
+   {
+    "title": "Art Direction Explained, At Last!",
+    "author": "Steven Heller, Véronique Vienne"
+   },
+   {
+    "title": "Design Matters: Portfolios"
+   },
+   {
+    "title": "Field Guide: How to be a Graphic Designer"
+   },
+   {
+    "title": "The Practical Guide to Information Design",
+    "author": "Lipton"
+   },
+   {
+    "title": "The Graphic Designer's Guide to Portfolio Design",
+    "author": "Myers"
+   },
+   {
+    "title": "Graphic Design Portfolio Strategies for Print and Digital Media",
+    "author": "Rowe, Will, Linton"
+   },
+   {
+    "title": "Art Directing Projects for Print"
+   },
+   {
+    "title": "Talent is Not Enough: Business Secrets for Designers"
+   },
+   {
+    "title": "How to be a Graphic Designer, Without Losing Your Soul",
+    "author": "Adrian Shaughnessy"
+   },
+   {
+    "title": "Graphic Design: A User's Manual",
+    "author": "Adrian Shaughnessy"
+   },
+   {
+    "title": "Graphic Design: A User's Manual",
+    "author": "Adrian Shaughnessy"
+   },
+   {
+    "title": "Start Your Own Graphic Design Business"
+   },
+   {
+    "title": "Managing the Design Process: Concept Development"
+   },
+   {
+    "title": "Managing the Design Process: Implementing Design"
+   },
+   {
+    "title": "How to Create a Portfolio & Get Hired",
+    "author": "Fig Taylor"
+   }
+  ],
+  "optional": [
+   "The Fundamentals of Graphic Design",
+   "Nini's Best Logos & Symbols"
+  ]
+ },
+ {
+  "file": "fantasy-flash.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:My_Bookshelf..._(6150309632).jpg",
+  "author": "Catherine from Australia",
+  "licence": "CC BY 2.0",
+  "note": "Home shelf with flash, decorated lettering",
+  "set": "final",
+  "books": [
+   {
+    "title": "The Absolute Sandman Volume IV",
+    "author": "Neil Gaiman"
+   },
+   {
+    "title": "Lady Cottington's Pressed Fairy Book"
+   },
+   {
+    "title": "Lady Cottington's Fairy Album"
+   },
+   {
+    "title": "The Goblin Companion",
+    "author": "Brian Froud, Terry Jones"
+   },
+   {
+    "title": "The Dragon Chronicles"
+   },
+   {
+    "title": "Avatar: The Last Airbender, The Art of the Animated Series"
+   },
+   {
+    "title": "Ballets Russes: The Art of Costume"
+   },
+   {
+    "title": "Discovering the Powerhouse Museum",
+    "author": "Terence Measham"
+   },
+   {
+    "title": "George Lucas: The Creative Impulse",
+    "author": "Champlin"
+   },
+   {
+    "title": "Star Wars: The Magic of Myth",
+    "author": "Mary Henderson"
+   },
+   {
+    "title": "The Complete Phantom of the Opera"
+   },
+   {
+    "title": "OH Emission from Shock Waves",
+    "author": "C.R. Braiding"
+   },
+   {
+    "title": "Star Formation and the Hall Effect",
+    "author": "C.R. Braiding"
+   }
+  ]
+ },
+ {
+  "file": "ancient-philosophy.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_about_ancient_philosophy_(1).jpg",
+  "author": "Roman Eisele",
+  "licence": "CC BY-SA 4.0",
+  "note": "Home shelf, sharp, mostly German",
+  "set": "final",
+  "books": [
+   {
+    "title": "Gesammelte Aufsätze II",
+    "author": "Ebert"
+   },
+   {
+    "title": "Griechen",
+    "author": "Schrödinger"
+   },
+   {
+    "title": "The Physical World of the Greeks",
+    "author": "S. Sambursky"
+   },
+   {
+    "title": "Antike Themen und ihre moderne Verwandlung",
+    "author": "Bubner"
+   },
+   {
+    "title": "Shame and Necessity",
+    "author": "Williams"
+   },
+   {
+    "title": "Antike Denker über den Staat",
+    "author": "Adomeit"
+   },
+   {
+    "title": "Griechisches Rechtsdenken",
+    "author": "Erik Wolf"
+   },
+   {
+    "title": "Griechisches Rechtsdenken",
+    "author": "Erik Wolf"
+   },
+   {
+    "title": "Einführung in die Philosophie des Mythos",
+    "author": "Brisson"
+   },
+   {
+    "title": "Glaubten die Griechen an ihre Mythen?",
+    "author": "Veyne"
+   },
+   {
+    "title": "Die Theorie des Schönen in der Antike",
+    "author": "Grassi"
+   },
+   {
+    "title": "Geschichte der Sprachtheorie",
+    "author": "Schmitter"
+   },
+   {
+    "title": "Die Geschichte der Sprachphilosophie",
+    "author": "Eugenio Coseriu"
+   },
+   {
+    "title": "Philosophen der Antike I",
+    "author": "Ricken"
+   },
+   {
+    "title": "Philosophen der Antike II",
+    "author": "Ricken"
+   }
+  ]
+ },
+ {
+  "file": "history-desk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_day_in_history_160926-F-RN654-013.jpg",
+  "author": "Airman 1st Class Gabrielle Spradling",
+  "licence": "Public domain",
+  "note": "Five foreground books, shallow focus. The second stack is blurred.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "From Soup Lines to the Front Lines",
+    "author": "Phil Goodstein"
+   },
+   {
+    "title": "America's Space Sentinels",
+    "author": "Jeffrey T. Richelson"
+   },
+   {
+    "title": "The Federal Landscape",
+    "author": "Gerald D. Nash"
+   },
+   {
+    "title": "The Army Air Forces in World War II VI Men and Planes",
+    "author": "Craven, Cate"
+   },
+   {
+    "title": "Winged Shield Winged Sword",
+    "author": "Bernard C. Nalty"
+   }
+  ]
+ },
+ {
+  "file": "winnington.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alan_Winnington_books.jpg",
+  "author": "The History Wizard of Cambridge",
+  "licence": "CC0",
+  "note": "Cloth bindings, mixed print directions and library stickers.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Catseyes",
+    "author": "Alan Winnington"
+   },
+   {
+    "title": "The Fairfax Millions",
+    "author": "Alan Winnington"
+   },
+   {
+    "title": "Berlin Halt",
+    "author": "Alan Winnington"
+   },
+   {
+    "title": "Plain Perfidy",
+    "author": "Winnington, Burchett"
+   },
+   {
+    "title": "Tibet The Record of a Journey",
+    "author": "Alan Winnington"
+   },
+   {
+    "title": "The Slaves of the Cool Mountains",
+    "author": "Alan Winnington"
+   },
+   {
+    "title": "Breakfast with Mao",
+    "author": "Alan Winnington"
+   }
+  ]
+ },
+ {
+  "file": "reading-lamp.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Books_in_stack_with_lamps_(Unsplash).jpg",
+  "author": "chuttersnap",
+  "licence": "CC0",
+  "note": "Small stack under a lamp with call numbers obscuring several endings.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "The Little Red Dot",
+    "author": "Koh, Chang"
+   },
+   {
+    "title": "Science Dictionary",
+    "author": ""
+   },
+   {
+    "title": "Leadership & Ethics",
+    "author": ""
+   },
+   {
+    "title": "Globalization",
+    "author": "Martin Marmolejo"
+   },
+   {
+    "title": "Nations of the World",
+    "author": ""
+   },
+   {
+    "title": "With Our Own Hands",
+    "author": ""
+   },
+   {
+    "title": "China The Longest Journey",
+    "author": ""
+   }
+  ]
+ },
+ {
+  "file": "sidewalk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Books_on_the_Sidewalk_(29316184780).jpg",
+  "author": "Paul Sableman",
+  "licence": "CC BY 2.0",
+  "note": "Top book shows both cover and spine. Count it once. Partial magazine and hidden bottom book excluded.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Method or Madness",
+    "author": "Robert Lewis"
+   },
+   {
+    "title": "Passing Through",
+    "author": ""
+   },
+   {
+    "title": "The Reason I Jump",
+    "author": ""
+   },
+   {
+    "title": "The Inner Game of Music",
+    "author": "Barry Green"
+   }
+  ],
+  "optional": [
+   "The New Yorker"
+  ]
+ },
+ {
+  "file": "cancionero.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cancionero_folkl%C3%B3rico_de_M%C3%A9xico.jpg",
+  "author": "Jordi Martínez Martínez",
+  "licence": "CC BY-SA 4.0",
+  "note": "Five Mexican songbook volumes in non-numerical order, each with a distinct subtitle.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Cancionero folklórico de México Tomo 3 Coplas que no son de amor",
+    "author": ""
+   },
+   {
+    "title": "Cancionero folklórico de México Tomo 4 Coplas varias y varias canciones",
+    "author": ""
+   },
+   {
+    "title": "Cancionero folklórico de México Tomo 5 Antología glosario índices",
+    "author": ""
+   },
+   {
+    "title": "Cancionero folklórico de México Tomo 1 Coplas del amor feliz",
+    "author": ""
+   },
+   {
+    "title": "Cancionero folklórico de México Tomo 2 Coplas del amor desdichado y otras coplas de amor",
+    "author": ""
+   }
+  ]
+ },
+ {
+  "file": "screen.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Book_algue_(4180091499).jpg",
+  "author": "mollybob",
+  "licence": "CC BY-SA 2.0",
+  "note": "Home shelves partly hidden by a white room divider, with decorative lettering and a shoe.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "The Golden Age of Advertising The 50s",
+    "author": ""
+   },
+   {
+    "title": "Mini",
+    "author": "Simon Garfield"
+   },
+   {
+    "title": "Still Bitter More Baggage",
+    "author": "Sloane Tanen"
+   },
+   {
+    "title": "1000 Extraordinary Objects",
+    "author": ""
+   },
+   {
+    "title": "1940s",
+    "author": "Nick Yapp"
+   },
+   {
+    "title": "1950s",
+    "author": "Nick Yapp"
+   },
+   {
+    "title": "The Art Book",
+    "author": ""
+   },
+   {
+    "title": "Conform",
+    "author": "Saskia Folk"
+   },
+   {
+    "title": "I Can Has Cheezburger",
+    "author": ""
+   },
+   {
+    "title": "Minipops",
+    "author": "Craig Robinson"
+   },
+   {
+    "title": "PostSecret",
+    "author": "Frank Warren"
+   },
+   {
+    "title": "Wikinomics",
+    "author": "Don Tapscott"
+   },
+   {
+    "title": "Human Communication",
+    "author": "Tubbs, Moss"
+   },
+   {
+    "title": "Here Comes Everybody",
+    "author": "Clay Shirky"
+   },
+   {
+    "title": "When Students Have Power",
+    "author": ""
+   },
+   {
+    "title": "Communities of Practice",
+    "author": "Wenger"
+   },
+   {
+    "title": "The Return of the Naked Chef",
+    "author": "Jamie Oliver"
+   },
+   {
+    "title": "The Naked Chef",
+    "author": "Jamie Oliver"
+   },
+   {
+    "title": "Last Chance to Eat",
+    "author": ""
+   },
+   {
+    "title": "Fish Food",
+    "author": ""
+   },
+   {
+    "title": "Sweet Food",
+    "author": ""
+   },
+   {
+    "title": "Speedcleaning",
+    "author": "Lush, Fleming"
+   }
+  ]
+ },
+ {
+  "file": "design-shelf.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_06_English_April-2012.JPG",
+  "author": "Sasa 38300",
+  "licence": "CC BY-SA 3.0",
+  "note": "Design books with call numbers, duplicate copies, and two bilingual titles. One title per physical copy.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "The Hand of the Designer",
+    "author": ""
+   },
+   {
+    "title": "International Design Awards",
+    "author": ""
+   },
+   {
+    "title": "Idea+ology",
+    "author": "Stanley Hainsworth"
+   },
+   {
+    "title": "21st Century Design",
+    "author": ""
+   },
+   {
+    "title": "Everyone Is a Designer",
+    "author": ""
+   },
+   {
+    "title": "Source 05 Designing Global Choices",
+    "author": ""
+   },
+   {
+    "title": "Design and the Elastic Mind",
+    "author": "Antonelli"
+   },
+   {
+    "title": "Twentieth-Century Design",
+    "author": "Jonathan M. Woodham"
+   },
+   {
+    "title": "Telling Tales",
+    "author": "Gareth Williams"
+   },
+   {
+    "title": "Inspiration=Ideas",
+    "author": ""
+   },
+   {
+    "title": "Pop Design",
+    "author": ""
+   },
+   {
+    "title": "Moins et plus",
+    "author": ""
+   },
+   {
+    "title": "Masters of Modern Design",
+    "author": "George H. Marcus"
+   },
+   {
+    "title": "70s Style & Design",
+    "author": "Lutyens, Hislop"
+   },
+   {
+    "title": "Skin",
+    "author": "Ellen Lupton"
+   },
+   {
+    "title": "Inside Design Now",
+    "author": "Lupton"
+   },
+   {
+    "title": "Design Activism",
+    "author": "Alastair Fuad-Luke"
+   },
+   {
+    "title": "Design Activism",
+    "author": "Alastair Fuad-Luke"
+   },
+   {
+    "title": "Design Since 1945",
+    "author": "Peter Dormer"
+   },
+   {
+    "title": "Design Dialogues",
+    "author": "Heller, Pettit"
+   },
+   {
+    "title": "100 Design in One Hundred Objects",
+    "author": ""
+   },
+   {
+    "title": "Cold War Modern Design 1945–1970",
+    "author": ""
+   }
+  ],
+  "optional": [
+   "Light",
+   "La mano del designer",
+   "Less and More"
+  ]
+ },
+ {
+  "file": "animation-shelf.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_23_English_April-2012.JPG",
+  "author": "Sasa 38300",
+  "licence": "CC BY-SA 3.0",
+  "note": "Animation library, two pairs of duplicates and recessed books. Count only the front row.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Krazy!",
+    "author": ""
+   },
+   {
+    "title": "The Illusion of Life II More Essays on Animation",
+    "author": "Alan Cholodenko"
+   },
+   {
+    "title": "Acting in Animation",
+    "author": "Hooks"
+   },
+   {
+    "title": "The Alchemy of Animation",
+    "author": "Hahn"
+   },
+   {
+    "title": "Exploring Drawing for Animation",
+    "author": ""
+   },
+   {
+    "title": "How to Draw Animation",
+    "author": "Hart"
+   },
+   {
+    "title": "Draw Animation",
+    "author": ""
+   },
+   {
+    "title": "Character Animation Crash Course",
+    "author": "Eric Goldberg"
+   },
+   {
+    "title": "Elemental Magic",
+    "author": ""
+   },
+   {
+    "title": "Art in Motion Animation Aesthetics",
+    "author": ""
+   },
+   {
+    "title": "Art in Motion Animation Aesthetics",
+    "author": ""
+   },
+   {
+    "title": "The Animation Bible",
+    "author": "Furniss"
+   },
+   {
+    "title": "The Animation Bible",
+    "author": "Furniss"
+   },
+   {
+    "title": "Before Mickey",
+    "author": ""
+   },
+   {
+    "title": "Animation From Script to Screen",
+    "author": "Shamus Culhane"
+   },
+   {
+    "title": "Secrets of Oscar-winning Animation",
+    "author": ""
+   },
+   {
+    "title": "All About Techniques in Drawing for Animation Production",
+    "author": ""
+   },
+   {
+    "title": "Gardner's Guide to Drawing for Animation",
+    "author": "Brain"
+   },
+   {
+    "title": "Cartoon Animation",
+    "author": "Preston Blair"
+   },
+   {
+    "title": "Animation Unleashed",
+    "author": ""
+   },
+   {
+    "title": "Cartoons One Hundred Years of Cinema Animation",
+    "author": "Giannalberto Bendazzi"
+   },
+   {
+    "title": "Animated Performance",
+    "author": "Nancy Beiman"
+   },
+   {
+    "title": "Animation The Whole Story",
+    "author": "Beckerman"
+   },
+   {
+    "title": "Animation Art",
+    "author": ""
+   },
+   {
+    "title": "Animated Worlds",
+    "author": ""
+   }
+  ]
+ },
+ {
+  "file": "graphics-shelf.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_292_Tai_Po_Road_%E8%96%A9%E5%87%A1%E7%B4%8D%E8%97%9D%E8%A1%93%E8%A8%AD%E8%A8%88%E5%AD%B8%E9%99%A2_SCAD_Library_bookbacks_26_English_April-2012.JPG",
+  "author": "Sasa 38300",
+  "licence": "CC BY-SA 3.0",
+  "note": "Graphics library, low contrast embossed type, mixed directions and stickers over title endings.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Brand Identity Essentials",
+    "author": "Kevin Budelmann"
+   },
+   {
+    "title": "The Big Book of Logos 5",
+    "author": ""
+   },
+   {
+    "title": "Eating & Designing",
+    "author": "Marta Aymerich"
+   },
+   {
+    "title": "Masters of Design Logos & Identity",
+    "author": ""
+   },
+   {
+    "title": "Print's Best Letterheads & Business Cards",
+    "author": ""
+   },
+   {
+    "title": "Graphis Letterhead 1",
+    "author": ""
+   },
+   {
+    "title": "Letterhead 7",
+    "author": ""
+   },
+   {
+    "title": "Introducing",
+    "author": ""
+   },
+   {
+    "title": "The Art of the Label",
+    "author": ""
+   },
+   {
+    "title": "The Art of the Wine Label",
+    "author": ""
+   },
+   {
+    "title": "The Big Book of Bags Tags and Labels",
+    "author": ""
+   },
+   {
+    "title": "Chinese Label Art",
+    "author": ""
+   },
+   {
+    "title": "2 Kilo of KesselsKramer",
+    "author": ""
+   },
+   {
+    "title": "Flyer Soziotope",
+    "author": ""
+   },
+   {
+    "title": "Fly by Night The New Art of the Club Flyer",
+    "author": ""
+   },
+   {
+    "title": "Classic Perfume Advertising",
+    "author": ""
+   },
+   {
+    "title": "Growing Graphics",
+    "author": ""
+   },
+   {
+    "title": "The Best of Business Card Design 9",
+    "author": ""
+   },
+   {
+    "title": "World Calendar Design",
+    "author": ""
+   }
+  ],
+  "optional": [
+   "Brochure Design"
+  ]
+ },
+ {
+  "file": "irish-stack.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:IrishTsundoku.jpg",
+  "author": "IrishKTMRider",
+  "licence": "CC BY-SA 4.0",
+  "note": "Tall stack of paperbacks, including two copies of 21 Lessons for the 21st Century.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "The New Tycoons",
+    "author": "Kelly"
+   },
+   {
+    "title": "A Man Called Ove",
+    "author": "Fredrik Backman"
+   },
+   {
+    "title": "Uncommon Type",
+    "author": "Tom Hanks"
+   },
+   {
+    "title": "District and Circle",
+    "author": "Seamus Heaney"
+   },
+   {
+    "title": "21 Lessons for the 21st Century",
+    "author": "Yuval Noah Harari"
+   },
+   {
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari"
+   },
+   {
+    "title": "Doomsday Book",
+    "author": "Connie Willis"
+   },
+   {
+    "title": "Bad Blood",
+    "author": "John Carreyrou"
+   },
+   {
+    "title": "The Universe in Your Hand",
+    "author": "Christophe Galfard"
+   },
+   {
+    "title": "Hypothermia",
+    "author": "Indridason"
+   },
+   {
+    "title": "Homo Deus",
+    "author": "Yuval Noah Harari"
+   },
+   {
+    "title": "Unthinkable",
+    "author": "Joe Humphreys"
+   },
+   {
+    "title": "An Astronaut's Guide to Life on Earth",
+    "author": "Chris Hadfield"
+   },
+   {
+    "title": "Zen and the Art of Motorcycle Maintenance",
+    "author": "Robert M Pirsig"
+   },
+   {
+    "title": "Raising Boys",
+    "author": "Steve Biddulph"
+   },
+   {
+    "title": "21 Lessons for the 21st Century",
+    "author": "Yuval Noah Harari"
+   },
+   {
+    "title": "The Sellout",
+    "author": "Paul Beatty"
+   },
+   {
+    "title": "All We Shall Know",
+    "author": "Donal Ryan"
+   },
+   {
+    "title": "Revolutionary Ride",
+    "author": "Lois Pryce"
+   },
+   {
+    "title": "Brief Answers to the Big Questions",
+    "author": "Stephen Hawking"
+   },
+   {
+    "title": "The Meaning of Human Existence",
+    "author": ""
+   },
+   {
+    "title": "Symphony in C",
+    "author": "Robert M. Hazen"
+   },
+   {
+    "title": "Stuff That Changed the World",
+    "author": "Simon Tierney"
+   },
+   {
+    "title": "The Grid",
+    "author": "Gretchen Bakke"
+   },
+   {
+    "title": "TK Whitaker Portrait of a Patriot",
+    "author": "Anne Chambers"
+   },
+   {
+    "title": "Capital in the Twenty-First Century",
+    "author": "Piketty"
+   },
+   {
+    "title": "Software Estimation",
+    "author": ""
+   }
+  ]
+ },
+ {
+  "file": "german-shelf.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_with_mixed_books,_mostly_in_German_(1).jpg",
+  "author": "Roman Eisele",
+  "licence": "CC BY-SA 4.0",
+  "note": "German and English books, several numbered volumes, mixed directions and vertical lettering.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Auf großer Fahrt",
+    "author": "Hedin"
+   },
+   {
+    "title": "In Nacht und Eis I",
+    "author": "Nansen"
+   },
+   {
+    "title": "In Nacht und Eis II",
+    "author": "Nansen"
+   },
+   {
+    "title": "Transhimalaja 1",
+    "author": "Sven Hedin"
+   },
+   {
+    "title": "Transhimalaja 2",
+    "author": "Sven Hedin"
+   },
+   {
+    "title": "Die Geschichte der legendären Länder und Städte",
+    "author": "Umberto Eco"
+   },
+   {
+    "title": "Georg Christoph Lichtenberg Wagnis der Aufklärung",
+    "author": ""
+   },
+   {
+    "title": "Tagebuch der Reise nach Italien über die Schweiz und Deutschland",
+    "author": "Michel de Montaigne"
+   },
+   {
+    "title": "Wenn es Krieg gibt gehen wir in die Wüste",
+    "author": "Henno Martin"
+   },
+   {
+    "title": "Die Höhlenkinder im Steinhaus",
+    "author": "Sonnleitner"
+   },
+   {
+    "title": "Die Höhlenkinder im Pfahlbau",
+    "author": "Sonnleitner"
+   },
+   {
+    "title": "Der Orientalist",
+    "author": "Tom Reiss"
+   },
+   {
+    "title": "Gödel Escher Bach",
+    "author": "Hofstadter"
+   },
+   {
+    "title": "The Cathedral & the Bazaar",
+    "author": "Eric S. Raymond"
+   },
+   {
+    "title": "Gemeinsame Werke 1",
+    "author": "Borges, Bioy Casares"
+   },
+   {
+    "title": "Erzählungen 1",
+    "author": "Jorge Luis Borges"
+   },
+   {
+    "title": "Erzählungen 2",
+    "author": "Jorge Luis Borges"
+   },
+   {
+    "title": "Erzählungen 3",
+    "author": "Jorge Luis Borges"
+   },
+   {
+    "title": "Das Handwerk des Dichters",
+    "author": "Jorge Luis Borges"
+   },
+   {
+    "title": "Ein ewiger Traum",
+    "author": "Borges"
+   }
+  ]
+ },
+ {
+  "file": "sami-library.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:S%C3%A1mi-language-bookshelf-Iso_Omena_Library_20240205_115939.jpg",
+  "author": "Kimberli Mäkäräinen",
+  "licence": "CC BY-SA 4.0",
+  "note": "Sámi children's books with shelf labels. Truncated and multilingual fragments are optional.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Ima hutkosat",
+    "author": "Niillas Holmberg"
+   },
+   {
+    "title": "Emmá ferte doaktára lus",
+    "author": "Wolde"
+   },
+   {
+    "title": "Duommá lávggoda",
+    "author": "Wolde"
+   },
+   {
+    "title": "Dan botta go vuordit beaivváža",
+    "author": ""
+   },
+   {
+    "title": "Ella já skipáreh 1",
+    "author": "Parvela"
+   },
+   {
+    "title": "Muu aabis čohčâ",
+    "author": "Morottaja"
+   },
+   {
+    "title": "Piânnaitieʹrm põõrtâst",
+    "author": "Mauri Kunnas"
+   },
+   {
+    "title": "Kåʹllpäʹdd",
+    "author": ""
+   },
+   {
+    "title": "Temm da Semm peiʹvvpääiʹǩest",
+    "author": "Havukainen, Toivonen"
+   },
+   {
+    "title": "Jikŋon II Amas mu vuordá",
+    "author": ""
+   },
+   {
+    "title": "Luottat muohttagis",
+    "author": "Kvaale Caspersen"
+   },
+   {
+    "title": "Puppâ já sorvaah",
+    "author": "Borg"
+   }
+  ],
+  "optional": [
+   "Máinnasmáilbmi",
+   "Juovlamuitalusažat",
+   "Nillaš"
+  ]
+ },
+ {
+  "file": "vietnamese-shelf.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:T%E1%BB%A7_s%C3%A1ch_c%C3%A1_nh%C3%A2n_c%E1%BB%A7a_t%C3%B4i_(My_private_bookshelf).jpg",
+  "author": "Văn Hóa Làng Xã VN",
+  "licence": "CC BY-SA 4.0",
+  "note": "Vietnamese home collection with upright and stacked books and small text in several directions.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Việt Nam văn minh sử",
+    "author": "Lê Văn Siêu"
+   },
+   {
+    "title": "Lịch sử thư pháp Việt Nam",
+    "author": "Nguyễn Sử"
+   },
+   {
+    "title": "Những điều chưa biết về thuốc phiện",
+    "author": "Gaide, Neuberger"
+   },
+   {
+    "title": "Các đời tổng thống Hoa Kỳ",
+    "author": ""
+   },
+   {
+    "title": "Văn minh Việt Nam",
+    "author": ""
+   },
+   {
+    "title": "Từ hành cung Tức Mặc Thiên Trường đến đô thị Vị Hoàng",
+    "author": ""
+   },
+   {
+    "title": "Người Hoa Việt Nam và Đông Nam Á",
+    "author": ""
+   },
+   {
+    "title": "Văn học Sài Gòn 1954–1975 Những chuyện bên lề",
+    "author": "Lê Văn Nghĩa"
+   },
+   {
+    "title": "99 câu hỏi đáp về thời đại Hùng Vương",
+    "author": "Lê Thái Dũng"
+   },
+   {
+    "title": "Sống đời của chợ",
+    "author": "Nguyễn Mạnh Tiến"
+   },
+   {
+    "title": "Thương nhớ thời bao cấp",
+    "author": "Thành Phong, Hữu Khoa"
+   },
+   {
+    "title": "Việt sử lược",
+    "author": "Trần Quốc Vượng"
+   },
+   {
+    "title": "Lịch sử bộ đội bảo vệ Lăng Chủ tịch Hồ Chí Minh 1975–2003",
+    "author": ""
+   },
+   {
+    "title": "Chế độ công điền công thổ trong lịch sử khẩn hoang lập ấp ở Nam Kỳ Lục Tỉnh",
+    "author": "Nguyễn Đình Đầu"
+   },
+   {
+    "title": "Văn hóa làng và nhân cách người Việt",
+    "author": "Nguyễn Đắc Hưng"
+   },
+   {
+    "title": "Xã hội Việt Nam",
+    "author": "Lương Đức Thiệp"
+   },
+   {
+    "title": "Diện mạo và triển vọng của xã hội tri thức",
+    "author": "Nguyễn Văn Dân"
+   },
+   {
+    "title": "Những nhân vật lịch sử triều Đinh Lê",
+    "author": ""
+   },
+   {
+    "title": "Nhà Triệu mấy vấn đề lịch sử",
+    "author": ""
+   },
+   {
+    "title": "Phát hiện hệ thống chữ Việt cổ",
+    "author": ""
+   }
+  ]
+ },
+ {
+  "file": "french-bookstall.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Livres_(3561650503).jpg",
+  "author": "Sharon Mollerus",
+  "licence": "CC BY 2.0",
+  "note": "French books outdoors in patchy sunlight. Cover titles count. Cropped edges and illegible bindings excluded.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "Renée Vivien",
+    "author": ""
+   },
+   {
+    "title": "Le Petit Lord",
+    "author": "Burnett"
+   },
+   {
+    "title": "Prostitution",
+    "author": "Pierre Guyotat"
+   },
+   {
+    "title": "Vingt ans et un jour",
+    "author": "Jorge Semprún"
+   },
+   {
+    "title": "C'était Broadway",
+    "author": "Jérôme Charyn"
+   }
+  ],
+  "optional": [
+   "Bretagne aux cent visages",
+   "Espagne",
+   "Les deux vies de Quinquin-la-Flotte"
+  ]
+ },
+ {
+  "file": "french-glass.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beynost_(Ain,_France)_-_oct_2017_-_bo%C3%AEte_%C3%A0_livres.JPG",
+  "author": "Benoît Prieur",
+  "licence": "CC0",
+  "note": "French book exchange behind a reflective window. Several titles are cut off by the frame.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "La piste du bonheur",
+    "author": "James Oliver Curwood"
+   },
+   {
+    "title": "La vie et ses secrets",
+    "author": ""
+   },
+   {
+    "title": "Robinson Crusoé",
+    "author": ""
+   },
+   {
+    "title": "Les 101 Dalmatiens",
+    "author": ""
+   },
+   {
+    "title": "L'imagerie de l'éveil",
+    "author": ""
+   },
+   {
+    "title": "Pharaon Z",
+    "author": ""
+   },
+   {
+    "title": "Nikolski",
+    "author": "Nicolas Dickner"
+   }
+  ],
+  "optional": [
+   "Contes de Birmanie",
+   "Les plus beaux contes",
+   "Clochette",
+   "Un Oscar",
+   "Tu me racontes ce soir",
+   "Chipie la petite"
+  ]
+ },
+ {
+  "file": "french-childrens.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_%C3%A0_livres_(Beynost)_-_int%C3%A9rieur.jpg",
+  "author": "Benoît Prieur",
+  "licence": "CC0",
+  "note": "French exchange box with narrow children's books and overlapping spines. Cut-off titles and magazine mastheads excluded.",
+  "set": "extension",
+  "books": [
+   {
+    "title": "L'homme retourne à la mer",
+    "author": "Cousteau"
+   },
+   {
+    "title": "Vuoi contare",
+    "author": ""
+   },
+   {
+    "title": "Un sac de billes",
+    "author": "Joseph Joffo"
+   },
+   {
+    "title": "Crète île des dieux",
+    "author": "Tondeur"
+   },
+   {
+    "title": "L'Univers illustré des chefs-d'œuvre de l'homme",
+    "author": ""
+   },
+   {
+    "title": "Audit atomique",
+    "author": "Bruno Barrillot"
+   },
+   {
+    "title": "Guillaume le fantôme Qui veut jouer avec moi",
+    "author": ""
+   },
+   {
+    "title": "La plus grande lettre",
+    "author": "N. Schneegans"
+   },
+   {
+    "title": "Espagne Portugal",
+    "author": ""
+   },
+   {
+    "title": "Au revoir à jamais",
+    "author": ""
+   },
+   {
+    "title": "Journal d'un génie",
+    "author": "Salvador Dalí"
+   },
+   {
+    "title": "Comme deux gouttes d'eau",
+    "author": ""
+   },
+   {
+    "title": "Haut comme trois pommes",
+    "author": ""
+   },
+   {
+    "title": "Chamalo et sa baby-sitter",
+    "author": ""
+   }
+  ],
+  "optional": [
+   "Les trois petits cochons",
+   "Quel temps fait-il",
+   "Abricot",
+   "Saluuut"
+  ]
+ }
+]

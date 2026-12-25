@@ -1,12 +1,12 @@
-// Where are books lost? Runs the chain with parts swapped for larger open models, or with other settings, and sorts the misses.
-// node bench/lab.mjs [finder=ours|big] [model=file] [reader=ours|big|small] [long=pixels] [only=<part of a file name>] [set=final|all] [draw] [cat] [-v]
+// Where are books lost? For tuning, so on the training shelves only. Runs the chain with parts swapped for larger open models, or with other settings, and sorts the misses.
+// node bench/lab.mjs [finder=ours|big] [model=file] [reader=ours|big|small] [long=pixels] [only=<part of a file name>] [draw] [cat] [-v]
 // cat: name books with a catalogue (bench/catalogue.mjs) instead of scoring the letters read.
 // The large models (PP-OCRv6, Apache 2.0) are expected in training/weights, see training/README.md.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import * as big from './big.mjs'
 import sharp from 'sharp'
-import { SHELVES, photo, score, part } from './score.mjs'
+import { TRAIN, photo, score, part } from './score.mjs'
 import { models, read, pixels, network } from './node.mjs'
 
 const opt = Object.fromEntries(process.argv.slice(2).map((a) => a.split('='))), has = (k) => k in opt
@@ -18,7 +18,7 @@ set.opt = Object.fromEntries(Object.entries(opt).filter(([k, v]) => v && !isNaN(
 if (opt.finder === 'big') set.opt.texts = await big.texts()
 
 const books = has('cat') ? (await import('./catalogue.mjs')).catalogue() : undefined, rows = []
-for (const s of SHELVES.filter((s) => (!opt.only || s.file.includes(opt.only)) && (opt.set === 'all' || s.set === (opt.set || 'tune')))) {
+for (const s of TRAIN.filter((s) => !opt.only || s.file.includes(opt.only))) {
   const t = Date.now(), r = await read(photo(s), books, set), ms = Date.now() - t, texts = books ? r.flatMap((g) => [g.book, g.also?.book].filter(Boolean).map((b) => b.title)) : r.map((g) => g.text).filter(Boolean), p = score(s, texts)
   const why = { glued: [], pieces: [], misread: [] }, long = texts.filter((t) => t.length > 3)
   for (const m of p.missed) (texts.some((t) => part(m, t) >= 0.75) ? why.glued : long.some((a, i) => long.some((b, j) => j > i && part(m, a) > 0.2 && part(m, b) > 0.2 && part(m, a + ' ' + b) >= 0.75)) ? why.pieces : why.misread).push(m)

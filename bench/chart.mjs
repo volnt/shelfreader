@@ -1,21 +1,19 @@
 // node bench/chart.mjs -> bench/chart.svg (for the README) and bench/out/chart.html (the same, with hover and a table)
-// --expanded reads only results for the full public set and leaves the original chart intact.
-import { shelvesFor } from './score.mjs'
+import { TEST as shelves } from './score.mjs'
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs'
 
 const NAME = {
   shelfreader: ['shelfreader', 0],
-  'shelfreader-0.1.0': ['shelfreader 0.1.0', 0], 'shelfreader-0.2.0': ['shelfreader 0.2.0', 0], 'shelfreader-0.3.0': ['shelfreader 0.3.0', 0], 'shelfreader-0.3.1': ['shelfreader 0.3.1', 0], 'shelfreader-0.4.0': ['shelfreader 0.4.0', 0], 'shelfreader-0.6.0': ['shelfreader 0.6.0', 0], 'bookshelf-reader-api': ['Bookshelf-Reader-API + Tesseract', 0],
+  'shelfreader-0.6.0': ['shelfreader 0.6.0', 0], 'bookshelf-reader-api': ['Bookshelf-Reader-API + Tesseract', 0],
   'open-shelves-gpt-6-luna': ['Open Shelves (Grounded SAM) + GPT-6 Luna', 1],
   'claude-opus-5-5-medium': ['Claude Opus 5.5', 2], 'claude-sonnet-5-5-medium': ['Claude Sonnet 5.5', 2], 'claude-sonnet-5-medium': ['Claude Sonnet 5', 2],
   'claude-haiku-5-5-medium': ['Claude Haiku 5.5', 2], 'gpt-6.1-terra-medium': ['GPT-6.1 Terra (medium)', 2], 'gpt-6-luna-medium': ['GPT-6 Luna', 2],
 }
 const KIND = ['On the device, free', 'Open-source spine cutter + a cloud model', 'Cloud model, whole photo']
-const expanded = process.argv.includes('--expanded')
-const shelves = shelvesFor(expanded ? 'all' : 'original')
 const count = shelves.reduce((n, s) => n + s.books.length, 0)
-const dir = new URL(expanded ? 'results/expanded/' : 'results/', import.meta.url), pts = []
-for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+const dir = new URL('results/', import.meta.url), pts = []
+const saved = readdirSync(dir).filter((f) => f.endsWith('.json')), latest = saved.filter((f) => f.startsWith('shelfreader-')).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1)
+for (const f of saved.filter((f) => !f.startsWith('shelfreader-') || f === latest)) { // only the last version of shelfreader
   const id = f.slice(0, -5), rows = JSON.parse(readFileSync(new URL(f, dir))), n = rows.length, [name, kind] = NAME[id] ?? [id, 2]
   if (!n || n % shelves.length || rows.some((r, i) => {
     const s = shelves[i % shelves.length]
@@ -73,7 +71,7 @@ const STYLE = `.grid{stroke:#e7e7e7;stroke-width:1}.axis{stroke:#c2c2c2;stroke-w
 @media (prefers-color-scheme:dark){.bg{fill:#191919}.grid{stroke:#303030}.axis{stroke:#474747}.tick,.title{fill:#9c9c9c}.label{fill:#efefef}.lead{stroke:#474747}.ver{stroke:#1757ac}.dot{stroke:#191919}.k0{fill:#338ced}.k1{fill:#e76624}.k2{fill:#00a888}}`
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Titles found against cost, for each reader"><style>${STYLE}</style><rect class="bg" width="${W}" height="${H}" fill="#fff"/>${legend}${g}</svg>`
 mkdirSync(new URL('out/', import.meta.url), { recursive: true })
-writeFileSync(new URL(expanded ? 'out/expanded.svg' : 'chart.svg', import.meta.url), svg)
+writeFileSync(new URL('chart.svg', import.meta.url), svg)
 
 const rows = pts.map((p) => `<tr><td>${esc(p.name)}</td><td>${p.found} of ${p.books}</td><td>${p.pc.toFixed(1)} %</td><td>${money(p.cost)}</td><td>${p.s.toFixed(1)} s</td></tr>`).join('')
 const html = `<!doctype html><meta charset="utf-8"><title>shelfreader benchmark: cost and titles found</title><meta name="viewport" content="width=device-width">
@@ -89,5 +87,5 @@ table{border-collapse:collapse;width:100%;margin-top:16px;font-variant-numeric:t
 document.querySelectorAll('.pt').forEach(e=>{const p=P.find(q=>q.id===e.dataset.id)
 e.onmousemove=v=>{const b=card.getBoundingClientRect();tip.style.display='block';tip.innerHTML='<b>'+p.name+'</b><br>'+p.found+' of '+p.books+' titles ('+p.pc.toFixed(1)+' %)<br>'+(p.cost?'$'+p.cost.toFixed(2):'free')+' for 1,000 photos<br>'+p.s.toFixed(1)+' s a photo';tip.style.left=Math.min(v.clientX-b.left+14,b.width-tip.offsetWidth-8)+'px';tip.style.top=(v.clientY-b.top+14)+'px'}
 e.onmouseleave=()=>tip.style.display='none'})</script>`
-writeFileSync(new URL(expanded ? 'out/expanded.html' : 'out/chart.html', import.meta.url), html)
+writeFileSync(new URL('out/chart.html', import.meta.url), html)
 for (const p of pts) console.log(`${p.name.padEnd(44)} ${String(p.found).padStart(3)} of ${p.books}  ${p.pc.toFixed(1).padStart(5)} %  ${money(p.cost).padStart(5)}  ${p.s.toFixed(1)} s`)

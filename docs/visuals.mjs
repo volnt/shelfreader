@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { read } from '../bench/node.mjs'
-import { photo, shelvesFor } from '../bench/score.mjs'
+import { photo, TEST } from '../bench/score.mjs'
 import { catalogue } from '../bench/catalogue.mjs'
 
 const out = (f) => fileURLToPath(new URL('images/' + f, import.meta.url))
@@ -84,8 +84,8 @@ async function gallery(all) {
 
 // 4. Titles read by each reader, from the saved answers.
 function chart() {
-  const READERS = [['claude-opus-5-5-medium', 'Claude Opus 5.5'], ['gpt-6.1-terra-medium', 'GPT-6.1 Terra'], ['claude-sonnet-5-5-medium', 'Claude Sonnet 5.5'], ['claude-haiku-5-5-medium', 'Claude Haiku 5.5'], ['shelfreader-0.6.0', 'shelfreader'], ['gpt-6-luna-medium', 'GPT-6 Luna'], ['open-shelves-gpt-6-luna', 'Open Shelves + GPT-6 Luna'], ['bookshelf-reader-api', 'Bookshelf-Reader-API + Tesseract']]
-  const shelves = shelvesFor('original'), n = shelves.reduce((a, s) => a + s.books.length, 0)
+  const READERS = [['claude-opus-5-5-medium', 'Claude Opus 5.5'], ['gpt-6.1-terra-medium', 'GPT-6.1 Terra'], ['claude-sonnet-5-5-medium', 'Claude Sonnet 5.5'], ['claude-sonnet-5-medium', 'Claude Sonnet 5'], ['claude-haiku-5-5-medium', 'Claude Haiku 5.5'], ['shelfreader-0.6.0', 'shelfreader'], ['gpt-6-luna-medium', 'GPT-6 Luna'], ['open-shelves-gpt-6-luna', 'Open Shelves + GPT-6 Luna'], ['bookshelf-reader-api', 'Bookshelf-Reader-API + Tesseract']]
+  const shelves = TEST, n = shelves.reduce((a, s) => a + s.books.length, 0)
   const rows = READERS.map(([id, name]) => {
     const r = JSON.parse(readFileSync(new URL(`../bench/results/${id}.json`, import.meta.url))), sum = (k) => r.reduce((a, x) => a + (x[k] || 0), 0)
     if (r.length !== shelves.length || sum('books') !== n) throw Error('Another photo set in ' + id)

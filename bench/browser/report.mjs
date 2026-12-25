@@ -1,42 +1,17 @@
 // Check the recorded browser readings against the same scorer as Node.
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { score, shelvesFor } from '../score.mjs'
+import { score, TEST } from '../score.mjs'
 
-const file = process.argv[2] ?? new URL('results.json', import.meta.url)
-const rows = JSON.parse(readFileSync(file))
-const shelves = shelvesFor('all')
-assert.deepEqual(rows.map(r => r.shelf), shelves.map(s => s.file))
-
-for (const [i, row] of rows.entries()) {
-  const s = shelves[i]
-  for (const key of ['before', 'after']) {
-    const { ms, first, texts, found } = row[key]
-    assert.ok(ms >= first && first > 0)
-    const actual = score(s, texts)
-    assert.equal(found, actual.found, s.file)
-    row[key].missed = actual.missed
-  }
-  const lost = row.after.missed.slice(), gained = []
-  for (const title of row.before.missed) {
-    const j = lost.indexOf(title)
-    if (j === -1) gained.push(title)
-    else lost.splice(j, 1)
-  }
-  if (gained.length || lost.length) console.log(s.file, { gained, lost })
+const rows = JSON.parse(readFileSync(process.argv[2] ?? new URL('results.json', import.meta.url)))
+assert.deepEqual(rows.map((r) => r.shelf), TEST.map((s) => s.file))
+for (const [i, r] of rows.entries()) {
+  assert.ok(r.ms >= r.first && r.first > 0)
+  assert.equal(r.found, score(TEST[i], r.texts).found, r.shelf)
 }
-
-for (const set of ['original', 'extension', 'all']) {
-  const subset = shelvesFor(set)
-  const data = rows.filter((_, i) => subset.includes(shelves[i]))
-  const total = subset.reduce((n, s) => n + s.books.length, 0)
-  for (const key of ['before', 'after']) {
-    const sum = field => data.reduce((n, row) => n + row[key][field], 0)
-    const mean = field => Math.round(sum(field) / data.length)
-    console.log(set, key, {
-      titles: sum('found') + '/' + total, recall: (100 * sum('found') / total).toFixed(1) + '%',
-      meanFirstMs: mean('first'), meanDoneMs: mean('ms'),
-      p95DoneMs: data.map(r => r[key].ms).sort((a,b) => a - b)[Math.ceil(data.length * 0.95) - 1]
-    })
-  }
-}
+const sum = (k) => rows.reduce((n, r) => n + r[k], 0), books = TEST.reduce((n, s) => n + s.books.length, 0)
+console.log({
+  titles: sum('found') + '/' + books, recall: (100 * sum('found') / books).toFixed(1) + '%',
+  meanFirstMs: Math.round(sum('first') / rows.length), meanDoneMs: Math.round(sum('ms') / rows.length),
+  p95DoneMs: rows.map((r) => r.ms).sort((a, b) => a - b)[Math.ceil(rows.length * 0.95) - 1],
+})

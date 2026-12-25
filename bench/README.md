@@ -1,60 +1,57 @@
 # Benchmark
 
-How many of the titles on a photo does a reader find? **32 [photos](photos) from Wikimedia Commons, 582 [books](shelves.json)**, in several languages: rows, piles, covers, library stickers, reflections.
+How many of the titles on a photo does a reader find? **23 [photos](photos) from Wikimedia Commons, 711 [books](shelves.json)**, in several languages: rows, piles, library stickers, reflections, upside-down spines.
 
 ## Results
 
-shelfreader 0.6.0, without a catalogue, on an Apple M1 Max:
+Without a catalogue. shelfreader ran on an Apple M1 Max.
 
-| Photos | Titles read | | Mean time per photo |
-|---|---:|---:|---:|
-| 16 original | 324 of 361 | 90 % | 2.2 s |
-| 16 added later | 179 of 221 | 81 % | 1.7 s |
-| **All 32** | **503 of 582** | **86 %** | **1.9 s** |
+![Titles found against the cost of 1,000 photos. shelfreader 0.6.0 finds 77 % for free, among cloud models from 39 % to 87 %](chart.svg)
 
-In Chrome, with the same workers as an Android web view, it reads 502 titles in 3.3 s: see [browser/](browser). Phones are slower and not measured yet.
+| Reader | Titles read | | Average photo | 1,000 photos | Time per photo |
+|---|---:|---:|---:|---:|---:|
+| Claude Opus 5.5 | 622 | 87 % | 94 % | $58 | 14.0 s |
+| GPT-6.1 Terra | 598 | 84 % | 91 % | $8.1 | 16.9 s |
+| Claude Sonnet 5.5 | 570 | 80 % | 91 % | $20 | 5.9 s |
+| **shelfreader 0.6.0** | **544** | **77 %** | **84 %** | **free** | **5.2 s** |
+| Claude Sonnet 5 | 507 | 71 % | 86 % | $19 | 6.3 s |
+| Claude Haiku 5.5 | 505 | 71 % | 86 % | $2.1 | 12.2 s |
+| GPT-6 Luna | 278 | 39 % | 68 % | $0.68 | 12.2 s |
+| [Open Shelves](https://github.com/capjamesg/cv-book-svg) + GPT-6 Luna | 252 | 35 % | 64 % | $1.0 | 21.7 s |
+| [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 49 | 7 % | 12 % | free | 8.1 s |
 
-### Against other readers
+*Average photo* gives every photo the same weight, whatever its number of books.
 
-On the 16 original photos. The others have not been run on the 16 added later.
-
-![Titles found against the cost of 1,000 photos. shelfreader 0.6.0 finds 90 % for free, next to cloud models from 82 % to 96 %](chart.svg)
-
-| Reader | Titles read | | 1,000 photos | Time per photo |
-|---|---:|---:|---:|---:|
-| Claude Opus 5.5 | 347 | 96 % | $48 | 11.2 s |
-| GPT-6.1 Terra | 338 | 94 % | $7.0 | 11.7 s |
-| Claude Sonnet 5.5 | 336 | 93 % | $20 | 6.4 s |
-| Claude Haiku 5.5 | 325 | 90 % | $1.9 | 10.9 s |
-| **shelfreader 0.6.0** | **324** | **90 %** | **free** | **2.2 s** |
-| Claude Sonnet 5 | 315 | 87 % | $17 | 5.7 s |
-| GPT-6 Luna | 296 | 82 % | $0.64 | 10.3 s |
-| [Open Shelves](https://github.com/capjamesg/cv-book-svg) + GPT-6 Luna | 285 | 79 % | $0.85 | 16.0 s |
-| [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 41 | 11 % | free | 8.3 s |
+In Chrome, with the same workers as an Android web view, shelfreader reads 551 titles in 8.6 s: see [browser/](browser). Phones are slower and not measured yet.
 
 ### With a catalogue
 
-When the catalogue holds the books of the photos, among 400,000 others, shelfreader names 520 of the 582 books. It is sure of 422 answers, and 419 of those are right. A catalogue that lacks the books cannot name them: see [what to expect](../docs/catalogue.md#does-a-bigger-catalogue-help).
+When the catalogue holds the books of the photos, among 400,000 others, shelfreader names 564 of the 711 books. It is sure of 469 answers, and 463 of those are right. A catalogue that lacks the books cannot name them: see [what to expect](../docs/catalogue.md#does-a-bigger-catalogue-help).
 
-### Spine outlines
+## Two sets that never meet
 
-On 449 spines of 30 photos ([spines.json](spines.json)):
+| | Used for | Photos | Books listed |
+|---|---|---:|---:|
+| **Test** (this folder) | The scores above, and nothing else | 23 | 711 |
+| **Training** ([shelves](../training/shelves)) | Tuning the reader | 32 | 582 |
+| **Training** ([photos](../CREDITS.md)) | Teaching the networks | 409 | not listed |
 
-| Version | Outlined | Closely |
-|---|---:|---:|
-| 0.5.1 | 91 % | 59 % |
-| 0.6.0 | 94 % | 86 % |
+- No photo and **no photographer** is in both, and no shelf was found in both. [A test](../test/split.test.mjs) checks the photos and their authors at every change.
+- The test photos were chosen, and their books listed, **before** shelfreader had read any of them.
+- shelfreader 0.6.0 was finished before this test set existed. On its own tuning photos it reads 86 %: the difference is why the two are kept apart.
 
-*Outlined* is an overlap (IoU) of at least one half, *closely* of three quarters. Segment Anything drew the reference and a large model checked it. The training outlines were made the same way, which may favour 0.6.0.
+**Please keep it that way:** never use a mistake on a test photo to improve the reader. New photos are welcome in either set, with a photographer the other does not have.
 
 ## Read these numbers with care
 
-- **The original 16 photos guided shelfreader's tuning.** The cloud models had no such help.
-- **One of them helped train the letter reader:** `books-on-a-shelf-2.jpg`, 73 books. Without it, the total is 442 of 509 (87 %). Versions of this page before 0.6.0 wrongly said no benchmark photo had been used.
-- **The lists of books have no independent check.** Those of the original 16 were typed from enlarged photos with the help of a large model, which may favour large models.
+- **One photo holds a third of the books:** `paperback-wall.jpg`, 235 of them. shelfreader is ahead of Claude Haiku 5.5 and Sonnet 5 in total, and slightly behind both on the average photo. GPT-6 Luna gave no answer at all for that photo.
+- **shelfreader reports more scraps.** It gives the letters of everything it sees: 297 texts match no book, against 15 at most for the Claude models and 1 for GPT-6.1 Terra. A catalogue filters them out.
+- **The lists of books have no independent check.** A large model typed them from enlarged photos, which may favour large models. No reader found 48 of the titles.
+- **Some titles were seen in print:** 48 of the 711, such as *Moby-Dick*, are among the 98,500 titles printed on drawn spines during training. Without them, shelfreader reads 506 of 663 (76 %).
 - **Only titles count**, and approximately: a wrong volume number can go unnoticed, and the position of the book is not checked.
-- **Each reader ran once,** on 18 December 2026, or 22 December for shelfreader 0.6.0.
-- **On French books the sample is tiny:** 17 of 26 titles on the three French photos added later.
+- **Titles in the Latin alphabet only.** The Japanese spines of `photobooks-women.jpg` are not counted.
+- **Few French books**, although shelfreader was made for them.
+- **Each reader ran once,** on 24 December 2026.
 
 ## Method
 
@@ -70,9 +67,9 @@ Raw answers of every reader are in [results/](results).
 
 ```sh
 npm install
-node bench/run.mjs -v                # all 32 photos
-node bench/run.mjs set=original -v   # the 16 of the comparison
-node bench/spines.mjs -v             # spine outlines
+node bench/run.mjs -v                # the test photos
+node bench/run.mjs set=train -v      # the tuning photos: use these to improve the reader
+node bench/spines.mjs -v             # spine outlines, on the tuning photos
 node bench/chart.mjs                 # redraws chart.svg from the saved results
 node docs/visuals.mjs                # redraws the pictures of the README
 ```

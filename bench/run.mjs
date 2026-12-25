@@ -1,7 +1,7 @@
 // node bench/run.mjs [-v]                                       scores shelfreader on every shelf, from the letters alone
 // node bench/run.mjs --model <id> [--effort <e>] [runs] [-v]    the same with a large vision model, through the claude command
 //   (claude-… models) or the codex command (gpt-… models), signed in on this machine: uses your own quota
-// [set=all|original|extension|tune|final] defaults to all photos.
+// [set=test|train] defaults to the test photos.
 import { shelvesFor, saveResults, photo, score } from './score.mjs'
 
 import { PRICE } from './price.mjs'

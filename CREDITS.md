@@ -1,8 +1,42 @@
 # Photo credits
 
-BiblioReader learnt from small strips of text cut out of 368 photos of Wikimedia Commons; 41 more were only used to test it. BiblioFinder learnt from 250 of the same 368 photos, and its settings were chosen on the 41. The 32 public benchmark photos in `bench/photos/` are listed first. The extension uses smaller Wikimedia Commons JPEGs. Each photo retains its own licence. Thank you to their authors.
+BiblioReader learnt from small strips of text cut out of 368 photos of Wikimedia Commons; 41 more were only used to check it during training. BiblioFinder learnt from 250 of the same 368 photos, and its settings were chosen on the 41. Smaller JPEG copies are used. Each photo retains its own licence. Thank you to their authors.
 
-| Benchmark photo | Author | Licence |
+## Test set
+
+The 23 photos in `bench/photos/` measure the benchmark. No photo by any of these authors was used for training or tuning.
+
+| Test photo | Author | Licence |
+| --- | --- | --- |
+| [paperback-wall.jpg](https://commons.wikimedia.org/wiki/File:Ploaded_one_of_these_two_weeks_ago_but_i%27ve_unpacked_a_bunch,_thrown_out_a_pile_and_packed_away_the_%27mass_market_paperback%27_sized_ones._and_if_i%27m_going_to_attempt_tagging_all_these_%28should_kill_a_good_bit_o_time_the_n_-_Flickr_-_jvoves.jpg) | jvoves from Los Angeles, CA, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [book-arcade.jpg](https://commons.wikimedia.org/wiki/File:Goulds_Book_Arcade_BookStack.jpg) | Toby Hudson | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [library-free-speech.jpg](https://commons.wikimedia.org/wiki/File:Wenatchee_Public_Library-_books_in_the_stacks.jpg) | Thayne Tuason | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [photobooks-women.jpg](https://commons.wikimedia.org/wiki/File:Books.by.women.photographers.jpeg) | Hoary | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [photobooks-italy.jpg](https://commons.wikimedia.org/wiki/File:Gianni-berengo-gardin-books.jpg) | Hoary | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [photobooks-lithuania.jpg](https://commons.wikimedia.org/wiki/File:Lithuanian_photobooks.jpg) | Hoary | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [daw-paperbacks.jpg](https://commons.wikimedia.org/wiki/File:DAW_SF_collection.jpg) | Beeblebrox | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [reference-books.jpg](https://commons.wikimedia.org/wiki/File:Boekenplank4.jpg) | Bessel Dekker at nl.wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [indonesia-shelves.jpg](https://commons.wikimedia.org/wiki/File:Boekenplank11.jpg) | Bessel Dekker at nl.wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [medical-library.jpg](https://commons.wikimedia.org/wiki/File:Cancer_publications_library.jpg) | Bill Branson (Photographer) | Public domain |
+| [language-library.jpg](https://commons.wikimedia.org/wiki/File:Second_Language_Acquisition_Books.JPG) | ParentingPatch | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [prelinger-library.jpg](https://commons.wikimedia.org/wiki/File:Section_of_African_American_History_bookshelf_Prelinger_Library.jpg) | Nikikana | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [red-books.jpg](https://commons.wikimedia.org/wiki/File:Red_books_at_Wikimedia_Foundation_office,_One_Montgomery.jpg) | The wub | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [tied-piles.jpg](https://commons.wikimedia.org/wiki/File:Books_%285020717300%29.jpg) | Maurizio Pesce from Milan, Italia | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [science-pile.jpg](https://commons.wikimedia.org/wiki/File:A_book_stack.jpg) | Glenn Strong | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| [romanian-art-pile.jpg](https://commons.wikimedia.org/wiki/File:Art_related_references.jpg) | Robertgombos | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [dutch-girls-books.jpg](https://commons.wikimedia.org/wiki/File:Books-on-Flickr_%28Explore%29_-Thank_you_for_group-invitations,_I_do_appreciate._-_Flickr_-_Josepha_D....jpg) | Josepha D... from The Netherlands | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [sartre-pile.jpg](https://commons.wikimedia.org/wiki/File:Books5.JPG) | Jacklondon2030 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [prolog-pile.jpg](https://commons.wikimedia.org/wiki/File:Stack_of_Prolog_programming_textbooks_and_Derrida_and_Joyce.jpg) | Bergholt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [garden-pile.jpg](https://commons.wikimedia.org/wiki/File:Stack_of_corporate_history_books_created_by_www.CorporateHistory.net.jpg) | Wikipck | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [valiz-pile.jpg](https://commons.wikimedia.org/wiki/File:Pascal_Gielen_books_stacked.jpeg) | Zblace | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [clarkson-shelf.jpg](https://commons.wikimedia.org/wiki/File:Clarkson_%284238986773%29.jpg) | Ian Muttoo from Mississauga, Canada | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| [biology-shelf.jpg](https://commons.wikimedia.org/wiki/File:My_favorite_section_in_the_library_-_Flickr_-_brewbooks.jpg) | brewbooks from near Seattle, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+
+## Training set: shelves with book lists
+
+The 32 photos in `training/shelves/photos/`, used to tune the reader.
+
+| Tuning photo | Author | Licence |
 |---|---|---|
 | [books-on-a-shelf-2.jpg](https://commons.wikimedia.org/wiki/File:Books_on_a_shelf_2.jpg) | MarkBuckawicki | CC0 |
 | [programming.jpg](https://commons.wikimedia.org/wiki/File:Programming_language_textbooks.jpg) | K.lee | Public domain |

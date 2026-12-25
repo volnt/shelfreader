@@ -66,7 +66,7 @@ npm install && node bench/node.mjs photo.jpg
 2. **Read.** A second one reads the letters. Some come out wrong or in the wrong order.
 3. **Name.** With a [catalogue](docs/catalogue.md), the letters are matched to a real title, author and ISBN.
 
-Step 3 is optional, and you bring the list of books. Without one, you get the letters. In the pictures on this page, the catalogue holds the books shown.
+Step 3 is optional, and you bring the list of books. Without one, you get the letters. In the pictures on this page, the catalogue holds the books shown, and the photos are among those used to tune shelfreader.
 
 ## It copes with real shelves
 
@@ -80,12 +80,12 @@ It still struggles with decorated lettering, reflections, half-hidden spines and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img alt="Titles read on 361 books: Claude Opus 5.5 96 %, GPT-6.1 Terra 94 %, Claude Sonnet 5.5 93 %, Claude Haiku 5.5 90 %, shelfreader 90 % for free, GPT-6 Luna 82 %, Open Shelves 79 %, Bookshelf-Reader-API 11 %" src="docs/images/accuracy-light.svg" width="100%">
+  <img alt="Titles read on 711 books: Claude Opus 5.5 87 %, GPT-6.1 Terra 84 %, Claude Sonnet 5.5 80 %, shelfreader 77 % for free, Claude Sonnet 5 71 %, Claude Haiku 5.5 71 %, GPT-6 Luna 39 %, Open Shelves 35 %, Bookshelf-Reader-API 7 %" src="docs/images/accuracy-light.svg" width="100%">
 </picture>
 
-Titles read on 16 public photos, without a catalogue. shelfreader ran on an Apple M1 Max; phones are slower and not measured yet.
+Titles read on 23 public photos, without a catalogue. shelfreader ran on an Apple M1 Max; phones are slower and not measured yet.
 
-**These photos favour shelfreader:** they guided its tuning, and one of them helped train it. On 16 photos added later, it reads 81 %. [Method, limits and full results](bench/README.md).
+**shelfreader had never seen these photos**, nor any other by the same photographers. One of them holds a third of the books: on the average photo, shelfreader reads 84 % and Claude Haiku 5.5 reads 86 %. [Method, limits and full results](bench/README.md).
 
 ## Documentation
 

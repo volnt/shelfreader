@@ -82,7 +82,7 @@ The last two arguments are a catalogue to add to (`-` for none) and a limit on t
 
 ## Does a bigger catalogue help?
 
-Only if it holds the books of the shelf. On the 582 books of the [benchmark](../bench/README.md), mostly not French, shelfreader 0.5.0 gave:
+Only if it holds the books of the shelf. On the 582 books of the [tuning photos](../training/shelves), mostly not French:
 
 | Catalogue | Books named |
 |---|---:|

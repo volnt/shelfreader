@@ -9,13 +9,13 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { shelvesFor, photo, score } from '../score.mjs'
 import files from '../../src/files.js'
 
-const [, , tag = 'browser', set = 'all'] = process.argv
+const [, , tag = 'browser', set = 'test'] = process.argv
 if (!/^[a-zA-Z0-9_-]+$/.test(tag)) throw Error('Use a filename stem for the run')
 // Catalogue mode exercises the last round of corrections in the worker.
 // Keep these results entirely separate from the public OCR measurements.
 const smoke = tag === 'catalogue'
 if (smoke && !process.argv[3]) throw Error('Provide a directory with titles.txt and codes.bin')
-const shelves = smoke ? shelvesFor('all').filter(s => s.file === 'french-pile.jpg') : shelvesFor(set)
+const shelves = smoke ? shelvesFor('train').filter(s => s.file === 'french-pile.jpg') : shelvesFor(set)
 const dist = 'bench/out/web'
 await build({ configFile: false, publicDir: false, logLevel: 'error', worker: { format: 'es' },
   build: { outDir: dist, emptyOutDir: true, rollupOptions: {

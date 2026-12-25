@@ -1,6 +1,6 @@
 // Are the spines outlined? node bench/spines.mjs [model=finder.onnx] [-v]
-// Compares the outlines of find() with bench/spines.json: spines of the public photos outlined by Segment Anything 2.1 and
-// checked by eye (see bench/README.md). Not every spine is listed there, so an outline elsewhere is not counted as wrong.
+// Compares the outlines of find() with training/shelves/spines.json: spines of the training shelves outlined by Segment Anything 2.1 and
+// checked by eye. Not every spine is listed there, so an outline elsewhere is not counted as wrong.
 //   found: one outline shares at least half of its area with the spine (IoU 0.5). close: three quarters.
 //   pieces: other outlines lying mostly inside one spine of the list.
 import { readFileSync } from 'node:fs'
@@ -37,7 +37,7 @@ export function compare(spines, outlines) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { models, network, pixels } = await import('./node.mjs'), { photo } = await import('./score.mjs')
   const file = process.argv.find((a) => a.startsWith('model='))?.slice(6), run = file ? await network(file) : models.finder, total = {}
-  for (const s of JSON.parse(readFileSync(new URL('spines.json', import.meta.url)))) {
+  for (const s of JSON.parse(readFileSync(new URL('../training/shelves/spines.json', import.meta.url)))) {
     const im = await pixels(photo(s), 2200), k = im.w / s.size[0], r = compare(s.spines.map((q) => q.map((v) => v * k)), (await find(run, im)).filter((g) => g.found && !g.cover).map((g) => g.q))
     for (const [key, v] of Object.entries(r)) total[key] = (total[key] || 0) + v
     if (process.argv.includes('-v')) console.log(s.file.padEnd(28), `${r.found} of ${r.spines}, close ${r.close}, pieces ${r.pieces}`)

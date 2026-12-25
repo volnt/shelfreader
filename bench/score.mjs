@@ -7,21 +7,19 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { fold } from '../src/core.js'
 
-export const SHELVES = JSON.parse(readFileSync(new URL('shelves.json', import.meta.url)))
-export const photo = (s) => fileURLToPath(new URL('photos/' + s.file, import.meta.url))
+// Two sets that share no photo and no photographer (test/split.test.mjs):
+// TEST measures and nothing else: never look at its mistakes to change the reader. TRAIN is for teaching and tuning.
+const load = (dir) => JSON.parse(readFileSync(new URL(dir + 'shelves.json', import.meta.url)))
+export const TEST = load('./'), TRAIN = load('../training/shelves/')
+export const photo = (s) => fileURLToPath(new URL((TRAIN.some((t) => t.file === s.file) ? '../training/shelves/' : './') + 'photos/' + s.file, import.meta.url))
 
-// The original comparison includes both historical splits. Never pool partial
-// runs with full ones in a chart or overwrite a different set's answers.
-export function shelvesFor(set = 'all') {
-  if (set === 'all') return SHELVES
-  const selected = SHELVES.filter(s => set === 'original' ? ['tune', 'final'].includes(s.set) : s.set === set)
-  if (!selected.length) throw Error('Unknown photo set: ' + set)
-  return selected
+export function shelvesFor(set = 'test') {
+  if (set !== 'test' && set !== 'train') throw Error('Unknown photo set: ' + set)
+  return set === 'test' ? TEST : TRAIN
 }
 
-export function saveResults(name, rows, set = 'all') {
-  const subdir = set === 'original' ? '' : (set === 'all' ? 'expanded' : set) + '/'
-  const dir = new URL('results/' + subdir, import.meta.url)
+export function saveResults(name, rows, set = 'test') {
+  const dir = new URL(set === 'test' ? 'results/' : 'out/results-train/', import.meta.url) // only the test set is published
   mkdirSync(dir, { recursive: true })
   writeFileSync(new URL(name + '.json', dir), JSON.stringify(rows, null, 1))
 }

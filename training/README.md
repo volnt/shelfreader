@@ -24,7 +24,7 @@ Put these in `weights/`, from PaddlePaddle on Hugging Face and PaddleOCR (Apache
 .venv/bin/python finder.py 5000   # BiblioFinder, then again: finder.py 2500 --resume
 ```
 
-`data/exclude.txt` keeps the titles of your test shelves out of the drawings.
+The titles of the [test set](../bench) are never drawn. Add your own in `data/exclude.txt`, one per line.
 
 ## 3. Learn from real photos
 

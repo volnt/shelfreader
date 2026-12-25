@@ -1,10 +1,10 @@
-"""Collects French titles, authors and publishers from the BnF catalogue (open licence) to draw training spines. Titles listed in data/exclude.txt, one per line, are left out: put those of your test photos there."""
+"""Collects French titles, authors and publishers from the BnF catalogue (open licence) to draw training spines. The titles of the test set are left out, and those listed in data/exclude.txt, one per line."""
 import json, os, re, time, unicodedata, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 PUBS = ['Gallimard','Folio','Librairie générale française','Pocket','J\'ai lu','Seuil','Points','Actes Sud','Albin Michel','Flammarion','Grasset','Fayard','Robert Laffont','Stock','Julliard','Plon','10-18','Rivages','Minuit','Payot','La Découverte','Zones','Glénat','Dargaud','Casterman','Dupuis','Delcourt','Kana','Pika','Bragelonne','Hachette','Larousse','Milan','Nathan','Bayard','École des loisirs','Presses de la Cité','Calmann-Lévy','Le Cherche Midi','Métailié','Zulma','Gallmeister','Christian Bourgois','Denoël','Mercure de France','P.O.L','Verdier','Libertalia','Eyrolles','Dunod','Marabout','Michel Lafon','XO','Belfond','Lattès','Odile Jacob','CNRS','Presses universitaires de France','Armand Colin','Hugo','Mnémos','L\'Atalante','Au diable vauvert','Cambourakis']
 NS = {'s': 'http://www.loc.gov/zing/srw/', 'm': 'info:lc/xmlns/marcxchange-v2'}
 key = lambda s: re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode()).strip()
 os.makedirs('data', exist_ok=True); seen, out = set(), open('data/train.jsonl', 'w')
-test = {key(l) for l in open('data/exclude.txt')} if os.path.exists('data/exclude.txt') else set()
+test = {key(b['title']) for s in json.load(open('../bench/shelves.json')) for b in s['books']} | ({key(l) for l in open('data/exclude.txt')} if os.path.exists('data/exclude.txt') else set())
 for start in (1, 1001):
     for p in PUBS:
         for y in (1998, 2008, 2016, 2022):

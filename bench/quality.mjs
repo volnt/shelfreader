@@ -1,4 +1,4 @@
-// node bench/quality.mjs [set=all|original|extension|tune|final] [--catalogue=path] [--augmented] [--french] [-v]
+// node bench/quality.mjs [set=test|train] [--catalogue=path] [--augmented] [--french] [-v]
 // The default catalogue must contain only real records. The augmented run
 // isolates matching quality when all reference books are known to the reader.
 import { existsSync } from 'node:fs'

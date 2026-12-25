@@ -13,7 +13,7 @@ Two small networks work one after the other. Both are under Apache 2.0.
 - **Made for French shelves.** English works too. Alphabets other than Latin do not.
 - **Weak on** decorated lettering, thin or distant spines (letters under about 12 px high), reflections and half-hidden spines. Artwork alone cannot identify a book.
 - **Piles:** a book lying under another, partly hidden, can be joined to its neighbour.
-- **Benchmark overlap:** `books-on-a-shelf-2.jpg`, one of the 32 benchmark photos, also helped train BiblioReader.
+- **Tested on unseen photos:** no photo of the benchmark, and no photographer, was used for training or tuning.
 
 Scores are in the [benchmark](https://github.com/volnt/shelfreader/blob/main/bench/README.md).
 
