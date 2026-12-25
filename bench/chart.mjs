@@ -7,7 +7,7 @@ const NAME = {
   'shelfreader-0.6.0': ['shelfreader 0.6.0', 0], 'bookshelf-reader-api': ['Bookshelf-Reader-API + Tesseract', 0],
   'open-shelves-gpt-6-luna': ['Open Shelves (Grounded SAM) + GPT-6 Luna', 1],
   'pp-ocrv6-tiny': ['PP-OCRv6 tiny', 0], 'pp-ocrv6-small': ['PP-OCRv6 small', 0], 'pp-ocrv6-medium': ['PP-OCRv6 medium', 0], vision: ['Apple Vision', 0], 'qwen3.5-0.8b': ['Qwen3.5-0.8B', 0],
-  'claude-opus-5-5-medium': ['Claude Opus 5.5', 2], 'claude-sonnet-5-5-medium': ['Claude Sonnet 5.5', 2], 'claude-sonnet-5-medium': ['Claude Sonnet 5', 2],
+  'claude-opus-5-6-medium': ['Claude Opus 5.6*', 2], 'claude-opus-5-5-medium': ['Claude Opus 5.5', 2], 'claude-sonnet-5-5-medium': ['Claude Sonnet 5.5', 2], 'claude-sonnet-5-medium': ['Claude Sonnet 5', 2],
   'claude-haiku-5-5-medium': ['Claude Haiku 5.5', 2], 'gpt-6.1-terra-medium': ['GPT-6.1 Terra', 2], 'gpt-6-luna-medium': ['GPT-6 Luna', 2],
 }
 const KIND = ['On the device, free', 'Open-source spine cutter + a cloud model', 'Cloud model, whole photo, medium effort']

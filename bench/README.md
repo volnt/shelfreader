@@ -12,6 +12,7 @@ The blue line is the Pareto front: for each reader below it, another reads at le
 
 | Reader | Titles read | | Average photo | 1,000 photos | Time per photo |
 |---|---:|---:|---:|---:|---:|
+| Claude Opus 5.6* | 671 | 94 % | 99 % | $42 | 7.3 s |
 | Claude Opus 5.5 | 622 | 87 % | 94 % | $58 | 14.0 s |
 | GPT-6.1 Terra | 598 | 84 % | 91 % | $8.1 | 16.9 s |
 | Claude Sonnet 5.5 | 570 | 80 % | 91 % | $20 | 5.9 s |
@@ -26,6 +27,8 @@ The blue line is the Pareto front: for each reader below it, another reads at le
 | [Open Shelves](https://github.com/capjamesg/cv-book-svg) + GPT-6 Luna | 252 | 35 % | 64 % | $1.0 | 21.7 s |
 | [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B), 1.75 GB | 213 | 30 % | 49 % | free | 21.3 s |
 | [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 49 | 7 % | 12 % | free | 8.1 s |
+
+\* Claude Opus 5.6 also typed the lists of books: see [the limits](#read-these-numbers-with-care).
 
 *Average photo* gives every photo the same weight, whatever its number of books.
 
@@ -53,7 +56,7 @@ When the catalogue holds the books of the photos, among 400,000 others, shelfrea
 
 - **One photo holds a third of the books:** `paperback-wall.jpg`, 235 of them. shelfreader is ahead of Claude Haiku 5.5 and Sonnet 5 in total, and slightly behind both on the average photo. GPT-6 Luna gave no answer at all for that photo.
 - **shelfreader reports more scraps.** It gives the letters of everything it sees: 297 texts match no book, against 15 at most for the Claude models and 1 for GPT-6.1 Terra. A catalogue filters them out.
-- **The lists of books have no independent check.** A large model typed them from enlarged photos, which may favour large models. No reader found 48 of the titles.
+- **The lists of books have no independent check.** Claude Opus 5.6 typed them from enlarged photos, before any reader ran. That may favour large models, and itself most of all. Of the 671 titles it then read, 659 were also read by another reader. Leaving out the other 12, it reads 94 % (659 of 699), Claude Opus 5.5 89 % and shelfreader 78 %. No reader found 26 of the titles.
 - **Some titles were seen in print:** 48 of the 711, such as *Moby-Dick*, are among the 98,500 titles printed on drawn spines during training. Without them, shelfreader reads 506 of 663 (76 %).
 - **Only titles count**, and approximately: a wrong volume number can go unnoticed, and the position of the book is not checked.
 - **Titles in the Latin alphabet only.** The Japanese spines of `photobooks-women.jpg` are not counted.

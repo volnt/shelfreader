@@ -8,7 +8,7 @@ const books = TEST.reduce((n, s) => n + s.books.length, 0)
 const READERS = [
   ['shelfreader-0.6.0', 'shelfreader', 0, 12], ['pp-ocrv6-tiny', 'PP-OCRv6 tiny', 0, 6.2], ['pp-ocrv6-small', 'PP-OCRv6 small', 0, 31], ['pp-ocrv6-medium', 'PP-OCRv6 medium', 0, 139],
   ['vision', 'Apple Vision', 0, 0], ['qwen3.5-0.8b', 'Qwen3.5-0.8B', 0, 1747], ['bookshelf-reader-api', 'Bookshelf-Reader-API', 0],
-  ['claude-opus-5-5-medium', 'Claude Opus 5.5', 1], ['claude-sonnet-5-5-medium', 'Claude Sonnet 5.5', 1], ['claude-sonnet-5-medium', 'Claude Sonnet 5', 1], ['claude-haiku-5-5-medium', 'Claude Haiku 5.5', 1],
+  ['claude-opus-5-6-medium', 'Claude Opus 5.6*', 1], ['claude-opus-5-5-medium', 'Claude Opus 5.5', 1], ['claude-sonnet-5-5-medium', 'Claude Sonnet 5.5', 1], ['claude-sonnet-5-medium', 'Claude Sonnet 5', 1], ['claude-haiku-5-5-medium', 'Claude Haiku 5.5', 1],
   ['gpt-6.1-terra-medium', 'GPT-6.1 Terra', 1], ['gpt-6-luna-medium', 'GPT-6 Luna', 1], ['open-shelves-gpt-6-luna', 'Open Shelves', 1],
 ].map(([id, name, kind, mb]) => {
   const r = JSON.parse(readFileSync(new URL(`results/${id}.json`, import.meta.url))), sum = (k) => r.reduce((a, x) => a + x[k], 0)
@@ -20,12 +20,12 @@ export const front = (pts) => pts.filter((p) => !pts.some((q) => q.x <= p.x && q
 const W = 820, PH = 372, L = 58, R = 20, T = 62, B = 46, esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 // Where labels go when the first free spot is not the clearest: [dx, dy, anchor].
 const PLACE = {
-  'PP-OCRv6 small': [-4, -10, 1], 'GPT-6 Luna': [-11, 4, 1], shelfreader: [8, -14, 1], 'Claude Sonnet 5.5': [0, -13, .5], 'Claude Opus 5.5': [0, -13, .5], 'GPT-6.1 Terra': [0, 22, .5], 'Claude Haiku 5.5': [10, 4, 0],
+  'PP-OCRv6 small': [-4, -10, 1], 'GPT-6 Luna': [-11, 4, 1], shelfreader: [8, -14, 1], 'Claude Sonnet 5.5': [26, -13, 1], 'Claude Opus 5.6*': [0, -12, .5], 'Claude Opus 5.5': [9, -4, 0], 'GPT-6.1 Terra': [0, 22, .5], 'Claude Haiku 5.5': [10, 4, 0],
   'PP-OCRv6 medium': [0, 21, 0], 'Claude Sonnet 5': [4, 22, 1], 'Open Shelves': [0, -13, .5], 'Qwen3.5-0.8B': [0, 23, .5],
 }
 const FREE = {
   shelfreader: [12, -12, 0], 'PP-OCRv6 medium': [12, 7, 0], 'PP-OCRv6 small': [12, 18, 0], 'PP-OCRv6 tiny': [12, 4, 0], 'Apple Vision': [12, 8, 0], 'Qwen3.5-0.8B': [12, 4, 0], 'Bookshelf-Reader-API': [12, 4, 0],
-  'GPT-6.1 Terra': [0, -13, .5], 'Claude Opus 5.5': [4, -13, .5], 'Claude Sonnet 5.5': [12, 4, 0], 'Claude Sonnet 5': [12, 4, 0], 'Claude Haiku 5.5': [12, 4, 0], 'GPT-6 Luna': [0, -12, .5], 'Open Shelves': [12, 4, 0],
+  'GPT-6.1 Terra': [0, -13, .5], 'Claude Opus 5.6*': [0, -12, .5], 'Claude Opus 5.5': [4, 20, .5], 'Claude Sonnet 5.5': [11, 12, 0], 'Claude Sonnet 5': [12, 4, 0], 'Claude Haiku 5.5': [12, 4, 0], 'GPT-6 Luna': [0, -12, .5], 'Open Shelves': [12, 4, 0],
 }
 function panel(top, title, sub, pts, xs, ticks, axis, place = {}) {
   const y0 = top + PH - B, ys = (p) => y0 - (p / 100) * (PH - T - B), F = front(pts)
@@ -57,10 +57,10 @@ const usd = log(0.5, 100, LEFT + 170, W - R - 20), dollars = (v) => v < 10 ? '$'
 const price = panel(28, 'Price against accuracy', 'Every reader. Up and to the left is better.', READERS.map((r) => ({ ...r, x: r.usd })), (v) => v ? usd(v) : LEFT, [[0, 'free'], ...[1, 2, 5, 10, 20, 50, 100].map((v) => [v, '$' + v])], 'Price of 1,000 photos at list price (log scale)', FREE)
 const fast = panel(28 + PH, 'Speed against accuracy', 'Every reader. Up and to the left is better.', READERS.map((r) => ({ ...r, x: r.s })), time, [1, 2, 3, 5, 10, 20].map((v) => [v, v + ' s']), 'Time per photo (log scale)', PLACE)
 const small = panel(28 + 2 * PH, 'Download against accuracy', 'Readers that run on the device, for free.', READERS.filter((r) => r.mb !== undefined).map((r) => ({ ...r, x: r.mb })), size, [[0, 'built in'], ...[6, 12, 30, 140, 1750].map((v) => [v, v < 1000 ? v + ' MB' : (v / 1000).toFixed(2) + ' GB'])], 'Size of the models to download (log scale)')
-const H = 28 + 3 * PH + 4, F = `system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif`
+const H = 28 + 3 * PH + 26, F = `system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif`
 const legend = [['k0', 'On the device, free'], ['k1', 'Cloud model, paid']].map(([k, l], i) => `<circle class="${k}" cx="${L + 6 + i * 160}" cy="16" r="6"/><text class="t" x="${L + 18 + i * 160}" y="20">${l}</text>`).join('') + `<path class="front" d="M${L + 326} 16h26"/><text class="t" x="${L + 360}" y="20">Pareto front: nothing is better on both axes</text>`
 const label = [['Price of 1,000 photos', price.F, (p) => p.usd ? dollars(p.usd) : 'free'], ['Speed', fast.F, (p) => p.s.toFixed(1) + ' s'], ['Download', small.F, (p) => p.mb ? p.mb + ' MB' : 'built in']].map(([n, f, u]) => `${n}, on the Pareto front: ` + f.map((p) => `${p.name} (${u(p)}, ${p.pc.toFixed(0)} %)`).join(', ')).join('. ')
 const STYLE = `text{font-family:${F}}.t{fill:#666;font-size:12px}.h{fill:#191919;font-size:16px;font-weight:700}.l{fill:#191919;font-size:12.5px}.dim{fill:#777}.us{font-size:14px;font-weight:700}.grid{stroke:#ececec}.front{fill:none;stroke:#257de0;stroke-width:2}.area{fill:#257de0;fill-opacity:.07}circle{stroke:#fff;stroke-width:2}.k0{fill:#257de0}.k1{fill:#00a383}.off{fill-opacity:.45}
 @media (prefers-color-scheme:dark){.bg{fill:#0d1117}.t{fill:#9c9c9c}.h,.l{fill:#efefef}.dim{fill:#9c9c9c}.grid{stroke:#262c35}.front{stroke:#338ced}.area{fill:#338ced;fill-opacity:.12}circle{stroke:#0d1117}.k0{fill:#338ced}.k1{fill:#00a888}}`
-writeFileSync(new URL('pareto.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}"><style>${STYLE}</style><rect class="bg" width="${W}" height="${H}" rx="8" fill="#fff"/>${legend}${price.g}${fast.g}${small.g}</svg>\n`)
+writeFileSync(new URL('pareto.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}"><style>${STYLE}</style><rect class="bg" width="${W}" height="${H}" rx="8" fill="#fff"/>${legend}${price.g}${fast.g}${small.g}<text class="t" x="${L}" y="${H - 12}">* Claude Opus 5.6 also typed the lists of books it is scored against. Counting only titles another reader confirms: 94 % too.</text></svg>\n`)
 console.log(label)
