@@ -88,11 +88,11 @@ Best in each column in blue. Measured on 23 public photos holding 711 books, wit
 - **Speed** is on an Apple M1 Max, in Node. In Chrome on the same machine, a photo takes 4.8 s, and the first titles come sooner. Phones are slower and not measured yet.
 - **Accuracy** is on photos shelfreader had never seen, nor any other by the same photographers. One of them holds a third of the books: on the average photo, shelfreader reads 84 % and Claude Haiku 5.5 reads 86 %.
 
-### Against other free readers
+### Price, speed and size against accuracy
 
-Some are faster or smaller, and read fewer titles. None of those we tried beats shelfreader on both axes: it is on the **Pareto front** for speed and for size.
+shelfreader is on the **Pareto front** all three times: no reader we tried reads as many titles for less money, in less time or with a smaller download. Some free ones are faster or smaller, and read fewer titles.
 
-![Two graphs of titles read. Against time per photo, the front goes from PP-OCRv6 tiny, 60 % in 0.8 s, and small, 71 % in 2.0 s, to shelfreader, 77 % in 3.0 s, then the paid Claude Sonnet 5.5 and Opus 5.5. Against download size, it goes from Apple Vision, built in, 56 %, and PP-OCRv6 tiny, 6 MB, 60 %, to shelfreader, 12 MB, 77 %. Qwen3.5-0.8B, 1.75 GB, reads 30 %](bench/pareto.svg)
+![Three graphs of titles read. Against the price of 1,000 photos, the front goes from shelfreader, free, 77 %, to GPT-6.1 Terra, $8.1, 84 %, and Claude Opus 5.5, $58, 87 %. Against time per photo, the front goes from PP-OCRv6 tiny, 60 % in 0.8 s, and small, 71 % in 2.0 s, to shelfreader, 77 % in 3.0 s, then the paid Claude Sonnet 5.5 and Opus 5.5. Against download size, it goes from Apple Vision, built in, 56 %, and PP-OCRv6 tiny, 6 MB, 60 %, to shelfreader, 12 MB, 77 %. Qwen3.5-0.8B, 1.75 GB, reads 30 %](bench/pareto.svg)
 
 [Method, limits and all 14 readers](bench/README.md)
 

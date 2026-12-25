@@ -6,11 +6,9 @@ How many of the titles on a photo does a reader find? **23 [photos](photos) from
 
 Without a catalogue. Every Claude and GPT model ran at **medium** thinking effort, including the one inside Open Shelves; low, high and max were not tried. shelfreader ran on an Apple M1 Max.
 
-![The Pareto front, for speed and for download size: shelfreader is on both](pareto.svg)
+![The Pareto front, for price, speed and download size: shelfreader is on all three](pareto.svg)
 
-The blue line is the Pareto front: no reader below it is worth choosing for speed, or for size, since another reads at least as many titles for less. shelfreader is on it both times.
-
-![Titles found against the cost of 1,000 photos. shelfreader 0.6.0 finds 77 % for free, among cloud models from 39 % to 87 %](chart.svg)
+The blue line is the Pareto front: for each reader below it, another reads at least as many titles for the same price, time or size, or less. shelfreader is on it all three times.
 
 | Reader | Titles read | | Average photo | 1,000 photos | Time per photo |
 |---|---:|---:|---:|---:|---:|
