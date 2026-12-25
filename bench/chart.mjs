@@ -7,9 +7,9 @@ const NAME = {
   'shelfreader-0.6.0': ['shelfreader 0.6.0', 0], 'bookshelf-reader-api': ['Bookshelf-Reader-API + Tesseract', 0],
   'open-shelves-gpt-6-luna': ['Open Shelves (Grounded SAM) + GPT-6 Luna', 1],
   'claude-opus-5-5-medium': ['Claude Opus 5.5', 2], 'claude-sonnet-5-5-medium': ['Claude Sonnet 5.5', 2], 'claude-sonnet-5-medium': ['Claude Sonnet 5', 2],
-  'claude-haiku-5-5-medium': ['Claude Haiku 5.5', 2], 'gpt-6.1-terra-medium': ['GPT-6.1 Terra (medium)', 2], 'gpt-6-luna-medium': ['GPT-6 Luna', 2],
+  'claude-haiku-5-5-medium': ['Claude Haiku 5.5', 2], 'gpt-6.1-terra-medium': ['GPT-6.1 Terra', 2], 'gpt-6-luna-medium': ['GPT-6 Luna', 2],
 }
-const KIND = ['On the device, free', 'Open-source spine cutter + a cloud model', 'Cloud model, whole photo']
+const KIND = ['On the device, free', 'Open-source spine cutter + a cloud model', 'Cloud model, whole photo, medium effort']
 const count = shelves.reduce((n, s) => n + s.books.length, 0)
 const dir = new URL('results/', import.meta.url), pts = []
 const saved = readdirSync(dir).filter((f) => f.endsWith('.json')), latest = saved.filter((f) => f.startsWith('shelfreader-')).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1)

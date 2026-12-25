@@ -4,7 +4,7 @@ How many of the titles on a photo does a reader find? **23 [photos](photos) from
 
 ## Results
 
-Without a catalogue. shelfreader ran on an Apple M1 Max.
+Without a catalogue. Every Claude and GPT model ran at **medium** thinking effort, including the one inside Open Shelves; low, high and max were not tried. shelfreader ran on an Apple M1 Max.
 
 ![Titles found against the cost of 1,000 photos. shelfreader 0.6.0 finds 77 % for free, among cloud models from 39 % to 87 %](chart.svg)
 
@@ -57,7 +57,7 @@ When the catalogue holds the books of the photos, among 400,000 others, shelfrea
 
 - **A title is read** when at least three quarters of its letters are there, whatever the spaces. Every reader is scored by [the same rule](score.mjs).
 - **Every identifiable copy counts once.** Fragments too unclear to judge are listed as `optional` and not counted.
-- **Cloud models** get one request per photo at medium effort, through the `claude` and `codex` commands. Their time includes the network, and for OpenAI the start of the command.
+- **Cloud models** get one request per photo at medium thinking effort (`--effort medium` for Claude, `model_reasoning_effort="medium"` for GPT), through the `claude` and `codex` commands. Their time includes the network, and for OpenAI the start of the command.
 - **Cost** is the tokens of the photo and question at [list price](price.mjs), without discounts. OpenAI prices come from price trackers, December 2026.
 - **Open Shelves** used GPT-4 with Vision, now retired: GPT-6 Luna reads instead. Bookshelf-Reader-API only cuts the photo: Tesseract reads the pieces. See [others/](others).
 

@@ -18,7 +18,7 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="#accuracy">Accuracy</a> ·
+  <a href="#how-it-compares">Comparison</a> ·
   <a href="docs/api.md">API</a> ·
   <a href="docs/catalogue.md">Catalogues</a>
 </p>
@@ -26,7 +26,7 @@
 - **Private.** The photo is read where it was taken, and reading works offline once the files are downloaded.
 - **Free.** No cost per photo, however many you read.
 - **Small.** Two networks of 6 MB each, included in this repository.
-- **Accurate.** Reads about as many titles as Claude Haiku 5.5 on [our test photos](#accuracy).
+- **Accurate.** Reads about as many titles as Claude Haiku 5.5 on [our test photos](#how-it-compares).
 
 ## Quick start
 
@@ -76,16 +76,19 @@ Each answer says whether it is **sure**. Show those as found, and ask the user a
 
 It still struggles with decorated lettering, reflections, half-hidden spines and letters under about 12 pixels high. It reads the Latin alphabet only, and was made for French and English books.
 
-## Accuracy
+## How it compares
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img alt="Titles read on 711 books: Claude Opus 5.5 87 %, GPT-6.1 Terra 84 %, Claude Sonnet 5.5 80 %, shelfreader 77 % for free, Claude Sonnet 5 71 %, Claude Haiku 5.5 71 %, GPT-6 Luna 39 %, Open Shelves 35 %, Bookshelf-Reader-API 7 %" src="docs/images/accuracy-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/compare-dark.svg">
+  <img alt="shelfreader among 9 readers. Price: free, joint first. Speed: 5.2 seconds a photo, first. Accuracy: 77 % of titles read, fourth, behind Claude Opus 5.5 with 87 %, GPT-6.1 Terra with 84 % and Claude Sonnet 5.5 with 80 %" src="docs/images/compare-light.svg" width="100%">
 </picture>
 
-Titles read on 23 public photos, without a catalogue. shelfreader ran on an Apple M1 Max; phones are slower and not measured yet.
+Measured on 23 public photos holding 711 books, without a catalogue. Every cloud model ran at **medium** thinking effort.
 
-**shelfreader had never seen these photos**, nor any other by the same photographers. One of them holds a third of the books: on the average photo, shelfreader reads 84 % and Claude Haiku 5.5 reads 86 %. [Method, limits and full results](bench/README.md).
+- **Speed** is on an Apple M1 Max, in Node. In Chrome on the same machine, a photo takes 8.6 s, and the first titles come sooner. Phones are slower and not measured yet.
+- **Accuracy** is on photos shelfreader had never seen, nor any other by the same photographers. One of them holds a third of the books: on the average photo, shelfreader reads 84 % and Claude Haiku 5.5 reads 86 %.
+
+[Method, limits and full results](bench/README.md)
 
 ## Documentation
 
