@@ -4,9 +4,9 @@ Runs the public `createReader` API in headless Chrome, on the 23 [benchmark](../
 
 | | Titles read | | First pass | Everything | 95 % of photos under |
 |---|---:|---:|---:|---:|---:|
-| shelfreader 0.6.0 | 551 of 711 | 77 % | 4.5 s | 8.6 s | 20.6 s |
+| shelfreader 0.6.0 | 551 of 711 | 77 % | 2.5 s | 4.8 s | 11.3 s |
 
-One run, on 24 December 2026, in Chrome 159 on an Apple M1 Max. Phones are slower. Times are means per photo and leave out the first download and warm-up. The [limits of the benchmark](../README.md#read-these-numbers-with-care) apply here too.
+One run, on 25 December 2026, in Chrome 159 on an Apple M1 Max. Phones are slower. Times are means per photo and leave out the first download and warm-up. The [limits of the benchmark](../README.md#read-these-numbers-with-care) apply here too.
 
 ## Check the scores
 

@@ -6,6 +6,10 @@ How many of the titles on a photo does a reader find? **23 [photos](photos) from
 
 Without a catalogue. Every Claude and GPT model ran at **medium** thinking effort, including the one inside Open Shelves; low, high and max were not tried. shelfreader ran on an Apple M1 Max.
 
+![The Pareto front, for speed and for download size: shelfreader is on both](pareto.svg)
+
+The blue line is the Pareto front: no reader below it is worth choosing for speed, or for size, since another reads at least as many titles for less. shelfreader is on it both times.
+
 ![Titles found against the cost of 1,000 photos. shelfreader 0.6.0 finds 77 % for free, among cloud models from 39 % to 87 %](chart.svg)
 
 | Reader | Titles read | | Average photo | 1,000 photos | Time per photo |
@@ -13,16 +17,21 @@ Without a catalogue. Every Claude and GPT model ran at **medium** thinking effor
 | Claude Opus 5.5 | 622 | 87 % | 94 % | $58 | 14.0 s |
 | GPT-6.1 Terra | 598 | 84 % | 91 % | $8.1 | 16.9 s |
 | Claude Sonnet 5.5 | 570 | 80 % | 91 % | $20 | 5.9 s |
-| **shelfreader 0.6.0** | **544** | **77 %** | **84 %** | **free** | **5.2 s** |
+| **shelfreader 0.6.0** | **544** | **77 %** | **84 %** | **free** | **3.0 s** |
+| [PP-OCRv6 medium](https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec), 139 MB | 515 | 72 % | 80 % | free | 7.1 s |
 | Claude Sonnet 5 | 507 | 71 % | 86 % | $19 | 6.3 s |
 | Claude Haiku 5.5 | 505 | 71 % | 86 % | $2.1 | 12.2 s |
+| [PP-OCRv6 small](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec), 31 MB | 502 | 71 % | 77 % | free | 2.0 s |
+| [PP-OCRv6 tiny](https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec), 6 MB | 428 | 60 % | 67 % | free | 0.8 s |
+| Apple Vision, built into macOS and iOS | 395 | 56 % | 72 % | free | 1.1 s |
 | GPT-6 Luna | 278 | 39 % | 68 % | $0.68 | 12.2 s |
 | [Open Shelves](https://github.com/capjamesg/cv-book-svg) + GPT-6 Luna | 252 | 35 % | 64 % | $1.0 | 21.7 s |
+| [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B), 1.75 GB | 213 | 30 % | 49 % | free | 21.3 s |
 | [Bookshelf-Reader-API](https://github.com/LakshyaKhatri/bookshelf-reader-api) + Tesseract | 49 | 7 % | 12 % | free | 8.1 s |
 
 *Average photo* gives every photo the same weight, whatever its number of books.
 
-In Chrome, with the same workers as an Android web view, shelfreader reads 551 titles in 8.6 s: see [browser/](browser). Phones are slower and not measured yet.
+In Chrome, with the same workers as an Android web view, shelfreader reads 551 titles in 4.8 s: see [browser/](browser). Phones are slower and not measured yet.
 
 ### With a catalogue
 
@@ -51,7 +60,11 @@ When the catalogue holds the books of the photos, among 400,000 others, shelfrea
 - **Only titles count**, and approximately: a wrong volume number can go unnoticed, and the position of the book is not checked.
 - **Titles in the Latin alphabet only.** The Japanese spines of `photobooks-women.jpg` are not counted.
 - **Few French books**, although shelfreader was made for them.
-- **Each reader ran once,** on 24 December 2026.
+- **The scores of PP-OCRv6 and Apple Vision are upper limits.** They give lines of text, not books: two neighbouring lines also count as one text, for titles printed on two rows.
+- **Qwen3.5-0.8B repeats itself on crowded shelves,** up to 329 answers for 33 different titles. On the 14 photos where it hardly does, it reads 57 % and shelfreader 87 %. Its time would be better with the faster code that exists for other machines.
+- **Few small vision models were tried.** Larger ones, from 2 billion parameters, may read more. They weigh several GB.
+- **shelfreader's letter reader is not better than the PP-OCRv6 small it comes from,** only smaller. With that one instead, it reads 554 titles, within the margin of error. Its strength is finding the spines.
+- **Each reader's answers come from one run,** on 24 and 25 December 2026. Times on the device were taken one reader at a time on 25 December, except Open Shelves and Bookshelf-Reader-API.
 
 ## Method
 
@@ -60,6 +73,7 @@ When the catalogue holds the books of the photos, among 400,000 others, shelfrea
 - **Cloud models** get one request per photo at medium thinking effort (`--effort medium` for Claude, `model_reasoning_effort="medium"` for GPT), through the `claude` and `codex` commands. Their time includes the network, and for OpenAI the start of the command.
 - **Cost** is the tokens of the photo and question at [list price](price.mjs), without discounts. OpenAI prices come from price trackers, December 2026.
 - **Open Shelves** used GPT-4 with Vision, now retired: GPT-6 Luna reads instead. Bookshelf-Reader-API only cuts the photo: Tesseract reads the pieces. See [others/](others).
+- **PP-OCRv6, Apple Vision and Qwen3.5-0.8B** run on the same machine as shelfreader, as published: [lines.mjs](others/lines.mjs), [vision.swift](others/vision.swift) and [qwen.py](others/qwen.py).
 
 Raw answers of every reader are in [results/](results).
 
@@ -71,6 +85,7 @@ node bench/run.mjs -v                # the test photos
 node bench/run.mjs set=train -v      # the tuning photos: use these to improve the reader
 node bench/spines.mjs -v             # spine outlines, on the tuning photos
 node bench/chart.mjs                 # redraws chart.svg from the saved results
+node bench/pareto.mjs                # redraws pareto.svg
 node docs/visuals.mjs                # redraws the pictures of the README
 ```
 
