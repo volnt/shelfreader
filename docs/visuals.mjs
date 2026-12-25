@@ -84,7 +84,7 @@ async function gallery(all) {
 
 // 4. shelfreader next to well-known models, the best figure of each column in blue. `node docs/visuals.mjs chart` draws only this one.
 function chart() {
-  const READERS = [['shelfreader-0.6.0', 'shelfreader'], ['claude-opus-5-6-medium', 'Claude Opus 5.6*'], ['claude-opus-5-5-medium', 'Claude Opus 5.5'], ['gpt-6.1-terra-medium', 'GPT-6.1 Terra'], ['claude-sonnet-5-5-medium', 'Claude Sonnet 5.5'], ['claude-haiku-5-5-medium', 'Claude Haiku 5.5']]
+  const READERS = [['shelfreader-0.6.0', 'shelfreader'], ['claude-opus-5-5-medium', 'Claude Opus 5.5'], ['gpt-6.1-terra-medium', 'GPT-6.1 Terra'], ['claude-sonnet-5-5-medium', 'Claude Sonnet 5.5'], ['claude-haiku-5-5-medium', 'Claude Haiku 5.5']]
   const n = TEST.reduce((a, s) => a + s.books.length, 0)
   const rows = READERS.map(([id, name]) => {
     const r = JSON.parse(readFileSync(new URL(`../bench/results/${id}.json`, import.meta.url))), sum = (k) => r.reduce((a, x) => a + (x[k] || 0), 0)
